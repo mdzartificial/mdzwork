@@ -5,10 +5,15 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <meta name="theme-color" content="#07050a" />
   <meta name="referrer" content="no-referrer" />
-  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob: https://assets.codepen.io; connect-src https://fsiqjdstgqkcsofxwrxu.supabase.co wss://fsiqjdstgqkcsofxwrxu.supabase.co; frame-src 'self' about:; child-src 'self' about:; base-uri 'none'; form-action 'none'; object-src 'none'" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob: https://assets.codepen.io; connect-src https://fsiqjdstgqkcsofxwrxu.supabase.co wss://fsiqjdstgqkcsofxwrxu.supabase.co; frame-src 'self' about:; child-src 'self' about:; base-uri 'none'; form-action 'none'; object-src 'none'; manifest-src 'self'" />
   <title>MDZ™ Sanctuary | KROKY</title>
   <link rel="icon" type="image/png" sizes="64x64" href="favicon.png?v=2" />
-  <link rel="apple-touch-icon" href="favicon.png?v=2" />
+  <link rel="apple-touch-icon" href="icon-180.png" />
+  <link rel="manifest" href="manifest.webmanifest" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="Sanctuary" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
@@ -327,6 +332,9 @@
     .s-track[data-lvl="4"] i { background: var(--ok); }
     .meter { height: 7px; border-radius: 4px; background: rgba(255, 255, 255, 0.1); overflow: hidden; margin-top: 4px; }
     .meter i { display: block; height: 100%; border-radius: 4px; }
+    .habit-dots { display: grid; grid-template-columns: repeat(14, 1fr); gap: 3px; margin-bottom: 6px; max-width: 230px; }
+    .habit-dots i { aspect-ratio: 1; border-radius: 4px; }
+    code { font-family: var(--mono); font-size: 0.85em; }
     .v-notes { font-size: 0.8rem; color: var(--ink-2); padding: 9px 11px; border-radius: 11px; background: rgba(0, 0, 0, 0.22); overflow-wrap: anywhere; white-space: pre-wrap; }
     .card-foot { display: flex; justify-content: space-between; align-items: center; gap: 8px; padding: 9px 12px 9px 15px; border-top: 1px solid rgba(255, 255, 255, 0.08); font-size: 0.68rem; color: var(--ink-3); font-family: var(--mono); }
     .card-foot .v-actions { gap: 6px; }
@@ -387,7 +395,7 @@
     .tpl:hover { border-color: color-mix(in srgb, var(--acc) 60%, transparent); background: rgba(255, 255, 255, 0.09); }
     .tpl b { font-size: 0.84rem; display: flex; align-items: center; gap: 6px; }
     .tpl small { font-size: 0.7rem; color: var(--ink-3); }
-    .toast { position: fixed; z-index: 60; left: 50%; bottom: max(22px, env(safe-area-inset-bottom, 0px)); transform: translate(-50%, 120px); opacity: 0; padding: 11px 18px; border-radius: 999px; font-size: 0.84rem; font-weight: 600; max-width: calc(100vw - 32px); transition: transform 0.35s cubic-bezier(.2, .8, .2, 1), opacity 0.3s; }
+    .toast { pointer-events: none; position: fixed; z-index: 60; left: 50%; bottom: max(22px, env(safe-area-inset-bottom, 0px)); transform: translate(-50%, 120px); opacity: 0; padding: 11px 18px; border-radius: 999px; font-size: 0.84rem; font-weight: 600; max-width: calc(100vw - 32px); transition: transform 0.35s cubic-bezier(.2, .8, .2, 1), opacity 0.3s; }
     .toast.show { transform: translate(-50%, 0); opacity: 1; }
 
     @media (max-width: 1100px) {
@@ -463,6 +471,10 @@
     <symbol id="i-book" viewBox="0 0 24 24"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v15H6.5A2.5 2.5 0 0 0 4 20.5v-15ZM4 20.5A2.5 2.5 0 0 0 6.5 23H20v-5M8 7.5h8" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"/></symbol>
     <symbol id="i-repeat" viewBox="0 0 24 24"><path d="M17 3l3 3-3 3M4 11V9a3 3 0 0 1 3-3h13M7 21l-3-3 3-3M20 13v2a3 3 0 0 1-3 3H4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
     <symbol id="i-bolt" viewBox="0 0 24 24"><path d="M13 2.5L4.5 13.5H11l-1 8 8.5-11H12l1-8Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></symbol>
+    <symbol id="i-target" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="4.5"/><circle cx="12" cy="12" r="1.2" fill="currentColor"/></g></symbol>
+    <symbol id="i-doc" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><rect x="3" y="5" width="18" height="14" rx="3"/><circle cx="8.5" cy="11" r="2"/><path d="M5.5 16c.6-1.6 1.7-2.4 3-2.4s2.4.8 3 2.4M14 10h4.5M14 13.5h3"/></g></symbol>
+    <symbol id="i-send" viewBox="0 0 24 24"><path d="M21 3L3 10.5l7 2.5 2.5 7L21 3ZM10 13l4.5-4.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"/></symbol>
+    <symbol id="i-paperclip" viewBox="0 0 24 24"><path d="M20 11.5l-7.8 7.8a5 5 0 0 1-7.1-7.1l8.5-8.5a3.4 3.4 0 0 1 4.8 4.8l-8.4 8.4a1.7 1.7 0 0 1-2.4-2.4l7.7-7.7" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></symbol>
     <symbol id="i-up" viewBox="0 0 24 24"><path d="M6 15l6-6 6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
     <symbol id="i-down" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
     <symbol id="i-calplus" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><rect x="3.5" y="5" width="17" height="15.5" rx="3"/><path d="M3.5 10h17M8 3v4M16 3v4M12 12.5v5M9.5 15h5"/></g></symbol>
@@ -1846,6 +1858,7 @@ body::before {
     lastActivity = Date.now();
     S.route = "home"; S.query = ""; $("globalSearch").value = "";
     await loadAll();
+    await runAutomations();
     subscribeRealtime();
     render();
     if (metodo === "passkey") logAccess(S.session, "passkey");
@@ -1895,7 +1908,7 @@ body::before {
   // =========================================================================
   async function loadAll() {
     const [cfgRes, itRes] = await Promise.all([
-      sb.from("mdz_config").select("key, value").in("key", ["crypto_v1", "modules_v1"]),
+      sb.from("mdz_config").select("key, value").in("key", ["crypto_v1", "modules_v1", "telegram_v1"]),
       sb.from("mdz_items").select("id, module, payload, updated_at")
     ]);
     S.tableMissing = !!itRes.error;
@@ -1906,6 +1919,8 @@ body::before {
     let saved = null;
     if (mrow && mrow.value && mrow.value.enc) { try { saved = await decryptJSON(mrow.value.enc, "config:modules_v1"); } catch (e) { console.warn("modules_v1 no descifra", e); } }
     S.modules = mergeModules(saved);
+    const trow = (cfgRes.data || []).find(r => r.key === "telegram_v1");
+    S.tg = trow && trow.value ? trow.value : { enabled: false, detail: "titulo" };
     const out = []; let bad = 0;
     for (const r of itRes.data || []) {
       try { out.push({ id: r.id, module: r.module, updated_at: r.updated_at, data: await decryptJSON(r.payload, `${r.module}:${r.id}`) }); }
@@ -1936,6 +1951,7 @@ body::before {
     if (error) { showToast(`No se pudo guardar: ${error.message}`, 4200); return false; }
     const ex = S.items.find(i => i.id === id);
     if (ex) { ex.data = data; ex.updated_at = updated_at; } else S.items.push({ id, module: modId, data, updated_at });
+    syncReminders(id).catch(e => console.warn("avisos:", e));
     return id;
   }
   async function saveItemsBulk(rows) { // rows: [{id, module, data}]
@@ -1949,7 +1965,10 @@ body::before {
   async function deleteItemRow(id) {
     const { error } = await sb.from("mdz_items").delete().eq("id", id);
     if (error) { showToast(`No se pudo eliminar: ${error.message}`); return false; }
+    const gone = S.items.find(i => i.id === id);
     S.items = S.items.filter(i => i.id !== id); S.revealed.delete(id);
+    if (gone) removeItemFiles(gone).catch(() => {});
+    if (S.tg && S.tg.enabled) sb.from("mdz_reminders").delete().eq("item_id", id).then(() => {}, () => {});
     return true;
   }
   async function saveModules() {
@@ -2071,14 +2090,143 @@ body::before {
   }
 
   // =========================================================================
+  // ARCHIVOS CIFRADOS (Supabase Storage, bucket privado "mdz-docs")
+  // El archivo se cifra en el navegador; Storage solo recibe bytes ilegibles.
+  // =========================================================================
+  const FILE_BUCKET = "mdz-docs";
+  const FILE_MAX = 10 * 1024 * 1024;
+  async function encryptBytes(bytes, aad) {
+    const iv = rnd(12);
+    const ct = new Uint8Array(await crypto.subtle.encrypt({ name: "AES-GCM", iv, additionalData: enc.encode(aad) }, S.key, bytes));
+    const out = new Uint8Array(12 + ct.length); out.set(iv, 0); out.set(ct, 12); return out;
+  }
+  async function decryptBytes(buf, aad) {
+    const b = new Uint8Array(buf);
+    return new Uint8Array(await crypto.subtle.decrypt({ name: "AES-GCM", iv: b.slice(0, 12), additionalData: enc.encode(aad) }, S.key, b.slice(12)));
+  }
+  async function uploadEncryptedFile(itemId, file) {
+    if (file.size > FILE_MAX) throw new Error("El archivo supera 10 MB.");
+    const path = `${itemId}/${uuid()}.bin`;
+    const data = await encryptBytes(new Uint8Array(await file.arrayBuffer()), `file:${path}`);
+    const { error } = await sb.storage.from(FILE_BUCKET).upload(path, new Blob([data], { type: "application/octet-stream" }), { contentType: "application/octet-stream", upsert: false });
+    if (error) throw new Error(/bucket/i.test(error.message || "") ? "Falta crear el espacio de archivos: ejecuta el SQL de la v4.1." : error.message);
+    return { path, name: file.name.slice(0, 120), type: file.type || "application/octet-stream", size: file.size };
+  }
+  async function downloadEncryptedFile(meta) {
+    const { data, error } = await sb.storage.from(FILE_BUCKET).download(meta.path);
+    if (error) throw new Error(error.message);
+    const plain = await decryptBytes(await data.arrayBuffer(), `file:${meta.path}`);
+    downloadFile(meta.name || "documento", meta.type || "application/octet-stream", plain);
+  }
+  async function removeItemFiles(it) {
+    const paths = Object.values(it.data || {}).filter(v => v && typeof v === "object" && typeof v.path === "string").map(v => v.path);
+    if (paths.length) await sb.storage.from(FILE_BUCKET).remove(paths);
+  }
+
+  // =========================================================================
+  // AUTOMATIZACIONES (solo DEV, al abrir la bóveda)
+  //  · Gastos recurrentes: copia el gasto marcado "se repite" en cada mes nuevo.
+  //  · Suscripciones: si la fecha de cobro ya pasó, la adelanta y registra el gasto.
+  // =========================================================================
+  function isoPlusMonths(iso, n) {
+    const [y, m, d] = iso.split("-").map(Number);
+    const last = new Date(y, m - 1 + n + 1, 0).getDate();
+    const t = new Date(y, m - 1 + n, Math.min(d, last));
+    return `${t.getFullYear()}-${String(t.getMonth() + 1).padStart(2, "0")}-${String(t.getDate()).padStart(2, "0")}`;
+  }
+  async function runAutomations() {
+    if (!canEdit()) return;
+    const today = todayISO(); let made = 0;
+    try {
+      // gastos recurrentes
+      for (const it of itemsOf("finanzas").filter(i => i.data.recurrente && i.data.fecha)) {
+        for (let k = 1; k <= 24; k++) {
+          const iso = isoPlusMonths(it.data.fecha, k);
+          if (iso > today) break;
+          if (S.items.some(x => x.module === "finanzas" && x.data.origen === it.id && String(x.data.fecha).slice(0, 7) === iso.slice(0, 7))) continue;
+          const { recurrente, ...rest } = it.data;
+          await saveItem("finanzas", null, { ...rest, fecha: iso, origen: it.id, notas: `${rest.notas ? rest.notas + " · " : ""}Gasto recurrente` });
+          made++;
+        }
+      }
+      // suscripciones
+      const subs = modById("suscripciones");
+      if (subs && subs.enabled !== false) for (const it of itemsOf("suscripciones")) {
+        if (it.data.estado === "Cancelada" || !it.data.cobro || it.data.cobro >= today) continue;
+        let cobro = it.data.cobro, guard = 0;
+        while (cobro < today && guard++ < 40) {
+          if (it.data.autogasto && Number(it.data.monto) > 0 && !S.items.some(x => x.module === "finanzas" && x.data.origen === it.id && x.data.fecha === cobro))
+            { await saveItem("finanzas", null, { concepto: it.data.servicio || "Suscripción", tipo: "Gasto", monto: Number(it.data.monto), categoria: "Suscripciones", metodo: it.data.metodo === "Débito automático" ? "Tarjeta" : (it.data.metodo || ""), fecha: cobro, origen: it.id, notas: "Cobro de suscripción" }); made++; }
+          cobro = it.data.ciclo === "Anual" ? isoPlusMonths(cobro, 12) : it.data.ciclo === "Semanal" ? todayISOFrom(new Date(new Date(cobro + "T12:00").getTime() + 7 * 864e5)) : isoPlusMonths(cobro, 1);
+        }
+        await saveItem("suscripciones", it.id, { ...it.data, cobro });
+      }
+    } catch (e) { console.warn("automatizaciones:", e); }
+    if (made) showToast(`${made} movimiento(s) automático(s) registrados en Finanzas.`, 3600);
+  }
+
+  // =========================================================================
+  // AVISOS POR TELEGRAM (gratis: Bot API + pg_cron/pg_net del plan free de Supabase)
+  // Solo se guarda un texto corto del aviso en mdz_reminders. Nunca la bóveda ni contraseñas.
+  // =========================================================================
+  const LIMA_OFFSET_H = 5; // Lima = UTC-5 todo el año
+  function limaAt(y, m, d, hour) { return new Date(Date.UTC(y, m, d, hour + LIMA_OFFSET_H, 0, 0)); }
+  function reminderRows(it) {
+    const m = modById(it.module);
+    if (!m || m.id === "vault" || m.enabled === false || isDone(m, it)) return [];
+    const rows = [], now = Date.now(), generic = S.tg && S.tg.detail === "generico";
+    m.fields.filter(f => f.due && !f.hidden && (f.type === "date" || f.type === "datetime")).forEach(f => {
+      const d = parseDateVal(f.type, it.data[f.key]); if (!d) return;
+      const title = titleOf(m, it);
+      const label = f.type === "date" ? fmtDate(d) : fmtDT(d);
+      const base = generic ? `${m.name}: tienes algo pendiente` : `${m.name}: ${title}`;
+      if (f.type === "date") {
+        rows.push({ at: limaAt(d.getFullYear(), d.getMonth(), d.getDate() - 1, 9), text: `🔔 ${base}\n${f.label}: mañana (${label}).` });
+        rows.push({ at: limaAt(d.getFullYear(), d.getMonth(), d.getDate(), 8), text: `⏰ ${base}\n${f.label}: hoy (${label}).` });
+      } else {
+        const mins = ("recordatorio" in it.data && ALARM_MIN[it.data.recordatorio] !== undefined) ? ALARM_MIN[it.data.recordatorio] : 60;
+        if (mins === null) return;
+        rows.push({ at: new Date(d.getTime() - mins * 60000), text: `🔔 ${base}\n${label}${!generic && it.data.lugar ? ` · ${it.data.lugar}` : ""}` });
+      }
+    });
+    return rows.filter(r => r.at.getTime() > now).map(r => ({ id: uuid(), item_id: it.id, send_at: r.at.toISOString(), text: r.text.slice(0, 500) }));
+  }
+  async function syncReminders(itemId) {
+    if (!S.tg || !S.tg.enabled || !canEdit()) return;
+    const it = S.items.find(i => i.id === itemId);
+    await sb.from("mdz_reminders").delete().eq("item_id", itemId);
+    const rows = it ? reminderRows(it) : [];
+    if (rows.length) await sb.from("mdz_reminders").insert(rows);
+  }
+  async function resyncAllReminders() {
+    const del = await sb.from("mdz_reminders").delete().not("id", "is", null);
+    if (del.error) throw new Error(/mdz_reminders|relation|schema cache/i.test(del.error.message) ? "Falta la tabla de avisos: ejecuta el SQL de la v4.1." : del.error.message);
+    if (!S.tg || !S.tg.enabled) return 0;
+    const rows = S.items.flatMap(reminderRows);
+    for (let i = 0; i < rows.length; i += 200) { const { error } = await sb.from("mdz_reminders").insert(rows.slice(i, i + 200)); if (error) throw new Error(error.message); }
+    return rows.length;
+  }
+  async function saveTelegramConfig(cfg) {
+    const { error } = await sb.from("mdz_config").upsert({ key: "telegram_v1", value: cfg }, { onConflict: "key" });
+    if (error) throw new Error(error.message);
+    S.tg = cfg;
+    return resyncAllReminders();
+  }
+  async function telegramTest() {
+    const { data, error } = await sb.rpc("mdz_tg_test");
+    if (error) throw new Error(/function|schema cache/i.test(error.message) ? "Falta ejecutar el SQL de la v4.1." : error.message);
+    return data;
+  }
+
+  // =========================================================================
   // MÓDULOS (definiciones editables; se guardan cifradas en mdz_config.modules_v1)
   // Campo: key, label, type, title, required, options, chip (filtro/etiqueta),
   //        card (se ve en la tarjeta), due (fecha clave → calendario y "Lo que viene"),
   //        copy, meter, hidden, default ("today" | "now" | valor)
   // =========================================================================
-  const FIELD_TYPES = [["text", "Texto"], ["textarea", "Texto largo"], ["number", "Número"], ["money", "Monto (S/)"], ["date", "Fecha"], ["datetime", "Fecha y hora"], ["select", "Lista de opciones"], ["checkbox", "Casilla sí / no"], ["url", "Enlace"], ["password", "Contraseña"], ["email", "Correo"], ["phone", "Teléfono"]];
-  const ICON_CHOICES = ["i-grid", "i-key", "i-wallet", "i-cart", "i-calendar", "i-car", "i-battery", "i-check", "i-note", "i-heart", "i-plane", "i-paw", "i-book", "i-repeat", "i-bolt", "i-shield"];
-  const DONE_VALUES = ["Comprado", "Pagado / Hecho", "Pagado", "Hecho", "Completado", "Listo", "Resuelto"];
+  const FIELD_TYPES = [["text", "Texto"], ["textarea", "Texto largo"], ["number", "Número"], ["money", "Monto (S/)"], ["date", "Fecha"], ["datetime", "Fecha y hora"], ["select", "Lista de opciones"], ["checkbox", "Casilla sí / no"], ["url", "Enlace"], ["password", "Contraseña"], ["email", "Correo"], ["phone", "Teléfono"], ["file", "Archivo cifrado (PDF o foto)"], ["habit", "Registro diario (hábito)"]];
+  const ICON_CHOICES = ["i-grid", "i-key", "i-wallet", "i-cart", "i-calendar", "i-car", "i-battery", "i-check", "i-note", "i-heart", "i-plane", "i-paw", "i-book", "i-repeat", "i-bolt", "i-shield", "i-target", "i-doc"];
+  const DONE_VALUES = ["Comprado", "Pagado / Hecho", "Pagado", "Hecho", "Completado", "Listo", "Resuelto", "Cancelada", "Leído", "Lograda"];
   const PRIORIDAD = ["Alta", "Media", "Baja"];
 
   const DEFAULT_MODULES = [
@@ -2096,6 +2244,7 @@ body::before {
       { key: "categoria", label: "Categoría", type: "select", options: ["Comida", "Transporte", "Hogar", "Servicios", "Salud", "Educación", "Ocio", "Compras", "Coche", "Trabajo", "Suscripciones", "Otros"], chip: true },
       { key: "metodo", label: "Método", type: "select", options: ["Efectivo", "Tarjeta", "Yape / Plin", "Transferencia"], card: true },
       { key: "fecha", label: "Fecha", type: "date", card: true, required: true, default: "today" },
+      { key: "recurrente", label: "Se repite cada mes", type: "checkbox" },
       { key: "notas", label: "Notas", type: "textarea" }] },
     { id: "compras", name: "Compras", icon: "i-cart", color: "#ffc35a", desc: "Lista de compras y deseos. Al comprar, pasa a Finanzas.", builtin: true, enabled: true, fields: [
       { key: "producto", label: "Producto", type: "text", title: true, required: true },
@@ -2140,6 +2289,55 @@ body::before {
       { key: "area", label: "Área", type: "select", options: ["Personal", "Trabajo", "Clientes", "TSP / Tesis", "Casa", "Salud", "Trámites"], chip: true },
       { key: "fecha", label: "Fecha límite", type: "date", card: true, due: true },
       { key: "notas", label: "Notas", type: "textarea", card: true }] },
+    { id: "suscripciones", name: "Suscripciones", icon: "i-repeat", color: "#4fe8ff", desc: "Lo que te cobran cada mes o año. La fecha avanza sola y puede registrar el gasto.", builtin: true, enabled: true, fields: [
+      { key: "servicio", label: "Servicio", type: "text", title: true, required: true },
+      { key: "monto", label: "Monto", type: "money", card: true, required: true },
+      { key: "ciclo", label: "Ciclo", type: "select", options: ["Mensual", "Anual", "Semanal"], chip: true, default: "Mensual" },
+      { key: "cobro", label: "Próximo cobro", type: "date", card: true, due: true, required: true },
+      { key: "metodo", label: "Método", type: "select", options: ["Tarjeta", "Yape / Plin", "Transferencia", "Débito automático"], card: true },
+      { key: "estado", label: "Estado", type: "select", options: ["Activa", "Cancelada"], chip: true, default: "Activa" },
+      { key: "autogasto", label: "Registrar el gasto en Finanzas al cobrar", type: "checkbox", default: true },
+      { key: "notas", label: "Notas", type: "textarea" }] },
+    { id: "salud", name: "Salud", icon: "i-heart", color: "#ff6b8b", desc: "Citas médicas, medicamentos, análisis y vacunas.", builtin: true, enabled: true, fields: [
+      { key: "concepto", label: "Concepto", type: "text", title: true, required: true },
+      { key: "tipo", label: "Tipo", type: "select", options: ["Cita", "Medicamento", "Análisis", "Vacuna", "Control", "Seguro"], chip: true },
+      { key: "fecha", label: "Fecha y hora", type: "datetime", card: true, due: true },
+      { key: "lugar", label: "Clínica / médico", type: "text", card: true },
+      { key: "estado", label: "Estado", type: "select", options: ["Pendiente", "Hecho"], chip: true, default: "Pendiente" },
+      { key: "monto", label: "Costo", type: "money", card: true },
+      { key: "recordatorio", label: "Aviso", type: "select", options: ["Sin aviso", "10 min antes", "30 min antes", "1 hora antes", "1 día antes"], default: "1 día antes" },
+      { key: "notas", label: "Indicaciones", type: "textarea", card: true }] },
+    { id: "documentos", name: "Documentos", icon: "i-doc", color: "#ffd27a", desc: "DNI, licencia, pasaporte, tarjeta de propiedad… con su archivo cifrado y su vencimiento.", builtin: true, enabled: true, fields: [
+      { key: "nombre", label: "Documento", type: "text", title: true, required: true },
+      { key: "tipo", label: "Tipo", type: "select", options: ["DNI", "Licencia de conducir", "Pasaporte", "Tarjeta de propiedad", "SOAT", "Carné de extranjería", "Colegiatura", "Contrato", "Otro"], chip: true },
+      { key: "numero", label: "Número", type: "text", card: true, copy: true },
+      { key: "titular", label: "Titular", type: "text", card: true },
+      { key: "vence", label: "Vence", type: "date", card: true, due: true },
+      { key: "archivo", label: "Archivo (PDF o foto)", type: "file", card: true },
+      { key: "notas", label: "Notas", type: "textarea" }] },
+    { id: "metas", name: "Metas", icon: "i-target", color: "#3dffb0", desc: "Ahorro y objetivos con su avance.", builtin: true, enabled: true, fields: [
+      { key: "meta", label: "Meta", type: "text", title: true, required: true },
+      { key: "tipo", label: "Tipo", type: "select", options: ["Ahorro", "Profesional", "Negocio", "Personal", "Salud"], chip: true },
+      { key: "objetivo", label: "Objetivo (S/)", type: "money" },
+      { key: "actual", label: "Llevo (S/)", type: "money", card: true, meter: true, of: "objetivo" },
+      { key: "fecha", label: "Fecha límite", type: "date", card: true, due: true },
+      { key: "estado", label: "Estado", type: "select", options: ["En curso", "Pausada", "Lograda"], chip: true, default: "En curso" },
+      { key: "notas", label: "Plan / notas", type: "textarea", card: true }] },
+    { id: "habitos", name: "Hábitos", icon: "i-bolt", color: "#c6ff4d", desc: "Marca cada día y cuida tu racha.", builtin: true, enabled: true, fields: [
+      { key: "habito", label: "Hábito", type: "text", title: true, required: true },
+      { key: "area", label: "Área", type: "select", options: ["Salud", "Estudio", "Trabajo", "Personal", "Finanzas"], chip: true },
+      { key: "meta_semana", label: "Veces por semana", type: "number", default: "7" },
+      { key: "registro", label: "Registro", type: "habit", card: true },
+      { key: "notas", label: "Notas", type: "textarea" }] },
+    { id: "lectura", name: "Lectura", icon: "i-book", color: "#b58cff", desc: "Libros por leer, en curso y leídos.", builtin: true, enabled: true, fields: [
+      { key: "libro", label: "Libro", type: "text", title: true, required: true },
+      { key: "autor", label: "Autor", type: "text", card: true },
+      { key: "estado", label: "Estado", type: "select", options: ["Por leer", "Leyendo", "Leído"], chip: true, default: "Por leer" },
+      { key: "paginas", label: "Páginas", type: "number" },
+      { key: "pagina", label: "Voy en la página", type: "number", card: true, meter: true, of: "paginas" },
+      { key: "calificacion", label: "Calificación", type: "select", options: ["★★★★★", "★★★★", "★★★", "★★", "★"], card: true },
+      { key: "termina", label: "Quiero terminarlo", type: "date", card: true, due: true },
+      { key: "notas", label: "Ideas y citas", type: "textarea", card: true }] },
     { id: "notas", name: "Notas", icon: "i-note", color: "#ff9ad5", desc: "Ideas, apuntes y borradores.", builtin: true, enabled: true, fields: [
       { key: "titulo", label: "Título", type: "text", title: true, required: true },
       { key: "etiqueta", label: "Etiqueta", type: "select", options: ["Idea", "Negocio", "Contenido", "Legal", "Personal", "Otro"], chip: true },
@@ -2147,13 +2345,6 @@ body::before {
   ];
 
   const TEMPLATES = [
-    { name: "Suscripciones", icon: "i-repeat", color: "#4fe8ff", desc: "Netflix, Claude, hosting, dominios… y cuándo te cobran.", fields: [
-      { key: "servicio", label: "Servicio", type: "text", title: true, required: true }, { key: "monto", label: "Monto", type: "money", card: true },
-      { key: "ciclo", label: "Ciclo", type: "select", options: ["Mensual", "Anual", "Semanal"], chip: true }, { key: "cobro", label: "Próximo cobro", type: "date", card: true, due: true },
-      { key: "metodo", label: "Método", type: "select", options: ["Tarjeta", "Yape / Plin", "Transferencia"], card: true }, { key: "estado", label: "Estado", type: "select", options: ["Activa", "Cancelada"], chip: true, default: "Activa" }] },
-    { name: "Salud", icon: "i-heart", color: "#ff5a6e", desc: "Citas, medicamentos, análisis y seguros.", fields: [
-      { key: "concepto", label: "Concepto", type: "text", title: true, required: true }, { key: "tipo", label: "Tipo", type: "select", options: ["Cita", "Medicamento", "Análisis", "Vacuna", "Seguro"], chip: true },
-      { key: "fecha", label: "Fecha", type: "date", card: true, due: true }, { key: "lugar", label: "Clínica / médico", type: "text", card: true }, { key: "monto", label: "Costo", type: "money", card: true }, { key: "notas", label: "Indicaciones", type: "textarea", card: true }] },
     { name: "Mascotas", icon: "i-paw", color: "#ffc35a", desc: "Vacunas, desparasitación y veterinario.", fields: [
       { key: "concepto", label: "Concepto", type: "text", title: true, required: true }, { key: "mascota", label: "Mascota", type: "text", chip: false, card: true },
       { key: "tipo", label: "Tipo", type: "select", options: ["Vacuna", "Desparasitación", "Veterinario", "Baño", "Comida"], chip: true }, { key: "proxima", label: "Próxima fecha", type: "date", card: true, due: true }, { key: "monto", label: "Costo", type: "money", card: true }] },
@@ -2177,7 +2368,7 @@ body::before {
       const m = list.find(x => x.id === def.id);
       if (!m) { list.push(clone(def)); return; }
       m.builtin = true;
-      def.fields.forEach(df => { if (!m.fields.some(f => f.key === df.key)) m.fields.push({ ...clone(df), hidden: true }); });
+      def.fields.forEach(df => { if (!m.fields.some(f => f.key === df.key)) m.fields.push(clone(df)); }); // campo nuevo de una versión posterior
     });
     list.forEach(m => { if (!m.fields.some(f => f.title)) { const f = m.fields.find(x => !x.hidden) || m.fields[0]; if (f) f.title = true; } });
     return list;
@@ -2236,7 +2427,7 @@ body::before {
   function matchItem(m, it, q) {
     if (!q) return true;
     const fq = fold(q);
-    return m.fields.some(f => f.type !== "password" && fold(it.data[f.key]).includes(fq));
+    return m.fields.some(f => f.type !== "password" && f.type !== "habit" && fold(f.type === "file" ? (it.data[f.key] || {}).name : it.data[f.key]).includes(fq));
   }
   function sortItems(m, list) {
     const due = m.fields.find(f => f.due && !f.hidden);
@@ -2287,7 +2478,7 @@ body::before {
     }
     let alarm = ("recordatorio" in it.data) ? ALARM_MIN[it.data.recordatorio] : undefined;
     if (alarm === undefined) alarm = allDay ? 900 : 60; // todo el día: 9:00 a. m. del día anterior
-    const desc = m.fields.filter(x => !x.hidden && !x.title && x.key !== f.key && x.key !== "recordatorio" && x.type !== "password" && it.data[x.key] !== undefined && it.data[x.key] !== "" && it.data[x.key] !== false)
+    const desc = m.fields.filter(x => !x.hidden && !x.title && x.key !== f.key && x.key !== "recordatorio" && !["password", "file", "habit"].includes(x.type) && it.data[x.key] !== undefined && it.data[x.key] !== "" && it.data[x.key] !== false)
       .map(x => `${x.label}: ${x.type === "money" ? money(it.data[x.key]) : x.type === "checkbox" ? "Sí" : it.data[x.key]}`).join("\n");
     return { uid: `${it.id}-${f.key}@mdz-sanctuary`, summary: m.id === "agenda" ? title : `${m.name}: ${title}`, start: d, end, allDay, location: it.data.lugar || it.data.tienda || "", description: `${desc}${desc ? "\n" : ""}Creado desde MDZ Sanctuary`, alarm };
   }
@@ -2322,6 +2513,19 @@ body::before {
     return `https://calendar.google.com/calendar/render?${p.toString()}`;
   }
   function itemEvents(m, it) { return m.fields.filter(f => f.due && !f.hidden).map(f => eventFor(m, it, f)).filter(Boolean); }
+
+  // ---------- Hábitos ----------
+  function habitDays(v) { return Array.isArray(v) ? v : []; }
+  function habitStreak(days) {
+    const set = new Set(days); let n = 0; const d = new Date();
+    if (!set.has(todayISOFrom(d))) d.setDate(d.getDate() - 1);
+    while (set.has(todayISOFrom(d))) { n++; d.setDate(d.getDate() - 1); }
+    return n;
+  }
+  function habitWeek(days) { const d = new Date(); const dow = (d.getDay() + 6) % 7; d.setDate(d.getDate() - dow); const start = todayISOFrom(d); return days.filter(x => x >= start).length; }
+  function fmtBytes(n) { return n > 1048576 ? `${(n / 1048576).toFixed(1)} MB` : `${Math.max(1, Math.round(n / 1024))} KB`; }
+  // ---------- Presupuestos (Finanzas) ----------
+  function budgetsOf() { const m = modById("finanzas"); return (m && m.budgets) || {}; }
 
   // =========================================================================
   // INTERFAZ
@@ -2393,6 +2597,12 @@ body::before {
     }
     if (m.id === "baterias") { const hs = items.map(i => Number(i.data.salud)).filter(n => n > 0); const avg = hs.length ? Math.round(hs.reduce((a, b) => a + b, 0) / hs.length) : 0; const low = hs.filter(h => h < 80).length; return [K("Equipos", String(items.length), "registrados"), K("Salud promedio", hs.length ? `${avg}%` : "—", "de las baterías", avg && avg < 80 ? "neg" : "pos"), K("Bajo 80%", String(low), "toca evaluar el cambio", low ? "neg" : "pos")]; }
     if (m.id === "pendientes") { const open = items.filter(i => !isDone(m, i)); const late = open.filter(i => { const d = parseDateVal("date", i.data.fecha); return d && daysFromToday(d) < 0; }).length; return [K("Abiertos", String(open.length), "por hacer"), K("Vencidos", String(late), "fecha límite pasada", late ? "neg" : "pos"), K("Hechos", String(items.length - open.length), "completados", "pos")]; }
+    if (m.id === "suscripciones") { const act = items.filter(i => i.data.estado !== "Cancelada"); const monthly = act.reduce((s, i) => s + (Number(i.data.monto) || 0) * (i.data.ciclo === "Anual" ? 1 / 12 : i.data.ciclo === "Semanal" ? 52 / 12 : 1), 0); const next = dueEntries(60).find(e => e.m.id === m.id); return [K("Activas", String(act.length), "suscripciones"), K("Al mes", money(monthly), `${money(monthly * 12)} al año`), K("Próximo cobro", next ? fmtDate(next.d) : "—", next ? titleOf(m, next.it) : "Nada en 60 días")]; }
+    if (m.id === "salud") { const next = dueEntries(365).find(e => e.m.id === m.id); const year = String(new Date().getFullYear()); const cost = items.filter(i => String(i.data.fecha || "").startsWith(year)).reduce((s, i) => s + (Number(i.data.monto) || 0), 0); return [K("Próxima cita", next ? fmtDT(next.d) : "—", next ? titleOf(m, next.it) : "Nada agendado"), K("Pendientes", String(items.filter(i => !isDone(m, i)).length), "citas y controles"), K(`Gasto ${year}`, money(cost), "en salud")]; }
+    if (m.id === "documentos") { const soon = dueEntries(90).filter(e => e.m.id === m.id); const late = soon.filter(e => daysFromToday(e.d) < 0).length; return [K("Documentos", String(items.length), `${items.filter(i => i.data.archivo).length} con archivo cifrado`), K("Vencen en 90 días", String(soon.length), "renovar a tiempo", soon.length ? "neg" : "pos"), K("Vencidos", String(late), late ? "renuévalos" : "todo al día", late ? "neg" : "pos")]; }
+    if (m.id === "metas") { const act = items.filter(i => !isDone(m, i)); const saved = items.filter(i => i.data.tipo === "Ahorro").reduce((s, i) => s + (Number(i.data.actual) || 0), 0); const avg = act.length ? Math.round(act.reduce((s, i) => s + Math.min(100, (Number(i.data.actual) || 0) / (Number(i.data.objetivo) || 1) * 100), 0) / act.length) : 0; return [K("En curso", String(act.length), "metas activas"), K("Avance promedio", `${avg}%`, "de las metas en curso"), K("Ahorrado", money(saved), "en metas de ahorro", "pos"), K("Logradas", String(items.length - act.length), "cumplidas", "pos")]; }
+    if (m.id === "habitos") { const today = todayISO(); const doneT = items.filter(i => habitDays(i.data.registro).includes(today)).length; const best = Math.max(0, ...items.map(i => habitStreak(habitDays(i.data.registro)))); return [K("Hoy", `${doneT}/${items.length}`, "hábitos marcados", items.length && doneT === items.length ? "pos" : ""), K("Mejor racha", `${best} día(s)`, "seguidos"), K("Hábitos", String(items.length), "en seguimiento")]; }
+    if (m.id === "lectura") { const year = String(new Date().getFullYear()); const reading = items.filter(i => i.data.estado === "Leyendo").length; const read = items.filter(i => i.data.estado === "Leído").length; return [K("Leyendo", String(reading), "ahora"), K("Leídos", String(read), "en total", "pos"), K("Por leer", String(items.filter(i => i.data.estado === "Por leer" || !i.data.estado).length), "en la lista")]; }
     const moneyF = m.fields.filter(f => f.type === "money" && !f.hidden);
     const out = [K("Registros", String(items.length), m.name)];
     moneyF.slice(0, 1).forEach(f => out.push(K(`Total ${f.label.toLowerCase()}`, money(items.reduce((a, i) => a + (Number(i.data[f.key]) || 0), 0)), "suma de todos")));
@@ -2400,10 +2610,26 @@ body::before {
     return out;
   }
   function catBarsHTML(ym) {
-    const t = finTotals(ym); const rows = Object.entries(t.cats).sort((a, b) => b[1] - a[1]).slice(0, 7);
+    const t = finTotals(ym), B = budgetsOf();
+    const cats = new Set([...Object.keys(t.cats), ...Object.keys(B).filter(c => Number(B[c]) > 0)]);
+    const rows = [...cats].map(c => [c, t.cats[c] || 0]).sort((a, b) => b[1] - a[1]).slice(0, 9);
     if (!rows.length) return `<div class="empty">Sin gastos registrados en ${escapeHtml(monthLabel(ym))}.</div>`;
-    return `<div class="bars" role="list">${rows.map(([c, v]) => { const pct = t.out ? Math.round(v / t.out * 100) : 0; return `<div class="bar-row" role="listitem" title="${escapeAttr(`${c}: ${money(v)} (${pct}% del gasto)`)}"><span>${escapeHtml(c)}</span><div class="bar-track"><div class="bar-fill" style="width:${Math.max(3, pct)}%"></div></div><span>${escapeHtml(money(v))}</span></div>`; }).join("")}</div>`;
+    const anyB = Object.values(B).some(x => Number(x) > 0);
+    return `${anyB ? `<p class="hint-text">Con presupuesto, la barra muestra cuánto llevas de tu límite; sin él, su parte del gasto total.</p>` : ""}<div class="bars" role="list">${rows.map(([c, v]) => {
+      const lim = Number(B[c]) || 0;
+      if (lim) { const pct = Math.round(v / lim * 100), over = v > lim; return `<div class="bar-row" role="listitem" title="${escapeAttr(`${c}: ${money(v)} de ${money(lim)} (${pct}%)`)}"><span>${escapeHtml(c)}${over ? " ⚠" : ""}</span><div class="bar-track"><div class="bar-fill" style="width:${Math.max(3, Math.min(100, pct))}%; ${over ? "background:var(--bad); box-shadow:0 0 12px var(--bad);" : pct >= 85 ? "background:var(--warn); box-shadow:none;" : ""}"></div></div><span>${escapeHtml(money(v))}<small style="display:block; color:var(--ink-3); font-size:.66rem;">de ${escapeHtml(money(lim))}</small></span></div>`; }
+      const pct = t.out ? Math.round(v / t.out * 100) : 0;
+      return `<div class="bar-row" role="listitem" title="${escapeAttr(`${c}: ${money(v)} (${pct}% del gasto)`)}"><span>${escapeHtml(c)}</span><div class="bar-track"><div class="bar-fill" style="width:${Math.max(3, pct)}%; opacity:.7"></div></div><span>${escapeHtml(money(v))}</span></div>`;
+    }).join("")}</div>`;
   }
+  function budgetWarning(cat, ym) {
+    const lim = Number(budgetsOf()[cat]) || 0; if (!lim || !cat || !ym) return "";
+    const v = finTotals(ym).cats[cat] || 0;
+    if (v > lim) return `⚠ Superaste tu presupuesto de ${cat}: ${money(v)} de ${money(lim)}.`;
+    if (v >= lim * 0.85) return `Vas en ${Math.round(v / lim * 100)}% de tu presupuesto de ${cat}.`;
+    return "";
+  }
+  function overBudgetCount(ym) { const t = finTotals(ym), B = budgetsOf(); return Object.keys(B).filter(c => Number(B[c]) > 0 && (t.cats[c] || 0) > Number(B[c])).length; }
 
   // ---------- Inicio ----------
   function homeHTML() {
@@ -2416,7 +2642,11 @@ body::before {
     if (mods.includes("coche")) { const m = modById("coche"); const pend = itemsOf("coche").filter(i => !isDone(m, i)); const debt = pend.reduce((a, i) => a + (Number(i.data.monto) || 0), 0); k.push(kpi("Vehículo por pagar", money(debt), `${pend.length} pendiente(s)`, "i-car", { route: "coche", cls: debt ? "neg" : "", mc: m.color })); }
     if (mods.includes("vault")) { const v = vaultStats(); k.push(kpi("Bóveda", `${v.total} accesos`, `${v.weak} débiles · ${v.reused} repetidas`, "i-key", { route: "vault", mc: modById("vault").color })); }
     if (mods.includes("pendientes")) { const m = modById("pendientes"); const open = itemsOf("pendientes").filter(i => !isDone(m, i)).length; k.push(kpi("Pendientes", String(open), "tareas abiertas", "i-check", { route: "pendientes", mc: m.color })); }
-    if (mods.includes("baterias")) { const hs = itemsOf("baterias").map(i => Number(i.data.salud)).filter(n => n > 0); const low = hs.filter(h => h < 80).length; k.push(kpi("Baterías", hs.length ? `${Math.round(hs.reduce((a, b) => a + b, 0) / hs.length)}%` : "—", `${low} equipo(s) bajo 80%`, "i-battery", { route: "baterias", cls: low ? "neg" : "", mc: modById("baterias").color })); }
+    if (mods.includes("finanzas") && Object.keys(budgetsOf()).length) { const n = overBudgetCount(S.finMonth); k.push(kpi("Presupuestos", n ? `${n} excedido(s)` : "En orden", monthLabel(S.finMonth), "i-wallet", { route: "finanzas", cls: n ? "neg" : "pos", mc: modById("finanzas").color })); }
+    if (mods.includes("suscripciones")) { const act = itemsOf("suscripciones").filter(i => i.data.estado !== "Cancelada"); const monthly = act.reduce((s, i) => s + (Number(i.data.monto) || 0) * (i.data.ciclo === "Anual" ? 1 / 12 : i.data.ciclo === "Semanal" ? 52 / 12 : 1), 0); k.push(kpi("Suscripciones", money(monthly), `al mes · ${act.length} activa(s)`, "i-repeat", { route: "suscripciones", mc: modById("suscripciones").color })); }
+    if (mods.includes("habitos") && itemsOf("habitos").length) { const hs = itemsOf("habitos"); const t = todayISO(); const n = hs.filter(i => habitDays(i.data.registro).includes(t)).length; k.push(kpi("Hábitos de hoy", `${n}/${hs.length}`, n === hs.length ? "¡Todo hecho!" : "por marcar", "i-bolt", { route: "habitos", cls: n === hs.length ? "pos" : "", mc: modById("habitos").color })); }
+    if (mods.includes("documentos")) { const soon = dueEntries(90).filter(e => e.m.id === "documentos").length; if (soon) k.push(kpi("Documentos", String(soon), "por vencer en 90 días", "i-doc", { route: "documentos", cls: "neg", mc: modById("documentos").color })); }
+    if (mods.includes("baterias") && itemsOf("baterias").length) { const hs = itemsOf("baterias").map(i => Number(i.data.salud)).filter(n => n > 0); const low = hs.filter(h => h < 80).length; k.push(kpi("Baterías", hs.length ? `${Math.round(hs.reduce((a, b) => a + b, 0) / hs.length)}%` : "—", `${low} equipo(s) bajo 80%`, "i-battery", { route: "baterias", cls: low ? "neg" : "", mc: modById("baterias").color })); }
     const upcoming = dueEntries(45).slice(0, 10);
     const hour = new Date().getHours(), greet = hour < 12 ? "Buenos días" : hour < 19 ? "Buenas tardes" : "Buenas noches";
     return `
@@ -2469,7 +2699,8 @@ body::before {
     const view = (prefs.views || {})[m.id] || "cards";
     const chipF = m.fields.find(x => x.chip && x.type === "select" && !x.hidden);
     const hasDue = m.fields.some(x => x.due && !x.hidden);
-    const extra = m.id === "finanzas" ? `<div class="panel lg"><div class="panel-head"><div class="month-nav"><button type="button" class="btn btn-glass btn-icon" data-act="fin-prev" aria-label="Mes anterior"><svg class="i" style="transform:rotate(-90deg)"><use href="#i-up"/></svg></button><b>${escapeHtml(monthLabel(S.finMonth))}</b><button type="button" class="btn btn-glass btn-icon" data-act="fin-next" aria-label="Mes siguiente"><svg class="i" style="transform:rotate(90deg)"><use href="#i-up"/></svg></button></div><span class="count">GASTO POR CATEGORÍA</span></div>${catBarsHTML(S.finMonth)}</div>`
+    const extra = m.id === "finanzas" ? `<div class="panel lg"><div class="panel-head"><div class="month-nav"><button type="button" class="btn btn-glass btn-icon" data-act="fin-prev" aria-label="Mes anterior"><svg class="i" style="transform:rotate(-90deg)"><use href="#i-up"/></svg></button><b>${escapeHtml(monthLabel(S.finMonth))}</b><button type="button" class="btn btn-glass btn-icon" data-act="fin-next" aria-label="Mes siguiente"><svg class="i" style="transform:rotate(90deg)"><use href="#i-up"/></svg></button></div><span class="row-tools"><span class="count">GASTO POR CATEGORÍA</span>${canEdit() ? `<button type="button" class="btn btn-glass btn-sm" data-act="budgets">Presupuestos</button>` : ""}</span></div>${catBarsHTML(S.finMonth)}</div>`
+      : m.id === "vault" ? auditHTML(m)
       : m.id === "coche" ? `<div class="panel lg"><div class="panel-head"><h3>Consultas rápidas (Perú)</h3><p>Se abren en una pestaña nueva</p></div><div class="links">
           <a href="https://www.sat.gob.pe/" target="_blank" rel="noopener noreferrer">Papeletas SAT Lima</a><a href="https://www.sutran.gob.pe/" target="_blank" rel="noopener noreferrer">SUTRAN</a>
           <a href="https://www.apeseg.org.pe/" target="_blank" rel="noopener noreferrer">Consulta SOAT (APESEG)</a><a href="https://www.gob.pe/mtc" target="_blank" rel="noopener noreferrer">Revisión técnica (MTC)</a><a href="https://www.sunarp.gob.pe/" target="_blank" rel="noopener noreferrer">SUNARP vehicular</a></div></div>` : "";
@@ -2494,6 +2725,21 @@ body::before {
         <div id="modList">${listHTML(m)}</div>
       </section>`;
   }
+  function auditHTML(m) {
+    const items = itemsOf("vault"), counts = {}, yearAgo = Date.now() - 365 * 864e5;
+    items.forEach(i => { if (i.data.pass) counts[i.data.pass] = (counts[i.data.pass] || 0) + 1; });
+    const issues = items.map(i => {
+      const r = [];
+      if (i.data.pass && passStrength(i.data.pass) <= 2) r.push("débil");
+      if (i.data.pass && counts[i.data.pass] > 1) r.push(`repetida en ${counts[i.data.pass]} sitios`);
+      if (!i.data.pass) r.push("sin contraseña");
+      const ch = i.data.pass__changed ? Date.parse(i.data.pass__changed) : Date.parse(i.updated_at || "");
+      if (i.data.pass && ch && ch < yearAgo) r.push("sin cambiar hace más de un año");
+      return { i, r };
+    }).filter(x => x.r.length);
+    return `<div class="panel lg"><div class="panel-head"><div><h3>Auditoría de contraseñas</h3><p>${issues.length ? `${issues.length} acceso(s) conviene revisar` : "Todo en orden: sin contraseñas débiles ni repetidas."}</p></div>${issues.length ? `<span class="tag hot">${issues.length} por mejorar</span>` : `<span class="tag ok">OK</span>`}</div>
+      ${issues.length ? `<div class="timeline">${issues.slice(0, 8).map(x => `<div class="tl-row" data-act="edit" data-id="${escapeAttr(x.i.id)}" style="grid-template-columns:minmax(0,1fr) auto;"><div class="tl-main"><strong>${escapeHtml(titleOf(m, x.i))}</strong><span class="late">${escapeHtml(x.r.join(" · "))}</span></div><span class="btn btn-glass btn-sm">${canEdit() ? "Cambiar" : "Ver"}</span></div>`).join("")}</div>` : ""}</div>`;
+  }
   function filteredItems(m) {
     const f = S.filters[m.id] || { q: "", chip: "ALL" };
     const chipF = m.fields.find(x => x.chip && x.type === "select" && !x.hidden);
@@ -2517,6 +2763,8 @@ body::before {
   function plainValue(f, v, q) {
     if (v === undefined || v === null || v === "") return `<span style="color:var(--ink-3)">—</span>`;
     if (f.type === "password") return "••••••••";
+    if (f.type === "file") return v && v.name ? `📎 ${escapeHtml(v.name)}` : "—";
+    if (f.type === "habit") return `${habitStreak(habitDays(v))} día(s) de racha`;
     if (f.type === "money") return escapeHtml(money(v));
     if (f.type === "checkbox") return v ? "Sí" : "No";
     if (f.type === "date" || f.type === "datetime") { const d = parseDateVal(f.type, v); return d ? escapeHtml(f.type === "date" ? fmtDate(d) : fmtDT(d)) : escapeHtml(v); }
@@ -2537,6 +2785,17 @@ body::before {
       const v = d[f.key];
       if (f.type === "checkbox") { if (f.card || /hech/i.test(f.key)) rows.push(`<div class="v-row"><span>${escapeHtml(f.label)}</span><span class="v-val">${v ? "Sí" : "No"}</span><span class="v-actions">${edit ? `<button type="button" class="v-btn" data-act="toggle-check" data-id="${escapeAttr(it.id)}" data-key="${escapeAttr(f.key)}" title="${v ? "Marcar como no hecho" : "Marcar como hecho"}"><svg><use href="#i-check"/></svg></button>` : ""}</span></div>`); return; }
       if (!f.card) return;
+      if (f.type === "habit") {
+        const days = habitDays(v), today = todayISO(), doneToday = days.includes(today), streak = habitStreak(days), wk = habitWeek(days), goal = Number(d.meta_semana) || 7;
+        const dots = Array.from({ length: 14 }, (_, k) => { const x = new Date(); x.setDate(x.getDate() - 13 + k); const iso = todayISOFrom(x); return `<i title="${escapeAttr(fmtDate(x))}" style="background:${days.includes(iso) ? "var(--mc, var(--acc))" : "rgba(255,255,255,.1)"}; ${iso === today ? "outline:1px solid rgba(255,255,255,.6);" : ""}"></i>`; }).join("");
+        rows.push(`<div class="v-row" style="grid-template-columns:minmax(0,1fr) auto;"><div><div class="habit-dots">${dots}</div><span class="hint-text">Racha: <b style="color:#fff">${streak} día(s)</b> · Semana: ${wk}/${goal}</span></div><span class="v-actions">${edit ? `<button type="button" class="btn ${doneToday ? "btn-glass" : "btn-acc"} btn-sm" data-act="habit-today" data-id="${escapeAttr(it.id)}" data-key="${escapeAttr(f.key)}">${doneToday ? "Hecho hoy ✓" : "Marcar hoy"}</button>` : ""}</span></div>`);
+        return;
+      }
+      if (f.type === "file") {
+        if (!v || !v.path) return;
+        rows.push(`<div class="v-row"><span>${escapeHtml(f.label)}</span><span class="v-val">${escapeHtml(v.name)}<span class="rel">${escapeHtml(fmtBytes(v.size || 0))} · cifrado</span></span><span class="v-actions"><button type="button" class="v-btn" data-act="file-get" data-id="${escapeAttr(it.id)}" data-key="${escapeAttr(f.key)}" title="Descifrar y descargar"><svg><use href="#i-download"/></svg></button></span></div>`);
+        return;
+      }
       if (f.type === "textarea") { if (v) notes.push(`<div class="v-notes">${highlight(v, q)}</div>`); return; }
       if (f.type === "password") {
         if (!v) return;
@@ -2550,6 +2809,7 @@ body::before {
       if (f.type === "money") val = escapeHtml(money(v));
       else if (f.type === "date" || f.type === "datetime") { const dd = parseDateVal(f.type, v); if (dd) { const r = relInfo(dd, f.type); val = `${escapeHtml(f.type === "date" ? fmtDate(dd) : fmtDT(dd))}${f.due && !done ? `<span class="${r.cls}">${escapeHtml(r.text)}</span>` : ""}`; } else val = escapeHtml(v); }
       else if (f.type === "url") { const h = safeHref(v); mono = true; val = h ? `<a class="ext-link" href="${escapeAttr(h)}" target="_blank" rel="noopener noreferrer">${highlight(v, q)}</a>` : highlight(v, q); act = `<button type="button" class="v-btn" data-act="copy" data-id="${escapeAttr(it.id)}" data-key="${escapeAttr(f.key)}" title="Copiar"><svg><use href="#i-copy"/></svg></button>`; }
+      else if (f.meter && f.of) { const tot = Number(d[f.of]) || 0, cur = Number(v) || 0, pc = tot ? Math.max(0, Math.min(100, Math.round(cur / tot * 100))) : 0; const fmt = x => f.type === "money" ? money(x) : Number(x).toLocaleString("es-PE"); val = `${escapeHtml(fmt(cur))}${tot ? ` de ${escapeHtml(fmt(tot))} · <b>${pc}%</b>` : ""}<div class="meter"><i style="width:${pc}%; background:var(--mc, var(--acc))"></i></div>`; }
       else if (f.meter) { const n2 = Math.max(0, Math.min(100, Number(v) || 0)); const col = n2 >= 85 ? "var(--ok)" : n2 >= 75 ? "var(--warn)" : "var(--bad)"; val = `${n2}%<div class="meter"><i style="width:${n2}%; background:${col}"></i></div>`; }
       else if (f.type === "number") val = escapeHtml(Number(v).toLocaleString("es-PE"));
       else { val = highlight(v, q); mono = f.copy || f.type === "email" || f.type === "phone"; }
@@ -2595,10 +2855,19 @@ body::before {
         <div>${S.modules.map((m, i) => `<div class="mod-line" style="--mc:${escapeAttr(m.color || "")}"><div class="seal">${iconHTML(m.icon)}</div><div class="n">${escapeHtml(m.name)}<small>${itemsOf(m.id).length} registro(s) · ${m.fields.filter(f => !f.hidden).length} campos${m.enabled === false ? " · oculto" : ""}</small></div>
           ${dev ? `<span class="fe-btns"><button type="button" class="v-btn" data-act="mod-up" data-i="${i}" title="Subir" ${i === 0 ? "disabled" : ""}><svg><use href="#i-up"/></svg></button><button type="button" class="v-btn" data-act="mod-down" data-i="${i}" title="Bajar" ${i === S.modules.length - 1 ? "disabled" : ""}><svg><use href="#i-down"/></svg></button><button type="button" class="v-btn" data-act="mod-toggle" data-i="${i}" title="${m.enabled === false ? "Mostrar" : "Ocultar"}"><svg><use href="#${m.enabled === false ? "i-eye-off" : "i-eye"}"/></svg></button><button type="button" class="v-btn" data-act="edit-module" data-mod="${escapeAttr(m.id)}" title="Personalizar"><svg><use href="#i-edit"/></svg></button></span>` : ""}</div>`).join("")}</div>
       </section>
+      ${dev ? `<section class="panel lg">
+        <div class="panel-head"><h3>Avisos por Telegram</h3><span class="count">GRATIS</span></div>
+        <div class="set-row"><div class="t"><b>Recibir avisos</b><small>Un día antes a las 9:00 y el mismo día a las 8:00 (hora de Lima). Eventos y citas: según su aviso. Nunca se envía nada de la Bóveda.</small></div>
+          <select data-tg="mode"><option value="off" ${!S.tg?.enabled ? "selected" : ""}>Apagado</option><option value="titulo" ${S.tg?.enabled && S.tg.detail !== "generico" ? "selected" : ""}>Con el título</option><option value="generico" ${S.tg?.enabled && S.tg.detail === "generico" ? "selected" : ""}>Genérico (sin detalles)</option></select></div>
+        <div class="set-row"><div class="t"><b>Probar conexión</b><small>Manda un mensaje de prueba a tu Telegram ahora.</small></div><button type="button" class="btn btn-glass btn-sm" data-act="tg-test"><svg class="i"><use href="#i-send"/></svg>Probar</button></div>
+        <div class="set-row"><div class="t"><b>Volver a programar todo</b><small>Útil si cambiaste muchas fechas en otro dispositivo.</small></div><button type="button" class="btn btn-glass btn-sm" data-act="tg-resync" ${S.tg?.enabled ? "" : "disabled"}>Reprogramar</button></div>
+        <p class="hint-text">El texto del aviso se guarda sin cifrar en la tabla <code>mdz_reminders</code> para que Supabase pueda enviarlo. Elige “Genérico” si no quieres que se vea el título. Configuración del bot: ver la guía de instalación.</p>
+      </section>` : ""}
       <section class="panel lg">
         <div class="panel-head"><h3>Apariencia</h3><span class="count">SOLO ESTE DISPOSITIVO</span></div>
         <div class="set-row"><div class="t"><b>Color de acento</b></div><div class="swatches">${Object.entries(THEMES).map(([k, [n, c]]) => `<button type="button" class="swatch ${prefs.theme === k ? "active" : ""}" style="--sw:${c}" data-act="theme" data-val="${k}" title="${n}" aria-label="${n}"></button>`).join("")}</div></div>
         <div class="set-row"><div class="t"><b>Muro de ojos dentro de la app</b></div>${sel("wall", [["tenue", "Tenue"], ["visible", "Visible"], ["oculto", "Oculto"]])}</div>
+        <div class="set-row"><div class="t"><b>Instalar como app</b><small>${/iPhone|iPad/.test(navigator.userAgent) ? "En Safari: botón Compartir → “Agregar a inicio”." : "En Chrome: menú ⋮ → “Instalar app” o “Agregar a la pantalla principal”."}</small></div>${window.matchMedia("(display-mode: standalone)").matches ? `<span class="tag ok">Instalada</span>` : (installPrompt ? `<button type="button" class="btn btn-glass btn-sm" data-act="install">Instalar</button>` : "")}</div>
       </section>
       <section class="panel lg">
         <div class="panel-head"><h3>Datos</h3></div>
@@ -2643,6 +2912,8 @@ body::before {
     const a = `name="${escapeAttr(name)}" id="${escapeAttr(name)}" ${dis} ${req}`;
     switch (f.type) {
       case "textarea": return `<textarea ${a} rows="3">${escapeHtml(val)}</textarea>`;
+      case "habit": { const days = habitDays(v); return `<p class="hint-text" style="min-height:44px; display:flex; align-items:center;">${days.length ? `${days.length} día(s) marcados · racha de ${habitStreak(days)}` : "Se llena con el botón “Marcar hoy” de la tarjeta."}</p>`; }
+      case "file": return `${v && v.path ? `<div class="hint-text" style="display:flex; gap:8px; align-items:center; flex-wrap:wrap;">📎 ${escapeHtml(v.name)} (${escapeHtml(fmtBytes(v.size || 0))})${ro ? "" : `<label class="check" style="font-size:.74rem;"><input type="checkbox" name="${escapeAttr(name)}__del" /> Quitar</label>`}</div>` : ""}${ro ? "" : `<input type="file" name="${escapeAttr(name)}" id="${escapeAttr(name)}" accept="application/pdf,image/*" />`}<span class="hint-text">Se cifra antes de subir · máx. 10 MB</span>`;
       case "select": { const opts = f.options || []; const extra = val && !opts.includes(val) ? [val] : []; return `<select ${a}><option value="">—</option>${[...opts, ...extra].map(o => `<option ${o === val ? "selected" : ""}>${escapeHtml(o)}</option>`).join("")}</select>`; }
       case "checkbox": return `<label class="check" style="min-height:44px;"><input type="checkbox" ${a} ${val === true ? "checked" : ""} /> <span>Sí</span></label>`;
       case "money": return `<input type="number" step="0.01" min="0" inputmode="decimal" ${a} value="${escapeAttr(val)}" placeholder="0.00" />`;
@@ -2679,17 +2950,31 @@ body::before {
   async function submitItemForm(form) {
     const m = modById(modalCtx.modId), err = $("itemErr");
     const data = modalCtx.id ? { ...(S.items.find(i => i.id === modalCtx.id)?.data || {}) } : {};
+    const itemId = modalCtx.id || modalCtx.newId || (modalCtx.newId = uuid());
+    const oldFiles = [];
     for (const f of visibleFields(m)) {
+      if (f.type === "habit") continue;
+      if (f.type === "file") {
+        const inp = form.elements[`f_${f.key}`], del = form.elements[`f_${f.key}__del`], file = inp && inp.files && inp.files[0];
+        if (file || (del && del.checked)) { if (data[f.key] && data[f.key].path) oldFiles.push(data[f.key].path); delete data[f.key]; }
+        if (file) { err.textContent = "Cifrando archivo…"; try { data[f.key] = await uploadEncryptedFile(itemId, file); } catch (ex) { err.textContent = ex.message; return; } }
+        if (f.required && !data[f.key]) { err.textContent = `Adjunta “${f.label}”.`; return; }
+        continue;
+      }
       const el = form.elements[`f_${f.key}`]; if (!el) continue;
       let v = f.type === "checkbox" ? el.checked : el.value.trim();
       if ((f.type === "number" || f.type === "money") && v !== "") { v = Number(v); if (!isFinite(v)) { err.textContent = `${f.label}: número no válido.`; return; } }
       if (f.required && (v === "" || v === false)) { err.textContent = `Completa “${f.label}”.`; el.focus(); return; }
+      if (f.type === "password" && v && v !== data[f.key]) data[`${f.key}__changed`] = new Date().toISOString();
       if (v === "" || v === false) delete data[f.key]; else data[f.key] = v;
     }
     err.textContent = "Cifrando y guardando…";
-    const ok = await saveItem(m.id, modalCtx.id, data);
+    const ok = await saveItem(m.id, itemId, data);
     if (!ok) { err.textContent = "No se pudo guardar."; return; }
-    closeModal(); render(); showToast("Guardado y cifrado.");
+    if (oldFiles.length) sb.storage.from(FILE_BUCKET).remove(oldFiles).then(() => {}, () => {});
+    closeModal(); render();
+    const warn = m.id === "finanzas" && data.tipo !== "Ingreso" ? budgetWarning(data.categoria, String(data.fecha || "").slice(0, 7)) : "";
+    showToast(warn || "Guardado y cifrado.", warn ? 4800 : 2600);
   }
 
   // ---------- Personalizar / crear módulos ----------
@@ -2872,6 +3157,29 @@ body::before {
         catch (ex) { showToast(`No se pudo importar: ${ex.message}`, 4200); }
         break;
       }
+      case "habit-today": {
+        const it = S.items.find(i => i.id === id); if (!it) break;
+        const t = todayISO(), days = habitDays(it.data[el.dataset.key]);
+        const next = days.includes(t) ? days.filter(x => x !== t) : [...days, t].sort().slice(-400);
+        if (await saveItem(it.module, it.id, { ...it.data, [el.dataset.key]: next })) { refreshList(); if (!days.includes(t)) { const s = habitStreak(next); showToast(s > 1 ? `¡Racha de ${s} días! 🔥` : "Hábito marcado."); } }
+        break;
+      }
+      case "file-get": {
+        const it = S.items.find(i => i.id === id); const meta = it && it.data[el.dataset.key]; if (!meta) break;
+        showToast("Descifrando…"); try { await downloadEncryptedFile(meta); showToast("Archivo descifrado en tu dispositivo."); } catch (ex) { showToast(`No se pudo abrir: ${ex.message}`, 4200); }
+        break;
+      }
+      case "budgets": {
+        const fin = modById("finanzas"), catF = fin.fields.find(f => f.key === "categoria"), B = budgetsOf();
+        modalCtx = { type: "budgets" };
+        openModal(`<h3>Presupuesto mensual por categoría</h3><p>Deja en blanco las categorías sin límite. Te aviso al llegar al 85% y al superarlo.</p>
+          <form id="budgetForm" class="form-grid">${(catF.options || []).map(c => `<div class="field"><label>${escapeHtml(c)}</label><input type="number" min="0" step="1" inputmode="decimal" name="${escapeAttr(c)}" value="${escapeAttr(B[c] || "")}" placeholder="S/ sin límite" /></div>`).join("")}</form>
+          <div class="modal-actions"><button type="button" class="btn btn-glass btn-sm" data-act="close-modal">Cancelar</button><button type="submit" form="budgetForm" class="btn btn-acc btn-sm">Guardar presupuestos</button></div>`, "lgw");
+        break;
+      }
+      case "tg-test": try { const r = await telegramTest(); showToast(r === "sent" ? "Mensaje enviado. Revisa tu Telegram." : "Faltan el token o el chat del bot en Supabase (ver la guía).", 4800); } catch (ex) { showToast(ex.message, 4800); } break;
+      case "tg-resync": try { const n = await resyncAllReminders(); showToast(`${n} aviso(s) programados.`); } catch (ex) { showToast(ex.message, 4800); } break;
+      case "install": if (installPrompt) { installPrompt.prompt(); installPrompt = null; render(); } break;
       case "mfa-enroll": startNativeMfaEnrollment(); break;
       case "mfa-confirm": confirmNativeMfaEnrollment(); break;
       case "mfa-unenroll": if (await askConfirm("¿Desvincular el 2FA?", "Tu cuenta dejará de pedir el código de 6 dígitos hasta que lo vuelvas a activar.", "Desvincular")) { closeModal(); unenrollNativeMfa(id); } else closeModal(); break;
@@ -2884,6 +3192,12 @@ body::before {
     if (f.id === "unlockForm") return unlockWithPhrase(e);
     if (f.id === "setupForm") return setupPhrase(e);
     if (f.id === "itemForm") { e.preventDefault(); return submitItemForm(f); }
+    if (f.id === "budgetForm") {
+      e.preventDefault(); const fin = modById("finanzas"), B = {};
+      [...f.elements].forEach(el => { if (el.name && Number(el.value) > 0) B[el.name] = Number(el.value); });
+      fin.budgets = B; if (await saveModules()) { closeModal(); render(); showToast("Presupuestos guardados."); }
+      return;
+    }
     if (f.id === "phraseForm") {
       e.preventDefault(); const err = $("phraseErr"), n1 = f.elements.n1.value, n2 = f.elements.n2.value;
       if (n1.length < 12) { err.textContent = "La nueva frase necesita 12 caracteres o más."; return; }
@@ -2915,6 +3229,13 @@ body::before {
   });
   document.addEventListener("change", e => {
     const t = e.target;
+    if (t.dataset.tg === "mode") {
+      const v = t.value; t.disabled = true;
+      saveTelegramConfig({ enabled: v !== "off", detail: v === "generico" ? "generico" : "titulo" })
+        .then(n => { showToast(v === "off" ? "Avisos por Telegram apagados." : `Avisos activados: ${n} programado(s).`); render(); })
+        .catch(ex => { showToast(ex.message, 4800); render(); });
+      return;
+    }
     if (t.dataset.pref) { prefs[t.dataset.pref] = t.dataset.pref === "wall" ? t.value : Number(t.value); savePrefs(); applyTheme(); if (S.route === "home") render(); showToast("Preferencia guardada en este dispositivo."); return; }
     if (t.dataset.ff && modalCtx?.type === "fe") {
       const i = Number(t.dataset.i), f = modalCtx.draft.fields[i], p = t.dataset.ff;
@@ -2945,6 +3266,8 @@ body::before {
   $("authPassInput").addEventListener("keyup", e => { if (e.getModifierState) $("capsLockWarning").classList.toggle("visible", e.getModifierState("CapsLock")); });
   $("totpCodeInput").addEventListener("input", e => { e.target.value = e.target.value.replace(/\D/g, "").slice(0, 6); e.target.classList.toggle("ready", e.target.value.length === 6); });
 
+  let installPrompt = null;
+  window.addEventListener("beforeinstallprompt", e => { e.preventDefault(); installPrompt = e; });
   // ---------- Arranque ----------
   applyTheme();
   tickClock();
