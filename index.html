@@ -992,7 +992,7 @@
 
   // =========================================================================
   // EL BESTIARIO (arte ASCII pixelado dibujado en un canvas, sin librerías)
-  // Araña · medusa · pulpo · tiburón · serpiente · cocodrilo.
+  // Araña · medusa · pulpo · tiburón · cocodrilo.
   // Cada criatura se dibuja a baja resolución (1 píxel = 1 carácter) y cada
   // celda se convierte en un carácter gris según su brillo.
   //   canal R = patas/tentáculos/aletas · G = cuerpo · B = fondo (telaraña, burbujas, agua)
@@ -1000,10 +1000,10 @@
   // =========================================================================
   const BEASTS = [
     { id: "arana",     name: "Araña",     guard: "La araña vigila la puerta.",      body: " .:-=coO0#@", leg: " .:/>>o", bg: " ..-" },
-    { id: "medusa",    name: "Medusa",    guard: "La medusa vigila la puerta.",     body: " .:~=oO0@@", leg: " .:;|!i", bg: " .°o" },
-    { id: "pulpo",     name: "Pulpo",     guard: "El pulpo vigila la puerta.",      body: " .:-=oO0#@", leg: " .:~=oO", bg: " .°o" },
-    { id: "tiburon",   name: "Tiburón",   guard: "El tiburón vigila la puerta.",    body: " .:-=+*#%@", leg: " .:/<<#", bg: " .~-" },
-    { id: "cocodrilo", name: "Cocodrilo", guard: "El cocodrilo vigila la puerta.",  body: " .:=xX#%@@", leg: " .:>>x", bg: " .~-" }
+    { id: "medusa",    name: "Medusa",    guard: "La medusa vigila la puerta.",     body: " .:~=oO0@@", leg: " .:;|!i", bg: " .°o", real: "glass" },
+    { id: "pulpo",     name: "Pulpo",     guard: "El pulpo vigila la puerta.",      body: " .:-=oO0#@", leg: " .:~=oO", bg: " .°o", real: "solid" },
+    { id: "tiburon",   name: "Tiburón",   guard: "El tiburón vigila la puerta.",    body: " .:-=+*#%@", leg: " .:/<<#", bg: " .~-", real: "solid" },
+    { id: "cocodrilo", name: "Cocodrilo", guard: "El cocodrilo vigila la puerta.",  body: " .:=xX#%@@", leg: " .:>>x", bg: " .~-", real: "solid" }
   ];
   const Spider = (() => {
     const cv = $("spiderCanvas");
@@ -1012,9 +1012,10 @@
     const [buf, bctx] = mk(), [acc, actx] = mk(), [buf2, bctx2] = mk(), [acc2, actx2] = mk();
     const reduce = window.matchMedia("(prefers-reduced-motion: reduce)");
     const RAMP_ACC = " .:+*#@";
-    const GREYS = ["#141414", "#1f1f1f", "#2d2d2d", "#3f3f3f", "#555", "#6e6e6e", "#8c8c8c", "#adadad"];
+    const GREYS = ["#141414", "#1f1f1f", "#2d2d2d", "#3f3f3f", "#555", "#6e6e6e", "#8c8c8c", "#adadad", "#c8c8c8", "#e4e4e4"];
+    const DENSE = " .:;+*oxO0#%@";
     const ROTATE_MS = 5000, FADE_S = 0.9;
-    let W = 0, H = 0, dpr = 1, cw = 9, ch = 14, cols = 0, rows = 0, fs = 15, bg = null, dither = null;
+    let W = 0, H = 0, dpr = 1, cw = 9, ch = 14, cols = 0, rows = 0, fs = 15, bg = null, dither = null, grain = null;
     let mode = "login", alarm = 0, enterT = 0, running = false, last = 0, raf = 0;
     let ptr = { x: -1, y: -1, t: 0 }, look = { x: 0, y: 0 }, flick = 0;
     const startIdx = Math.max(0, BEASTS.findIndex(b => b.id === prefs.beast));
@@ -1023,13 +1024,13 @@
     function resize() {
       dpr = Math.min(2, window.devicePixelRatio || 1);
       W = window.innerWidth; H = window.innerHeight;
-      cw = W < 560 ? 7 : W < 1100 ? 8 : 9;
+      cw = W < 560 ? 6 : 7; // celdas pequeñas: más detalle en las criaturas
       fs = Math.round(cw / 0.6); ch = Math.round(fs * 0.98);
       cols = Math.ceil(W / cw); rows = Math.ceil(H / ch);
       cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr);
       cv.style.width = W + "px"; cv.style.height = H + "px";
       for (const c of [buf, acc, buf2, acc2]) { c.width = cols; c.height = rows; }
-      bg = new Uint8Array(cols * rows); dither = new Float32Array(cols * rows);
+      bg = new Uint8Array(cols * rows); dither = new Float32Array(cols * rows); grain = new Float32Array(cols * rows).map(() => Math.random());
       const seeds = Array.from({ length: 9 }, () => [Math.random() * 6.28, 0.04 + Math.random() * 0.09, 0.03 + Math.random() * 0.08]);
       for (let y = 0; y < rows; y++) for (let x = 0; x < cols; x++) {
         let v = 0; for (const [p, a, b] of seeds) v += Math.sin(x * a + p) * Math.cos(y * b * 1.7 - p);
@@ -1098,6 +1099,44 @@
       stroke(c, [[x0, y0], [x1, y1]], w, w); stroke(c, [[x1, y1], [x2, y2]], w * 0.78, w * 0.78); stroke(c, [[x2, y2], [x3, y3]], w * 0.5, w * 0.5);
       ell(c, x1, y1, w * 0.62, w * 0.62);
     }
+    // ---------- criaturas "reales": silueta anatómica; el volumen se calcula después (ver relief()) ----------
+    // G = color propio de la piel · rgb(R alto, 24, 0) = detalle plano y brillante (dientes, garras, ventosas)
+    function spline(c, pts, R, closed = true) { // curva suave por los puntos; [x, y, 1] = esquina afilada
+      const n = pts.length, P = pts.map(p => [p[0] * R, p[1] * R, p[2]]);
+      const tan = i => {
+        if (P[i][2] || (!closed && (i === 0 || i === n - 1))) return [0, 0];
+        const p0 = P[(i - 1 + n) % n], p2 = P[(i + 1) % n];
+        return [(p2[0] - p0[0]) / 6, (p2[1] - p0[1]) / 6];
+      };
+      c.beginPath(); c.moveTo(P[0][0], P[0][1]);
+      for (let i = 0; i < (closed ? n : n - 1); i++) {
+        const j = (i + 1) % n, t1 = tan(i), t2 = tan(j);
+        c.bezierCurveTo(P[i][0] + t1[0], P[i][1] + t1[1], P[j][0] - t2[0], P[j][1] - t2[1], P[j][0], P[j][1]);
+      }
+      if (closed) c.closePath();
+    }
+    const fillS = (c, pts, R, col) => { c.fillStyle = col; spline(c, pts, R); c.fill(); };
+    const FLAT = v => `rgb(${Math.round(v)},24,0)`;
+    function tooth(c, x, y, w, l, ang, col) { // cono afilado: base centrada en (x, y), apunta en la dirección ang
+      const dx = Math.cos(ang), dy = Math.sin(ang), px = -dy, py = dx;
+      c.fillStyle = col; c.beginPath();
+      c.moveTo(x + px * w, y + py * w); c.lineTo(x - px * w, y - py * w);
+      c.quadraticCurveTo(x - px * w * 0.2 + dx * l * 0.6, y - py * w * 0.2 + dy * l * 0.6, x + dx * l, y + dy * l);
+      c.closePath(); c.fill();
+    }
+    const rnd = s => { const x = Math.sin(s * 127.1 + 311.7) * 43758.5453; return x - Math.floor(x); }; // azar fijo
+    function arm(c, x, y, ang, len, w0, t, seed, curl, steps = 26) { // brazo que se afina y se enrolla en la punta
+      const pts = [];
+      for (let k = 0; k < steps; k++) {
+        pts.push([x, y]);
+        const s = k / (steps - 1);
+        ang += Math.sin(t * 1.9 + seed * 1.3 + k * 0.28) * 0.07 + (s > 0.5 ? curl * (s - 0.5) * 0.62 : curl * 0.01);
+        const st = len / steps * (1.25 - s * 0.6);
+        x += Math.cos(ang) * st; y += Math.sin(ang) * st;
+      }
+      const sh = ribbon(c, pts, s => w0 * Math.pow(1 - s, 1.15) + w0 * 0.07);
+      return { pts, sh };
+    }
     const DRAW = {
       arana(b, a, t, R) {
         b.strokeStyle = RR(150); b.lineWidth = cw * 0.7; b.beginPath(); b.moveTo(0, -H * 2); b.lineTo(0, -R * 0.2); b.stroke(); // hilo
@@ -1119,185 +1158,192 @@
         a.moveTo(-R * 0.1, R * 0.3); a.lineTo(R * 0.1, R * 0.3); a.lineTo(R * 0.022, R * 0.47); a.lineTo(R * 0.1, R * 0.64); a.lineTo(-R * 0.1, R * 0.64); a.lineTo(-R * 0.022, R * 0.47); a.closePath(); a.fill(); a.globalAlpha = 1;
       },
       medusa(b, a, t, R) {
-        const pulse = Math.sin(t * 2.2), sx = 1 + pulse * 0.08, sy = 1 - pulse * 0.07, top = -R * 0.55;
-        // tentáculos finos
-        b.strokeStyle = RR(230);
-        for (let i = 0; i < 11; i++) {
-          const x0 = (i / 10 - 0.5) * R * 1.2 * sx, pts = [];
-          for (let k = 0; k <= 14; k++) { const s = k / 14; pts.push([x0 + Math.sin(t * 1.7 + i * 0.9 + s * 4) * R * 0.1 * s + x0 * s * 0.25, R * 0.05 + s * R * (1.6 + (i % 3) * 0.2)]); }
-          stroke(b, pts, R * 0.03, R * 0.012);
+        // ortiga de mar: campana translúcida con franjas, brazos orales ondulados y tentáculos larguísimos
+        const pulse = Math.sin(t * 2.2), sx = 1 + pulse * 0.07, sy = 1 - pulse * 0.08, rx = 0.72 * sx, ry = 0.7 * sy;
+        b.strokeStyle = G(150); b.lineCap = "round";
+        for (let i = 0; i < 12; i++) { // tentáculos finos desde el borde, abiertos en abanico
+          const x0 = (i / 11 - 0.5) * 1.8 * rx, pts = [], L = 1.5 + rnd(i) * 0.9;
+          for (let k = 0; k <= 26; k++) { const s = k / 26; pts.push([R * (x0 + Math.sin(t * 1.5 + i * 1.9 + s * 4) * 0.16 * s + x0 * s * 0.55), R * (0.07 + s * L)]); }
+          b.lineWidth = R * 0.012; b.beginPath(); pts.forEach((p, k) => k ? b.lineTo(p[0], p[1]) : b.moveTo(p[0], p[1])); b.stroke();
         }
-        // brazos orales (más gruesos y ondulados)
-        b.strokeStyle = G(150);
-        for (let i = 0; i < 4; i++) {
-          const x0 = (i - 1.5) * R * 0.13, pts = [];
-          for (let k = 0; k <= 12; k++) { const s = k / 12; pts.push([x0 + Math.sin(t * 2 + i * 1.7 + s * 6) * R * 0.08, R * 0.05 + s * R * 1.05]); }
-          stroke(b, pts, R * 0.11, R * 0.03);
+        for (let k = 0; k < 4; k++) { // brazos orales: cortinas con volantes
+          const pts = [], x0 = (k - 1.5) * 0.1;
+          for (let j = 0; j <= 30; j++) { const s = j / 30; pts.push([R * (x0 + Math.sin(t * 1.4 + k * 1.6 + s * 4.5) * 0.22 * s + (k - 1.5) * 0.22 * s), R * (0.02 + s * 1.35)]); }
+          b.fillStyle = G(185); ribbon(b, pts, s => R * (0.03 + 0.045 * Math.pow(Math.sin(s * 19 + t * 2.4 + k), 2)) * (1.1 - s * 0.7));
+          b.strokeStyle = G(95); b.lineWidth = R * 0.022; b.beginPath(); pts.forEach((p, j) => j ? b.lineTo(p[0], p[1]) : b.moveTo(p[0], p[1])); b.stroke();
         }
-        // campana
-        b.fillStyle = grad(b, -R * 0.2, top + R * 0.12, R * 0.05, 0, -R * 0.1, R * 0.85, 225, 60);
-        b.beginPath(); b.ellipse(0, R * 0.05, R * 0.72 * sx, R * 0.62 * sy, 0, Math.PI, 0);
-        for (let i = 0; i <= 12; i++) { const x = R * 0.72 * sx * (1 - i / 6); b.lineTo(x, R * 0.05 + (i % 2 ? R * 0.07 : 0)); } // borde festoneado
+        // campana con borde festoneado (16 lóbulos)
+        b.fillStyle = G(165); b.beginPath(); b.ellipse(0, 0, R * rx, R * ry, 0, Math.PI, 0);
+        for (let i = 0; i < 16; i++) { const x1 = R * rx * (1 - (i + 1) / 8), xm = R * rx * (1 - (i + 0.5) / 8); b.quadraticCurveTo(xm, R * 0.11, x1, 0); }
         b.closePath(); b.fill();
-        // gónadas naranjas
-        a.fillStyle = "#fff"; a.globalAlpha = 0.65; a.lineWidth = R * 0.05; a.strokeStyle = "#fff";
-        for (let i = 0; i < 4; i++) { a.beginPath(); a.arc((i - 1.5) * R * 0.28 * sx, -R * 0.2 * sy, R * 0.09, 0.2, Math.PI - 0.2); a.stroke(); }
+        b.save(); b.clip();
+        b.fillStyle = G(95); // franjas radiales oscuras
+        for (let i = 0; i < 16; i++) { const a0 = Math.PI + (i + 0.5) / 16 * Math.PI, w = 0.06; b.beginPath(); b.moveTo(0, -R * ry * 0.82); b.lineTo(Math.cos(a0 - w) * R * rx * 1.1, Math.sin(a0 - w) * R * ry * 1.1 + R * 0.06); b.lineTo(Math.cos(a0 + w) * R * rx * 1.1, Math.sin(a0 + w) * R * ry * 1.1 + R * 0.06); b.closePath(); b.fill(); }
+        b.strokeStyle = G(230); b.lineWidth = R * 0.05; b.beginPath(); b.ellipse(0, R * 0.02, R * rx * 0.94, R * ry * 0.9, 0, Math.PI, 0); b.stroke(); // borde luminoso
+        b.fillStyle = G(120); ell(b, 0, -R * ry * 0.18, R * rx * 0.35, R * ry * 0.22);
+        b.restore();
+        // puntos naranjas (bioluminiscencia) en el borde y gónadas tenues
+        a.fillStyle = "#fff";
+        for (let i = 0; i < 16; i++) { a.globalAlpha = 0.45 + 0.4 * Math.max(0, Math.sin(t * 3 - i * 0.6)); ell(a, R * rx * (1 - (i + 0.5) / 8), R * 0.09, R * 0.022, R * 0.02); }
+        a.globalAlpha = 0.5; a.strokeStyle = "#fff"; a.lineWidth = R * 0.035;
+        for (let i = 0; i < 4; i++) { a.beginPath(); a.arc((i - 1.5) * R * 0.2 * sx, -R * 0.14 * sy, R * 0.07, 0.3, Math.PI - 0.3); a.stroke(); }
         a.globalAlpha = 1;
       },
       pulpo(b, a, t, R) {
-        // pulpo maligno: se abalanza cada pocos segundos y estira los tentáculos hacia ti
-        const cyc = t % 3.6, lunge = cyc < 0.5 ? Math.sin(cyc / 0.5 * Math.PI) : 0, spread = 1 + lunge * 0.35;
-        b.scale(1 + lunge * 0.14, 1 + lunge * 0.14);
-        const arms = [];
-        for (let i = 0; i < 8; i++) {
-          const side = i < 4 ? -1 : 1, j = i % 4, pts = [];
-          // abanico amenazante: dos brazos suben junto a la cabeza, el resto se abre hacia los lados y abajo
-          const a0 = Math.PI / 2 + side * ((-0.25 + j * 0.62) * spread + 0.35);
-          let x = side * R * (0.1 + j * 0.05), y = R * 0.05, ang = a0;
-          for (let k = 0; k < 22; k++) {
-            pts.push([x, y]);
-            const s = k / 21;
-            ang += Math.sin(t * 2.2 + i * 1.3 + k * 0.3) * 0.1 * (1 - lunge) + (s > 0.6 ? -side * 0.24 : side * 0.02);
-            const step = R * (0.13 - s * 0.065) * (1 + lunge * 0.25);
-            x += Math.cos(ang) * step; y += Math.sin(ang) * step;
+        // pulpo real: manto bulboso, ojos con pupila horizontal, ocho brazos con ventosas que se abalanzan
+        const cyc = t % 3.6, lunge = cyc < 0.55 ? Math.sin(cyc / 0.55 * Math.PI) : 0, spread = 1 + lunge * 0.3;
+        for (const c of [b, a]) c.scale(1 + lunge * 0.12, 1 + lunge * 0.12);
+        // [base x, base y, ángulo, enrollado, largo, grosor]
+        const back = [[-0.26, -0.05, -2.25, -1, 1.25, 0.1], [0.26, -0.05, -0.9, 1, 1.25, 0.1], [-0.38, 0.05, 2.95, 1, 1.45, 0.115], [0.38, 0.05, 0.19, -1, 1.45, 0.115]];
+        const front = [[-0.26, 0.16, 2.25, 1, 1.4, 0.125], [0.26, 0.16, 0.89, -1, 1.4, 0.125], [-0.09, 0.22, 1.78, 1, 1.25, 0.13], [0.09, 0.22, 1.36, -1, 1.25, 0.13]];
+        const drawArms = (list, col, seed0) => list.forEach(([x, y, an, cu, L, w], i) => {
+          const a0 = Math.PI / 2 + (an - Math.PI / 2) * spread;
+          b.fillStyle = G(col);
+          const { pts, sh } = arm(b, x * R, y * R, a0, L * R * (1 + lunge * 0.18), w * R, t, seed0 + i, cu * (1 - lunge * 0.5));
+          const edge = cu > 0 ? sh.R : sh.L; // ventosas en el lado interior de la curva
+          for (let k = 3; k < pts.length - 2; k++) {
+            const s = k / (pts.length - 1), wr = w * R * Math.pow(1 - s, 1.15) * 0.5 + R * 0.012;
+            const px = pts[k][0] * 0.35 + edge[k][0] * 0.65, py = pts[k][1] * 0.35 + edge[k][1] * 0.65;
+            b.fillStyle = FLAT(150 + 70 * (1 - s)); ell(b, px, py, wr * 0.8, wr * 0.8);
+            if (wr > R * 0.03) { b.fillStyle = G(30); ell(b, px, py, wr * 0.3, wr * 0.3); }
           }
-          arms.push([pts, side]);
-          b.strokeStyle = RR(200); stroke(b, pts, R * 0.16, R * 0.02);
-        }
-        // ventosas a lo largo de cada brazo
-        b.fillStyle = G(255);
-        for (const [pts, side] of arms) for (let k = 2; k < 15; k += 2) {
-          const [x, y] = pts[k], [x2, y2] = pts[k + 1], ang = Math.atan2(y2 - y, x2 - x), w = R * (0.06 - k * 0.003);
-          ell(b, x + Math.cos(ang + side * 1.57) * w, y + Math.sin(ang + side * 1.57) * w, R * 0.028, R * 0.028);
-        }
-        // manto bulboso con venas
-        const br = 1 + Math.sin(t * 1.4) * 0.04;
-        b.fillStyle = grad(b, -R * 0.12, -R * 0.75, R * 0.05, 0, -R * 0.4, R * 0.72, 240, 55); ell(b, 0, -R * 0.42, R * 0.48 * br, R * 0.62 * br);
-        b.fillStyle = G(120); ell(b, 0, R * 0.02, R * 0.4, R * 0.17);
-        b.globalCompositeOperation = "source-over";
-        b.strokeStyle = G(70); b.lineWidth = R * 0.018;
-        for (const s of [-1, 1]) { b.beginPath(); b.moveTo(s * R * 0.05, -R * 0.95); b.quadraticCurveTo(s * R * 0.32, -R * 0.62, s * R * 0.2, -R * 0.3); b.stroke(); }
-        // cejas en V (ceño fruncido)
-        b.fillStyle = G(30);
-        for (const s of [-1, 1]) { b.beginPath(); b.moveTo(s * R * 0.04, -R * 0.2); b.lineTo(s * R * 0.42, -R * 0.33); b.lineTo(s * R * 0.42, -R * 0.24); b.lineTo(s * R * 0.08, -R * 0.11); b.closePath(); b.fill(); }
-        b.globalCompositeOperation = "lighter";
-        // ojos rasgados que brillan
-        const glow = 0.75 + Math.sin(t * 3) * 0.25 + lunge * 0.3, blink = (t % 7) < 0.12 ? 0.2 : 1;
+        });
+        drawArms(back, 105, 0);
+        // manto (la "cabeza" bulbosa) con arrugas y papilas
+        const br = 1 + Math.sin(t * 1.4) * 0.035;
+        b.save(); b.scale(br, br);
+        const mantle = [[0, -1.08], [0.3, -1.02], [0.46, -0.8], [0.44, -0.5], [0.32, -0.25], [0.14, -0.12], [-0.14, -0.12], [-0.32, -0.25], [-0.44, -0.5], [-0.46, -0.8], [-0.3, -1.02]];
+        fillS(b, mantle, R, G(150));
+        b.save(); spline(b, mantle, R); b.clip();
+        b.strokeStyle = G(85); b.lineWidth = R * 0.025;
+        for (let i = 0; i < 6; i++) { const x = (i - 2.5) * 0.15; b.beginPath(); b.moveTo(R * x * 0.6, -R * 1.0); b.quadraticCurveTo(R * x * 1.5, -R * 0.62, R * x * 1.1, -R * 0.2); b.stroke(); }
+        b.fillStyle = G(215); for (let i = 0; i < 26; i++) ell(b, R * (rnd(i) - 0.5) * 0.85, -R * (0.2 + rnd(i + 40) * 0.85), R * 0.022, R * 0.022);
+        b.restore(); b.restore();
+        // cabeza con los ojos saltones
+        fillS(b, [[-0.44, -0.2], [-0.3, -0.32], [0, -0.22], [0.3, -0.32], [0.44, -0.2], [0.46, 0.0], [0.3, 0.13], [0, 0.17], [-0.3, 0.13], [-0.46, 0.0]], R, G(140));
+        fillS(b, [[-0.5, 0.0], [-0.56, 0.24], [-0.26, 0.36], [0, 0.4], [0.26, 0.36], [0.56, 0.24], [0.5, 0.0]], R, G(120)); // membrana entre brazos
+        b.fillStyle = G(50); // párpados caídos en V: mirada malvada
+        for (const s of [-1, 1]) { b.beginPath(); b.moveTo(s * R * 0.12, -R * 0.13); b.quadraticCurveTo(s * R * 0.28, -R * 0.3, s * R * 0.45, -R * 0.22); b.lineTo(s * R * 0.43, -R * 0.14); b.quadraticCurveTo(s * R * 0.28, -R * 0.2, s * R * 0.12, -R * 0.08); b.closePath(); b.fill(); }
+        drawArms(front, 160, 10);
+        const glow = 0.75 + Math.sin(t * 3) * 0.2 + lunge * 0.3, blink = (t % 7) < 0.12 ? 0.2 : 1;
         for (const s of [-1, 1]) {
-          a.save(); a.translate(s * R * 0.24, -R * 0.08); a.rotate(s * 0.38);
-          a.globalAlpha = Math.min(1, glow); a.fillStyle = "#fff"; ell(a, 0, 0, R * 0.13, R * 0.045 * blink);
-          a.globalAlpha = 1; a.fillStyle = "#000"; ell(a, look.x * R * 0.02, 0, R * 0.05, R * 0.012 * blink);
+          a.save(); a.translate(s * R * 0.29, -R * 0.11); a.rotate(s * 0.22);
+          a.globalAlpha = Math.min(1, glow); a.fillStyle = "#fff"; ell(a, 0, 0, R * 0.1, R * 0.06 * blink);
+          a.globalAlpha = 1; a.fillStyle = "#000"; ell(a, look.x * R * 0.02, 0, R * 0.065, R * 0.013 * blink); // pupila horizontal, como la de un pulpo real
           a.restore();
         }
       },
       tiburon(b, a, t, R) {
-        // tiburón de frente: abre las fauces despacio y muerde hacia la pantalla
+        // gran tiburón blanco de perfil: abre las fauces y muerde
         const cyc = t % 2.8;
-        const open = cyc < 1.7 ? Math.sin(cyc / 1.7 * Math.PI / 2) : cyc < 1.85 ? 1 - (cyc - 1.7) / 0.15 : 0;
-        const snap = cyc >= 1.7 && cyc < 2.1 ? Math.sin((cyc - 1.7) / 0.4 * Math.PI) : 0;
-        b.scale(1 + snap * 0.16 + open * 0.05, 1 + snap * 0.16 + open * 0.05);
-        if (snap) b.translate(Math.sin(t * 60) * R * 0.02, 0);
-        // aletas: dorsal arriba, pectorales a los lados
-        b.fillStyle = RR(255);
-        b.beginPath(); b.moveTo(-R * 0.16, -R * 0.5); b.quadraticCurveTo(-R * 0.02, -R * 0.9, R * 0.05, -R * 1.12); b.quadraticCurveTo(R * 0.1, -R * 0.75, R * 0.18, -R * 0.5); b.closePath(); b.fill();
-        for (const s of [-1, 1]) { b.beginPath(); b.moveTo(s * R * 0.62, R * 0.12); b.quadraticCurveTo(s * R * 1.05, R * 0.3, s * R * 1.45, R * (0.62 + Math.sin(t * 1.5 + s) * 0.04)); b.quadraticCurveTo(s * R * 1.0, R * 0.52, s * R * 0.55, R * 0.4); b.closePath(); b.fill(); }
-        // cabeza ancha: lomo oscuro arriba, vientre claro abajo
-        const g = b.createLinearGradient(0, -R * 0.6, 0, R * 0.7); g.addColorStop(0, G(120)); g.addColorStop(0.45, G(170)); g.addColorStop(1, G(250));
-        b.fillStyle = g; ell(b, 0, 0, R * 0.82, R * 0.62);
-        b.fillStyle = G(200); ell(b, 0, -R * 0.38, R * 0.32, R * 0.12); // hocico
-        // fauces: interior negro
-        const my = R * 0.18, mh = R * (0.06 + open * 0.34), mw = R * (0.5 + open * 0.06);
-        b.globalCompositeOperation = "source-over";
-        b.fillStyle = RR(28); ell(b, 0, my, mw, mh); // oscuridad de la boca (puntos tenues)
-        b.fillStyle = RR(60); ell(b, 0, my, mw * 0.55, mh * 0.5); // garganta
-        b.fillStyle = "#000"; ell(b, 0, my, mw * 0.3, mh * 0.28);
-        // dos filas de dientes arriba y abajo
-        for (const [row, sc, col] of [[0, 1, 255], [1, 0.62, 175]]) {
-          b.fillStyle = G(col); const n = 9 - row * 2;
-          for (let i = 0; i < n; i++) {
-            const u = (i + 0.5) / n * Math.PI, rx = mw * (0.94 - row * 0.2), ry = mh * (0.94 - row * 0.25);
-            const tw = R * 0.075 * sc, tl = R * (0.13 + open * 0.09) * sc;
-            for (const s of [-1, 1]) { // s=-1 arriba, s=1 abajo
-              const x = Math.cos(u + (s > 0 ? Math.PI : 0)) * rx * -s, y = my + Math.sin(u) * ry * s * 1;
-              const dir = -s; // apunta hacia el centro de la boca
-              b.beginPath(); b.moveTo(x - tw, y); b.lineTo(x + tw, y); b.lineTo(x, y + dir * tl); b.closePath(); b.fill();
-            }
-          }
-        }
-        // branquias a los lados
-        b.strokeStyle = G(55); b.lineWidth = R * 0.02;
-        for (const s of [-1, 1]) for (let i = 0; i < 4; i++) { const x = s * R * (0.6 + i * 0.045); b.beginPath(); b.moveTo(x, -R * 0.12); b.quadraticCurveTo(x + s * R * 0.03, R * 0.05, x, R * 0.22); b.stroke(); }
-        b.globalCompositeOperation = "lighter";
-        // encías naranjas alrededor de las fauces
-        const gs = 1 + snap * 0.16 + open * 0.05;
-        if (open > 0.15) { a.save(); a.scale(gs, gs); a.strokeStyle = "#fff"; a.globalAlpha = 0.5 * open; a.lineWidth = R * 0.03; a.beginPath(); a.ellipse(0, my, mw * 1.02, mh * 1.04, 0, 0, 6.29); a.stroke(); a.restore(); }
-        // ojos pequeños, fríos y rasgados a los costados
-        for (const s of [-1, 1]) { a.save(); a.scale(gs, gs); a.translate(s * R * 0.55, -R * 0.2); a.rotate(s * 0.3); a.fillStyle = "#fff"; ell(a, 0, 0, R * 0.07, R * 0.03); a.fillStyle = "#000"; ell(a, 0, 0, R * 0.025, R * 0.022); a.restore(); }
+        const open = cyc < 1.5 ? Math.sin(cyc / 1.5 * Math.PI / 2) : cyc < 1.62 ? 1 - (cyc - 1.5) / 0.12 : 0;
+        const snap = cyc >= 1.5 && cyc < 1.9 ? Math.sin((cyc - 1.5) / 0.4 * Math.PI) : 0;
+        const tailA = Math.sin(t * 3) * 0.13, fin = Math.sin(t * 2) * 0.03;
+        for (const c of [b, a]) { c.rotate(-0.09); c.translate(-R * 0.04 + snap * R * 0.16, Math.sin(t * 1.3) * R * 0.03); c.scale(1 + snap * 0.06, 1 + snap * 0.06); }
+        if (snap) b.translate(Math.sin(t * 70) * R * 0.012, 0);
+        fillS(b, [[0.3, 0.16, 1], [0.08, 0.36], [-0.08, 0.58 + fin, 1], [0.04, 0.4], [0.14, 0.22, 1]], R, G(70)); // pectoral del otro lado
+        // cola en media luna
+        b.save(); b.translate(-R * 1.02, 0); b.rotate(tailA);
+        fillS(b, [[0.06, -0.075, 1], [-0.14, -0.24], [-0.36, -0.52], [-0.56, -0.8, 1], [-0.44, -0.44], [-0.31, -0.1], [-0.3, 0, 1], [-0.32, 0.1], [-0.4, 0.3], [-0.5, 0.52, 1], [-0.27, 0.3], [-0.09, 0.13], [0.06, 0.075, 1]], R, G(110));
+        b.restore();
+        // aletas dorsal, segunda dorsal, anal y pélvica
+        fillS(b, [[0.14, -0.33, 1], [0.02, -0.56], [-0.12, -0.8], [-0.25, -0.95, 1], [-0.23, -0.7], [-0.27, -0.5], [-0.36, -0.28, 1]], R, G(100));
+        fillS(b, [[-0.8, -0.13, 1], [-0.87, -0.23, 1], [-0.93, -0.1, 1]], R, G(100));
+        fillS(b, [[-0.82, 0.1, 1], [-0.9, 0.2, 1], [-0.95, 0.08, 1]], R, G(150));
+        fillS(b, [[-0.46, 0.22, 1], [-0.62, 0.37, 1], [-0.67, 0.17, 1]], R, G(150));
+        // cuerpo fusiforme
+        const body = [[1.36, -0.02, 1], [1.28, -0.15], [1.08, -0.27], [0.72, -0.345], [0.3, -0.37], [-0.1, -0.34], [-0.5, -0.24], [-0.85, -0.12], [-1.07, -0.065, 1], [-1.09, 0.065, 1], [-0.85, 0.13], [-0.45, 0.25], [0, 0.31], [0.4, 0.3], [0.66, 0.22, 1], [0.8, 0.17], [1.0, 0.13], [1.14, 0.1, 1], [1.27, 0.06], [1.34, 0.02]];
+        fillS(b, body, R, G(110));
+        b.save(); spline(b, body, R); b.clip();
+        b.fillStyle = G(232); b.beginPath(); // vientre blanco con borde irregular, como el real
+        [[1.45, 0.03], [1.15, 0.04], [0.95, -0.02], [0.76, 0.01], [0.56, 0.07], [0.4, 0.03], [0.16, 0.11], [-0.14, 0.07], [-0.44, 0.11], [-0.74, 0.05], [-1.15, 0.03], [-1.15, 0.6], [1.45, 0.6]].forEach(([x, y], i) => i ? b.lineTo(x * R, y * R) : b.moveTo(x * R, y * R));
+        b.closePath(); b.fill();
+        b.strokeStyle = G(40); b.lineWidth = R * 0.03; // branquias
+        for (let i = 0; i < 5; i++) { const x = R * (0.53 - i * 0.07); b.beginPath(); b.moveTo(x, -R * 0.15); b.quadraticCurveTo(x + R * 0.035, R * 0.01, x, R * 0.18); b.stroke(); }
+        b.strokeStyle = G(175); b.lineWidth = R * 0.015; // cicatrices
+        for (const [x, y, l] of [[0.1, -0.2, 0.14], [-0.3, -0.12, 0.1], [0.32, -0.26, 0.08]]) { b.beginPath(); b.moveTo(R * x, R * y); b.lineTo(R * (x + l), R * (y + l * 0.35)); b.stroke(); }
+        b.fillStyle = G(30); ell(b, R * 1.24, R * 0.0, R * 0.03, R * 0.012); // fosa nasal
+        b.fillStyle = G(6); ell(b, R * 1.0, -R * 0.11, R * 0.042, R * 0.036); // ojo negro
+        b.restore();
+        // boca: interior, encías y dos filas de dientes
+        const hx = 0.66 * R, hy = 0.2 * R, ang = open * 0.62, tl = 0.35 + 0.65 * open;
+        const jaw = (x, y) => [hx + (x * Math.cos(ang) - y * Math.sin(ang)) * R, hy + (x * Math.sin(ang) + y * Math.cos(ang)) * R];
+        b.fillStyle = G(10); b.beginPath(); b.moveTo(hx, hy); b.lineTo(0.8 * R, 0.17 * R); b.lineTo(1.0 * R, 0.13 * R); b.lineTo(1.14 * R, 0.1 * R);
+        { const [x1, y1] = jaw(0.47, -0.09), [x2, y2] = jaw(0.2, -0.03); b.lineTo(x1, y1); b.lineTo(x2, y2); } b.closePath(); b.fill();
+        if (open > 0.15) { b.strokeStyle = G(165); b.lineWidth = R * 0.05 * open; b.beginPath(); b.moveTo(0.72 * R, 0.2 * R); b.quadraticCurveTo(0.95 * R, 0.15 * R + open * R * 0.02, 1.13 * R, 0.12 * R); b.stroke(); }
+        for (let i = 0; i < 7; i++) { const s = i / 6, x = 0.75 + s * 0.37, y = 0.18 - s * 0.075 + open * 0.03; tooth(b, R * (x - 0.02), R * y, R * 0.024, R * 0.06 * tl, 1.75, FLAT(150)); tooth(b, R * x, R * (y + 0.01), R * 0.034, R * (0.1 + (1 - s) * 0.025) * tl, 1.68, FLAT(250)); }
+        b.save(); b.translate(hx, hy); b.rotate(ang);
+        fillS(b, [[-0.04, 0, 1], [0.2, -0.03], [0.47, -0.09, 1], [0.46, -0.02], [0.38, 0.04], [0.18, 0.09], [-0.02, 0.1], [-0.1, 0.05]], R, G(220));
+        if (open > 0.15) { b.strokeStyle = G(160); b.lineWidth = R * 0.035 * open; b.beginPath(); b.moveTo(0.02 * R, -0.005 * R); b.lineTo(0.45 * R, -0.08 * R); b.stroke(); }
+        for (let i = 0; i < 6; i++) { const s = i / 5, x = 0.07 + s * 0.36, y = -0.01 - s * 0.075; tooth(b, R * x, R * y, R * 0.028, R * (0.105 + (1 - s) * 0.025) * tl, -1.62, FLAT(245)); }
+        b.restore();
+        const blink = (t % 6) < 0.1 ? 0.2 : 1;
+        a.globalAlpha = 0.9; a.fillStyle = "#fff"; ell(a, R * 1.0, -R * 0.11, R * 0.032, R * 0.028 * blink); a.globalAlpha = 1;
+        a.fillStyle = "#000"; ell(a, R * 1.005, -R * 0.11, R * 0.014, R * 0.014 * blink);
       },
       cocodrilo(b, a, t, R) {
-        // cocodrilo de perfil: abre las fauces y las cierra de golpe
-        const cyc = t % 3.2;
-        const open = cyc < 2.0 ? Math.sin(cyc / 2.0 * Math.PI / 2) : cyc < 2.12 ? 1 - (cyc - 2.0) / 0.12 : 0;
-        const snap = cyc >= 2.0 && cyc < 2.35 ? Math.sin((cyc - 2.0) / 0.35 * Math.PI) : 0;
-        const ang = open * 0.55;
-        b.scale(1, 1.25); a.scale(1, 1.25); // más alto: se lee mejor en caracteres
-        b.translate(snap * R * 0.12, 0);
-        if (snap) b.translate(0, Math.sin(t * 70) * R * 0.015);
-        // cola con crestas (ondula)
-        const N = 40, spine = [];
-        for (let i = 0; i < N; i++) { const s = i / (N - 1); spine.push([-R * 0.2 - s * R * 1.05, R * 0.05 + Math.sin(s * 4 - t * 2) * R * 0.08 * s]); }
-        b.fillStyle = grad(b, -R * 0.4, -R * 0.1, R * 0.05, -R * 0.6, 0, R * 1.4, 200, 90);
-        const tail = ribbon(b, spine, s => R * (0.2 * (1 - s) + 0.015));
-        b.fillStyle = G(230);
-        for (let i = 2; i < N - 2; i += 3) { const [x, y] = tail.L[i], w = R * 0.06 * (1 - i / N) + R * 0.015; b.beginPath(); b.moveTo(x - w, y); b.lineTo(x, y - w * 1.8); b.lineTo(x + w, y); b.closePath(); b.fill(); }
-        // patas
-        b.strokeStyle = RR(255);
-        const step = Math.sin(t * 2) * 0.1;
-        stroke(b, [[R * 0.25, R * 0.12], [R * (0.32 + step), R * 0.38], [R * (0.45 + step), R * 0.45]], R * 0.11, R * 0.07);
-        stroke(b, [[-R * 0.32, R * 0.14], [-R * (0.22 + step), R * 0.4], [-R * (0.08 + step), R * 0.46]], R * 0.13, R * 0.08);
-        // cuerpo con lomo de escamas en sierra
-        b.fillStyle = grad(b, 0, -R * 0.15, R * 0.05, 0, R * 0.1, R * 0.8, 185, 85);
-        b.beginPath(); b.moveTo(-R * 0.4, -R * 0.15); b.quadraticCurveTo(0, -R * 0.26, R * 0.45, -R * 0.2); b.lineTo(R * 0.5, R * 0.1); b.quadraticCurveTo(0, R * 0.32, -R * 0.45, R * 0.24); b.closePath(); b.fill();
-        b.fillStyle = G(255);
-        for (let i = 0; i < 9; i++) { const x = -R * 0.38 + i * R * 0.1, y = -R * (0.17 + Math.sin(i / 8 * Math.PI) * 0.06); b.beginPath(); b.moveTo(x - R * 0.035, y); b.lineTo(x, y - R * 0.08); b.lineTo(x + R * 0.035, y); b.closePath(); b.fill(); }
-        // mandíbulas (giran desde la bisagra)
-        const hx = R * 0.48, hy = -R * 0.02;
-        const jaw = (rot, upper) => {
-          b.save(); b.translate(hx, hy); b.rotate(rot);
-          b.fillStyle = grad(b, R * 0.3, upper ? -R * 0.1 : R * 0.05, R * 0.02, R * 0.4, 0, R * 0.7, upper ? 165 : 140, 80);
-          b.beginPath();
-          if (upper) { b.moveTo(-R * 0.05, -R * 0.2); b.quadraticCurveTo(R * 0.3, -R * 0.22, R * 1.05, -R * 0.08); b.quadraticCurveTo(R * 1.15, -R * 0.03, R * 1.08, R * 0.02); b.lineTo(0, R * 0.03); }
-          else { b.moveTo(0, R * 0.03); b.lineTo(R * 1.0, R * 0.05); b.quadraticCurveTo(R * 1.05, R * 0.1, R * 0.95, R * 0.13); b.quadraticCurveTo(R * 0.4, R * 0.2, -R * 0.02, R * 0.16); }
-          b.closePath(); b.fill();
-          // dientes en zigzag apuntando hacia la boca
-          b.fillStyle = G(255);
-          for (let i = 0; i < 10; i++) { const x = R * (0.12 + i * 0.095), y = upper ? R * 0.025 : R * 0.04, d = upper ? 1 : -1, l = R * (i % 3 === 1 ? 0.14 : 0.09); b.beginPath(); b.moveTo(x - R * 0.035, y); b.lineTo(x + R * 0.035, y); b.lineTo(x, y + d * l); b.closePath(); b.fill(); }
-          if (upper) { b.fillStyle = G(255); ell(b, R * 0.02, -R * 0.24, R * 0.09, R * 0.07); } // protuberancia del ojo
-          b.restore();
-        };
-        // interior de la boca (negro) para que resalten los dientes
-        b.globalCompositeOperation = "source-over";
-        b.save(); b.translate(hx, hy); b.fillStyle = RR(30); b.beginPath(); b.moveTo(0, R * 0.03);
-        b.lineTo(Math.cos(-ang) * R, Math.sin(-ang) * R + R * 0.03); b.lineTo(Math.cos(ang * 0.55) * R, Math.sin(ang * 0.55) * R + R * 0.05); b.closePath(); b.fill(); b.restore();
-        b.globalCompositeOperation = "lighter";
-        jaw(ang * 0.55, false); jaw(-ang, true);
-        // ojo amenazante: rendija vertical naranja sobre la protuberancia
-        a.save(); a.translate(snap * R * 0.12, 0); a.translate(hx, hy); a.rotate(-ang); a.translate(R * 0.02, -R * 0.24);
+        // cocodrilo del Nilo de perfil: levanta el cráneo, abre las fauces y las cierra de golpe
+        const cyc = t % 3.0;
+        const open = cyc < 1.8 ? Math.sin(cyc / 1.8 * Math.PI / 2) : cyc < 1.9 ? 1 - (cyc - 1.8) / 0.1 : 0;
+        const snap = cyc >= 1.8 && cyc < 2.15 ? Math.sin((cyc - 1.8) / 0.35 * Math.PI) : 0;
+        const uA = -open * 0.36, lA = open * 0.2, HX = -0.22 * R, HY = 0.0 * R, LX0 = -0.12 * R, LY0 = 0.09 * R;
+        for (const c of [b, a]) c.translate(-R * 0.12 + snap * R * 0.12, 0);
+        if (snap) b.translate(0, Math.sin(t * 70) * R * 0.012);
+        const topY = x => -0.5 + (x + 1.75) / 1.5 * 0.1;
+        // osteodermos (crestas) del lomo, detrás del cuerpo
+        for (let i = 0; i < 13; i++) { const x = -1.72 + i * 0.125, y = topY(x); for (const d of [0, 0.06]) fillS(b, [[x - 0.045, y + 0.03, 1], [x - 0.01, y - 0.085 + d, 1], [x + 0.04, y + 0.03, 1]], R, G(50 + i * 7)); }
+        const body = [[-1.8, -0.53, 1], [-1.3, -0.51], [-0.8, -0.45], [-0.45, -0.39], [-0.2, -0.34], [-0.05, -0.2], [-0.08, 0.16], [-0.3, 0.3], [-0.8, 0.46], [-1.3, 0.58], [-1.8, 0.64, 1]];
+        { const gb = b.createLinearGradient(-1.8 * R, 0, -0.3 * R, 0); gb.addColorStop(0, G(30)); gb.addColorStop(1, G(125)); b.fillStyle = gb; spline(b, body, R); b.fill(); } // el cuerpo se pierde en la oscuridad
+        b.save(); spline(b, body, R); b.clip();
+        { const gv = b.createLinearGradient(-1.8 * R, 0, -0.3 * R, 0); gv.addColorStop(0, G(45)); gv.addColorStop(1, G(185)); b.fillStyle = gv; } b.beginPath(); b.moveTo(-1.85 * R, 0.3 * R); b.quadraticCurveTo(-0.8 * R, 0.2 * R, -0.05 * R, 0.08 * R); b.lineTo(0, 0.7 * R); b.lineTo(-1.85 * R, 0.7 * R); b.closePath(); b.fill();
+        b.fillStyle = G(92); // escamas rectangulares en hileras alternadas
+        for (let r = 0; r < 7; r++) for (let k = 0; k < 15; k++) { const x = -1.8 + k * 0.125 + (r % 2) * 0.062, y = -0.44 + r * 0.115 + (x + 1.8) * 0.04; if (rnd(r * 31 + k) < 0.85) { b.beginPath(); b.rect(x * R, y * R, 0.1 * R, 0.022 * R); b.fill(); b.beginPath(); b.rect(x * R, y * R, 0.018 * R, 0.1 * R); b.fill(); } }
+        b.restore();
+        fillS(b, [[-0.5, -0.36], [-0.1, -0.4], [0.05, -0.15], [0.0, 0.2], [-0.25, 0.3], [-0.5, 0.2]], R, G(128)); // cuello que une la cabeza
+        // pata delantera con garras
+        const st = Math.sin(t * 2) * 0.04;
+        fillS(b, [[-0.86, 0.22], [-0.5, 0.22], [-0.5, 0.42], [-0.6 + st, 0.62], [-0.74 + st, 0.7], [-0.84, 0.48]], R, G(135)); // brazo
+        fillS(b, [[-0.76 + st, 0.56], [-0.6 + st, 0.56], [-0.4 + st, 0.72], [-0.38 + st, 0.82], [-0.64 + st, 0.76]], R, G(140)); // antebrazo
+        b.strokeStyle = G(140); b.lineCap = "round"; b.lineWidth = R * 0.05;
+        for (const d of [-1, 0, 1, 2]) { const fx = -(0.42 - st) + 0.02 * d, fy = 0.78, tx = fx + 0.15, ty = fy + 0.02 + d * 0.035; b.beginPath(); b.moveTo(fx * R, fy * R); b.lineTo(tx * R, ty * R); b.stroke(); tooth(b, tx * R, ty * R, R * 0.016, R * 0.06, 0.25 + d * 0.15, FLAT(205)); }
+        const frame = (c, A) => { const X0 = A === lA ? LX0 : HX, Y0 = A === lA ? LY0 : HY; c.translate(X0, Y0); c.rotate(A); c.translate(-X0, -Y0); };
+        const P = (x, y, A) => { const X0 = A === lA ? LX0 : HX, Y0 = A === lA ? LY0 : HY, dx = x * R - X0, dy = y * R - Y0; return [X0 + dx * Math.cos(A) - dy * Math.sin(A), Y0 + dx * Math.sin(A) + dy * Math.cos(A)]; };
+        // interior de la boca y lengua
+        b.fillStyle = G(10); b.beginPath(); [[-0.2, 0.08], [0.4, 0.03], [0.8, 0.01], [1.28, 0.03], [1.5, 0.03], [1.62, 0.01]].forEach(([x, y], i) => b[i ? "lineTo" : "moveTo"](...P(x, y, uA))); [[1.56, 0.07], [1.0, 0.07], [0.4, 0.08], [-0.2, 0.09]].forEach(([x, y]) => b.lineTo(...P(x, y, lA))); b.closePath(); b.fill();
+        b.save(); frame(b, lA); b.fillStyle = G(45); ell(b, 0.45 * R, 0.05 * R, 0.38 * R, 0.035 * R); b.restore();
+        // mandíbula inferior
+        b.save(); frame(b, lA);
+        const low = [[-0.3, 0.08], [0, 0.07], [0.4, 0.08], [0.9, 0.07], [1.35, 0.06], [1.52, 0.07], [1.6, 0.12], [1.54, 0.18], [1.2, 0.19], [0.8, 0.22], [0.4, 0.27], [0.05, 0.34], [-0.2, 0.36], [-0.34, 0.25]];
+        fillS(b, low, R, G(180));
+        b.save(); spline(b, low, R); b.clip(); b.fillStyle = G(110); for (let i = 0; i < 22; i++) ell(b, R * (0.05 + rnd(i + 7) * 1.45), R * (0.12 + rnd(i + 70) * 0.12), R * 0.014, R * 0.014); b.restore();
+        [0.18, 0.3, 0.44, 0.58, 0.72, 0.86, 1.0, 1.13, 1.26, 1.5].forEach((x, i) => tooth(b, x * R, 0.075 * R, R * 0.024, R * [0.08, 0.11, 0.07, 0.1, 0.12, 0.08, 0.09, 0.07, 0.1, 0.09][i], -1.62, FLAT(225)));
+        b.restore();
+        // cráneo y mandíbula superior
+        b.save(); frame(b, uA);
+        [0.12, 0.25, 0.4, 0.55, 0.68, 0.82, 0.96, 1.1, 1.24, 1.36, 1.48, 1.57].forEach((x, i) => tooth(b, x * R, 0.035 * R, R * 0.024, R * [0.08, 0.1, 0.12, 0.15, 0.1, 0.08, 0.11, 0.08, 0.1, 0.07, 0.13, 0.08][i], 1.6, FLAT(225)));
+        const up = [[-0.3, -0.36], [-0.1, -0.42], [0.02, -0.47], [0.12, -0.53], [0.25, -0.52], [0.36, -0.42], [0.6, -0.33], [1.0, -0.255], [1.36, -0.205], [1.47, -0.255], [1.58, -0.235], [1.66, -0.13], [1.64, 0, 1], [1.5, 0.025], [1.4, -0.02], [1.28, 0.025], [1.05, 0.02], [0.8, 0.005], [0.6, 0.045], [0.4, 0.025], [0.15, 0.045], [-0.1, 0.07], [-0.3, 0.1]];
+        fillS(b, up, R, G(140));
+        b.save(); spline(b, up, R); b.clip();
+        b.fillStyle = G(85); for (const x of [0.55, 0.85, 1.15]) { b.beginPath(); b.ellipse(x * R, -0.27 * R, 0.05 * R, 0.09 * R, 0.2, 0, 6.29); b.fill(); } // bandas oscuras
+        b.fillStyle = G(95); for (let i = 0; i < 30; i++) ell(b, R * (0.4 + rnd(i + 3) * 1.2), R * (-0.25 + rnd(i + 33) * 0.22), R * 0.014, R * 0.014); // escamas del hocico
+        b.fillStyle = G(45); ell(b, 0.18 * R, -0.45 * R, 0.11 * R, 0.07 * R); // cuenca del ojo
+        b.strokeStyle = G(205); b.lineWidth = R * 0.03; b.beginPath(); b.moveTo(0.04 * R, -0.53 * R); b.quadraticCurveTo(0.17 * R, -0.58 * R, 0.32 * R, -0.5 * R); b.stroke(); // ceja ósea
+        b.fillStyle = G(30); ell(b, 1.54 * R, -0.235 * R, 0.03 * R, 0.018 * R); // fosa nasal
+        b.restore(); b.restore();
+        b.save(); frame(b, lA); tooth(b, 1.38 * R, 0.075 * R, R * 0.03, R * 0.19, -1.66, FLAT(240)); b.restore(); // el 4.º diente que asoma por fuera
+        a.save(); frame(a, uA);
         const blink = (t % 6) < 0.1 ? 0.2 : 1;
-        a.fillStyle = "#fff"; ell(a, 0, 0, R * 0.06, R * 0.045 * blink); a.fillStyle = "#000"; ell(a, look.x * R * 0.01, 0, R * 0.012, R * 0.04 * blink);
+        a.fillStyle = "#fff"; ell(a, R * 0.18, -R * 0.45, R * 0.075, R * 0.048 * blink); a.fillStyle = "#000"; ell(a, R * 0.18 + look.x * R * 0.01, -R * 0.45, R * 0.014, R * 0.044 * blink);
         a.restore();
-        b.save(); b.translate(hx, hy); b.rotate(-ang); b.globalCompositeOperation = "source-over"; b.strokeStyle = G(25); b.lineWidth = R * 0.03;
-        b.beginPath(); b.moveTo(-R * 0.06, -R * 0.33); b.lineTo(R * 0.1, -R * 0.27); b.stroke(); b.restore(); // ceja
-        b.globalCompositeOperation = "lighter";
       }
 
     };
-    const LONG = { cocodrilo: 1 };
+    const LONG = { tiburon: 0.92, cocodrilo: 0.95 };
 
     function scene(t, idx, b, a) {
       const beast = BEASTS[idx], small = mode === "app", wide = W >= 980, long = LONG[beast.id];
       let R = small ? Math.min(W, H) * 0.2 : wide ? Math.min(W * 0.25, H * 0.32) : Math.min(W * 0.32, H * 0.14);
-      if (long) R *= small ? 0.95 : wide ? 1.12 : 1.0;
+      if (long) R *= small ? 0.85 : wide ? long : long * 0.92;
       let sx = small ? W - R * (long ? 1.5 : 1.25) : wide ? W * 0.31 : W * 0.5, sy = small ? H - R * 1.35 : wide ? H * 0.57 : H * 0.13;
       if (!wide && !small && long) sx = W * 0.5 - R * 0.05;
       if (long && wide && !small) sx = W * 0.31 - R * 0.05;
@@ -1317,49 +1363,142 @@
       else if (beast.id === "medusa" || beast.id === "pulpo") bgSea(b, t, small);
       else bgWaves(b, t, small);
       for (const c of [b, a]) { c.translate(sx, sy); c.rotate(rot); c.scale(sc, sc); }
+      if (beast.real) b.globalCompositeOperation = "source-over";
       DRAW[beast.id](b, a, t, R);
       b.globalCompositeOperation = "source-over";
+      return R * sc;
     }
 
+    // ---------- volumen: relieve calculado desde la silueta (tiburón, cocodrilo, pulpo, medusa) ----------
+    let hA = null, hB = null, hT = null, litA = null, litB = null;
+    const LX = -0.42, LY = -0.4, LZ = 0.81;
+    function blur(s, d, rx, ry) { // desenfoque de caja separable: s -> hT -> d
+      for (let y = 0; y < rows; y++) {
+        const o = y * cols; let sum = 0;
+        for (let x = -rx; x <= rx; x++) sum += s[o + Math.min(cols - 1, Math.max(0, x))];
+        for (let x = 0; x < cols; x++) { hT[o + x] = sum / (2 * rx + 1); sum += s[o + Math.min(cols - 1, x + rx + 1)] - s[o + Math.max(0, x - rx)]; }
+      }
+      for (let x = 0; x < cols; x++) {
+        let sum = 0;
+        for (let y = -ry; y <= ry; y++) sum += hT[Math.min(rows - 1, Math.max(0, y)) * cols + x];
+        for (let y = 0; y < rows; y++) { d[y * cols + x] = sum / (2 * ry + 1); sum += hT[Math.min(rows - 1, y + ry + 1) * cols + x] - hT[Math.max(0, y - ry) * cols + x]; }
+      }
+    }
+    function relief(P, B, Rpx, out) {
+      const n = cols * rows;
+      for (let i = 0; i < n; i++) hA[i] = P[i * 4 + 1] > 8 || P[i * 4] >= 45 ? 1 : 0;
+      const rx = Math.max(1, Math.round(Rpx * 0.14 / cw)), ry = Math.max(1, Math.round(Rpx * 0.14 / ch));
+      blur(hA, hB, rx, ry); blur(hB, hA, rx, ry);
+      const k = 3.2 * rx * cw, glass = B.real === "glass";
+      for (let y = 0; y < rows; y++) for (let x = 0; x < cols; x++) {
+        const i = y * cols + x;
+        const gx = (hA[y * cols + Math.min(cols - 1, x + 1)] - hA[y * cols + Math.max(0, x - 1)]) / (2 * cw);
+        const gy = (hA[Math.min(rows - 1, y + 1) * cols + x] - hA[Math.max(0, y - 1) * cols + x]) / (2 * ch);
+        const nx = -gx * k, ny = -gy * k, l = Math.hypot(nx, ny, 1);
+        if (glass) out[i] = 0.42 + 1.0 * (1 - 1 / l);
+        else { const lam = Math.max(0, (nx * LX + ny * LY + LZ) / l); out[i] = 0.22 + 1.05 * Math.pow(lam, 1.5) + 0.6 * Math.pow(lam, 24); }
+      }
+    }
+
+    let mask = null, src = null, glitchUntil = 0, nextGlitch = 0, rowShift = null, gSeed = 0;
+    const EDGE = { v: "|", h: "-", d1: "/", d2: "\\" }, NOISE = "░▒▓█<>/\\";
     function draw(now) {
       if (!W) return;
       const t = now / 1000, beast = BEASTS[cur], p = Math.min(1, (t - fadeT) / FADE_S);
-      scene(t, cur, bctx, actx);
+      const Rc = scene(t, cur, bctx, actx);
       const px = bctx.getImageData(0, 0, cols, rows).data, pa = actx.getImageData(0, 0, cols, rows).data;
       let qx = null, qa = null, old = null;
-      if (p < 1) { scene(t, prev, bctx2, actx2); qx = bctx2.getImageData(0, 0, cols, rows).data; qa = actx2.getImageData(0, 0, cols, rows).data; old = BEASTS[prev]; }
+      let Rp = 0;
+      if (p < 1) { Rp = scene(t, prev, bctx2, actx2); qx = bctx2.getImageData(0, 0, cols, rows).data; qa = actx2.getImageData(0, 0, cols, rows).data; old = BEASTS[prev]; }
+      const n = cols * rows;
+      if (!mask || mask.length !== n) { mask = new Uint8Array(n); src = new Uint8Array(n); rowShift = new Int8Array(rows); hA = new Float32Array(n); hB = new Float32Array(n); hT = new Float32Array(n); litA = new Float32Array(n); litB = new Float32Array(n); }
+      if (beast.real) relief(px, beast, Rc, litA);
+      if (qx && old.real) relief(qx, old, Rp, litB);
+      // 1) qué fuente usa cada celda y dónde hay criatura (para los contornos)
+      for (let i = 0; i < n; i++) {
+        const useOld = qx && dither[i] > p; src[i] = useOld ? 1 : 0;
+        const P = useOld ? qx : px, o = i * 4;
+        mask[i] = (P[o + 1] > ((useOld ? old : beast).real ? 8 : 18) || P[o] >= 45) ? 1 : 0;
+      }
+      // 2) glitch (todas las criaturas): ráfagas con cortes horizontales y ruido digital
+      const glitchy = true;
+      let burst = false;
+      if (glitchy) {
+        if (now > nextGlitch && now > glitchUntil) { glitchUntil = now + 120 + Math.random() * 260; nextGlitch = glitchUntil + 900 + Math.random() * 2200; gSeed = Math.random() * 1e4; }
+        burst = now < glitchUntil || alarm;
+        rowShift.fill(0);
+        if (burst) { let y = 0; while (y < rows) { const h = 1 + ((Math.random() * 6) | 0); const s = Math.random() < 0.45 ? Math.round((Math.random() - 0.5) * 14) : 0; for (let k = 0; k < h && y < rows; k++, y++) rowShift[y] = s; } }
+      }
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
       ctx.fillStyle = "#000"; ctx.fillRect(0, 0, W, H);
       ctx.font = `500 ${fs}px "JetBrains Mono", ui-monospace, Menlo, Consolas, monospace`;
       ctx.textBaseline = "top";
-      const groups = GREYS.map(() => []), hot = [];
+      const groups = GREYS.map(() => []), hot = [], crt = [];
       flick = (flick + 1) % 997;
-      for (let i = 0, n = cols * rows; i < n; i++) {
-        let P = px, A = pa, B = beast;
-        if (qx && dither[i] > p) { P = qx; A = qa; B = old; }
+      for (let i = 0; i < n; i++) {
+        const useOld = src[i] === 1, P = useOld ? qx : px, A = useOld ? qa : pa, B = useOld ? old : beast;
         const o = i * 4, av = A[o];
         if (qx && Math.abs(dither[i] - p) < 0.035) { groups[5].push(i, "#"); continue; } // frente de la transición
         if (av > 24) { hot.push(i, av); continue; }
         const r = P[o], g = P[o + 1], bl = P[o + 2];
-        let c2 = "", lvl = 0;
-        if (g > 18) { const v = g / 255, rp = B.body; c2 = rp[Math.min(rp.length - 1, 1 + (v * (rp.length - 1)) | 0)]; lvl = 2 + Math.round(v * 5); }
-        else if (r > 18) { const v = r / 255, rp = B.leg; c2 = rp[Math.min(rp.length - 1, 1 + (v * (rp.length - 1)) | 0)]; lvl = 1 + Math.round(v * 5); }
+        let c2 = "", lvl = 0, isC = false;
+        if (mask[i] && B.real) {
+          isC = true;
+          const v = Math.min(1, r >= 45 ? r / 255 : Math.pow((g / 255) * (0.86 + 0.28 * grain[i]) * (useOld ? litB : litA)[i] * 1.3, 0.75));
+          c2 = DENSE[Math.min(DENSE.length - 1, (v * (DENSE.length - 1) + 0.5) | 0)]; lvl = Math.min(9, Math.round(v * 9.4));
+          if (g < 14 && r < 45) c2 = ""; // el fondo de la boca queda en negro
+        }
+        else if (mask[i]) {
+          isC = true;
+          const x = i % cols, y = (i / cols) | 0;
+          const m = (dx, dy) => { const xx = x + dx, yy = y + dy; return xx < 0 || yy < 0 || xx >= cols || yy >= rows ? 0 : mask[yy * cols + xx]; };
+          const edge = !m(-1, 0) || !m(1, 0) || !m(0, -1) || !m(0, 1);
+          if (edge) {
+            // contorno: carácter según la dirección del borde (como el arte ASCII dibujado a mano)
+            const gx = (m(1, -1) + 2 * m(1, 0) + m(1, 1)) - (m(-1, -1) + 2 * m(-1, 0) + m(-1, 1));
+            const gy = ((m(-1, 1) + 2 * m(0, 1) + m(1, 1)) - (m(-1, -1) + 2 * m(0, -1) + m(1, -1))) * 1.6;
+            const ax = Math.abs(gx), ay = Math.abs(gy);
+            c2 = ax > ay * 2.2 ? EDGE.v : ay > ax * 2.2 ? EDGE.h : (gx * gy > 0 ? EDGE.d1 : EDGE.d2);
+            if (!ax && !ay) c2 = "o";
+            lvl = 7;
+          } else if (g > 18) { const v = g / 255, rp = B.body; c2 = rp[Math.min(rp.length - 1, 1 + (v * (rp.length - 1)) | 0)]; lvl = 1 + Math.round(v * 5); }
+          else { const v = r / 255, rp = B.leg; c2 = rp[Math.min(rp.length - 1, 1 + (v * (rp.length - 1)) | 0)]; lvl = 1 + Math.round(v * 5); }
+        }
+        else if (r > 18) { c2 = "."; lvl = 1; } // oscuridad de una boca abierta
         else if (bl > 22) { const v = bl / 255, rp = B.bg; c2 = rp[Math.min(rp.length - 1, 1 + (v * (rp.length - 1)) | 0)]; lvl = v > 0.6 ? 2 : 1; }
         else if (bg[i]) { c2 = bg[i] === 2 ? ">" : "-"; lvl = 0; if (((i * 7 + flick) % 211) === 0) c2 = "<"; }
         if (!c2 || c2 === " ") continue;
-        if (((i * 13 + flick * 3) % 389) === 0) c2 = "/";
-        groups[Math.min(7, lvl)].push(i, c2);
+        if (!isC && ((i * 13 + flick * 3) % 389) === 0) c2 = "/";
+        if (isC && glitchy && burst && Math.random() < (B.real ? 0.025 : 0.07)) c2 = NOISE[(Math.random() * NOISE.length) | 0];
+        if (isC && glitchy) crt.push(i, c2);
+        groups[Math.min(B.real ? 9 : 7, lvl)].push(i, c2);
+      }
+      const X = i => (i % cols) * cw + (glitchy ? rowShift[(i / cols) | 0] * cw : 0), Y = i => ((i / cols) | 0) * ch;
+      // separación de color (cian / magenta desfasados), como un fotograma mal sincronizado
+      if (glitchy && crt.length) {
+        const off = cw * (burst ? 0.9 + Math.random() * 1.2 : 0.35 + Math.sin(t * 7) * 0.12);
+        ctx.globalCompositeOperation = "lighter";
+        ctx.fillStyle = "rgba(0,229,255,0.55)";
+        for (let j = 0; j < crt.length; j += 2) ctx.fillText(crt[j + 1], X(crt[j]) - off, Y(crt[j]) + (burst ? 1 : 0));
+        ctx.fillStyle = "rgba(255,43,214,0.55)";
+        for (let j = 0; j < crt.length; j += 2) ctx.fillText(crt[j + 1], X(crt[j]) + off, Y(crt[j]) - (burst ? 1 : 0));
+        ctx.globalCompositeOperation = "source-over";
       }
       for (let k = 0; k < groups.length; k++) {
         const L = groups[k]; if (!L.length) continue;
         ctx.fillStyle = GREYS[k];
-        for (let j = 0; j < L.length; j += 2) { const i = L[j]; ctx.fillText(L[j + 1], (i % cols) * cw, ((i / cols) | 0) * ch); }
+        for (let j = 0; j < L.length; j += 2) { const i = L[j]; ctx.fillText(L[j + 1], X(i), Y(i)); }
       }
       const eyeCol = alarm ? "255,42,42" : "255,79,18";
       for (let j = 0; j < hot.length; j += 2) {
         const i = hot[j], v = hot[j + 1] / 255;
         ctx.fillStyle = `rgba(${eyeCol},${(0.35 + v * 0.65).toFixed(2)})`;
-        ctx.fillText(RAMP_ACC[Math.min(RAMP_ACC.length - 1, 1 + (v * (RAMP_ACC.length - 1)) | 0)], (i % cols) * cw, ((i / cols) | 0) * ch);
+        ctx.fillText(RAMP_ACC[Math.min(RAMP_ACC.length - 1, 1 + (v * (RAMP_ACC.length - 1)) | 0)], X(i), Y(i));
+      }
+      // en plena ráfaga: una franja desplazada que "salta" un fotograma
+      if (glitchy && burst && Math.random() < 0.5) {
+        const y0 = ((Math.random() * rows) | 0) * ch, hh = ch * (1 + ((Math.random() * 3) | 0));
+        try { ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.drawImage(cv, 0, y0 * dpr, cv.width, hh * dpr, (Math.random() - 0.5) * 40 * dpr, y0 * dpr, cv.width, hh * dpr); } catch {}
       }
     }
 
@@ -1392,7 +1531,7 @@
     function loop(now) {
       raf = 0; if (!running) return;
       if (auto() && now - lastSwap >= ROTATE_MS) show(cur + 1, false);
-      const fps = mode === "app" ? 12 : 30;
+      const fps = mode === "app" ? 12 : 24;
       if (now - last >= 1000 / fps) { last = now; draw(now); }
       raf = requestAnimationFrame(loop);
     }
@@ -1413,6 +1552,7 @@
       enter() { enterT = performance.now() / 1000; },
       redraw() { draw(performance.now()); },
       _drawAt(ms) { stop(); fadeT = -99; draw(ms); }, // solo para pruebas
+      _buf: () => buf.toDataURL(),
       applyPref() { const i = BEASTS.findIndex(b => b.id === prefs.beast); if (i >= 0) show(i, false); else { lastSwap = performance.now(); syncUI(); } },
       guard: () => BEASTS[cur].guard,
       show
