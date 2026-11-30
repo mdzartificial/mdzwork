@@ -2,7 +2,7 @@
 <html lang="es">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, minimum-scale=1, viewport-fit=cover" />
   <meta name="theme-color" content="#000000" />
   <meta name="referrer" content="no-referrer" />
   <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob:; connect-src https://fsiqjdstgqkcsofxwrxu.supabase.co wss://fsiqjdstgqkcsofxwrxu.supabase.co; base-uri 'none'; form-action 'none'; object-src 'none'; manifest-src 'self'" />
@@ -655,7 +655,7 @@
     .vimp-table td, .vimp-table th { font-size: 0.76rem; white-space: nowrap; }
     @media (max-width: 820px) {
       /* la barra de arriba (con la búsqueda) queda fija y visible al bajar */
-      .topbar { position: sticky; top: 0; z-index: 25; margin-top: calc(-1 * max(16px, env(safe-area-inset-top, 0px))); padding-top: max(10px, env(safe-area-inset-top, 0px)); border-radius: 0 0 18px 18px; background: rgba(0, 0, 0, 0.96); }
+      .topbar { position: sticky; top: 0; z-index: 25; margin-top: calc(-1 * max(16px, env(safe-area-inset-top, 0px))); padding-top: max(10px, env(safe-area-inset-top, 0px)); border-radius: 0 0 18px 18px; background: #000; box-shadow: 0 8px 18px rgba(0, 0, 0, 0.7); }
       .topbar .kicker { display: none; }
       .topbar h2 { font-size: 1.15rem; }
       .top-search { order: 3; flex-basis: 100%; }
@@ -663,6 +663,24 @@
       .edit-toggle span { font-size: 0.7rem; letter-spacing: 0.08em; }
       /* iPhone hace zoom y "salta" la página si el texto de un campo mide menos de 16 px */
       input, select, textarea { font-size: 16px !important; }
+      /* Safari del iPhone: nada puede ser más ancho que la pantalla (si no, encoge toda la página) */
+      html, body { max-width: 100%; overflow-x: clip; }
+      .main, .panel, .mod-head, .summary, .card, .cards, .toolbar, .row-tools, .links, .quick, .tags, .timeline, .tl-row, .set-grid, .kpis { min-width: 0; max-width: 100%; }
+      .segmented { display: flex; flex-wrap: nowrap; max-width: 100%; min-width: 0; overflow-x: auto; scrollbar-width: none; -webkit-overflow-scrolling: touch; border-radius: 14px; }
+      .segmented::-webkit-scrollbar { display: none; }
+      .segmented .chip { flex: 0 0 auto; padding: 9px 13px; font-size: 0.8rem; }
+      .row-tools { flex-wrap: wrap; }
+      .v-val, .tl-main, .card-title strong { overflow-wrap: anywhere; }
+      .table-wrap { max-width: 100%; }
+      .table-wrap td, .table-wrap th { font-size: 0.82rem; padding-block: 11px; }
+      /* barra de módulos de abajo: más grande y fácil de tocar */
+      .dock { padding: 8px; bottom: max(8px, env(safe-area-inset-bottom, 0px)); }
+      .dock-btn { min-width: 78px; width: 78px; padding: 10px 4px 9px; gap: 5px; font-size: 0.72rem; }
+      .dock-btn svg, .dock-btn .emo { width: 26px; height: 26px; font-size: 22px; line-height: 26px; }
+      .shell { padding-bottom: calc(130px + env(safe-area-inset-bottom, 0px)); }
+      .toast { bottom: calc(max(8px, env(safe-area-inset-bottom, 0px)) + 100px); }
+      .v-btn { width: 40px; height: 40px; }
+      .btn-sm { min-height: 42px; }
     }
     .geo-field { display: grid; gap: 8px; }
     .geo-btns { display: flex; gap: 8px; flex-wrap: wrap; }
@@ -1063,7 +1081,7 @@
 
     function resize() {
       dpr = Math.min(2, window.devicePixelRatio || 1);
-      W = window.innerWidth; H = window.innerHeight;
+      W = Math.min(window.innerWidth, document.documentElement.clientWidth || window.innerWidth); H = window.innerHeight; // en iPhone, el ancho real de la pantalla
       cw = W < 560 ? 6 : 7; // celdas pequeñas: más detalle en las criaturas
       fs = Math.round(cw / 0.6); ch = Math.round(fs * 0.98);
       cols = Math.ceil(W / cw); rows = Math.ceil(H / ch);
