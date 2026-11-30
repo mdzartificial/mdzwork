@@ -12,7 +12,7 @@
   <link rel="manifest" href="manifest.webmanifest" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="mobile-web-app-capable" content="yes" />
-  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black" />
   <meta name="apple-mobile-web-app-title" content="Sanctuary" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -655,7 +655,8 @@
     .vimp-table td, .vimp-table th { font-size: 0.76rem; white-space: nowrap; }
     @media (max-width: 820px) {
       /* la barra de arriba (con la búsqueda) queda fija y visible al bajar */
-      .topbar { position: sticky; top: 0; z-index: 25; margin-top: calc(-1 * max(16px, env(safe-area-inset-top, 0px))); padding-top: max(10px, env(safe-area-inset-top, 0px)); border-radius: 0 0 18px 18px; background: #000; box-shadow: 0 8px 18px rgba(0, 0, 0, 0.7); }
+      .shell { padding-top: 0; }
+      .topbar { position: sticky; top: 0; z-index: 25; margin-top: 0; padding-top: max(10px, env(safe-area-inset-top, 0px)); border-radius: 0 0 18px 18px; background: #000; box-shadow: 0 8px 18px rgba(0, 0, 0, 0.7); }
       .topbar .kicker { display: none; }
       .topbar h2 { font-size: 1.15rem; }
       .top-search { order: 3; flex-basis: 100%; }
@@ -831,7 +832,7 @@
       <div id="totpErrorMsg" class="error-msg" role="alert"></div>
       <button type="submit" class="btn btn-solid btn-login" id="btnLogin">Entrar <span aria-hidden="true">→</span></button>
     </form>
-    <div class="login-foot"><span>Cifrado AES-256 en tu dispositivo</span><span>2FA · v5.6</span></div>
+    <div class="login-foot"><span>Cifrado AES-256 en tu dispositivo</span><span>2FA · v5.7</span></div>
   </div>
 </div>
 <div class="beast-ctl" id="beastCtl" role="group" aria-label="Criatura del login">
@@ -841,7 +842,7 @@
   <span class="beast-dots" id="beastDots"></span>
   <button type="button" data-beast="auto" id="beastAuto" aria-label="Fijar esta criatura">❚❚</button>
 </div>
-<div class="corner-tag ct-l" aria-hidden="true">MDZ™ // LIMA</div><div class="corner-tag ct-r" aria-hidden="true">v5.6 · AES-256</div>
+<div class="corner-tag ct-l" aria-hidden="true">MDZ™ // LIMA</div><div class="corner-tag ct-r" aria-hidden="true">v5.7 · AES-256</div>
 
 <div id="modal" class="modal-backdrop" role="dialog" aria-modal="true"><div class="modal-card lg" id="modalCard"></div></div>
 <div id="toast" class="toast lg" role="status"></div>
