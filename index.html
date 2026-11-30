@@ -543,6 +543,15 @@
     .ct-l { left: max(16px, env(safe-area-inset-left, 0px)); }
     .ct-r { right: max(16px, env(safe-area-inset-right, 0px)); }
     body.in-app .corner-tag { display: none; }
+    .beast-ctl { position: fixed; z-index: 22; top: max(14px, env(safe-area-inset-top, 0px)); right: max(16px, env(safe-area-inset-right, 0px)); display: flex; align-items: center; gap: 6px; padding: 5px 6px; background: rgba(0, 0, 0, 0.78); border: 1px solid var(--line-2); font-size: 0.64rem; letter-spacing: 0.18em; color: var(--ink-2); }
+    .beast-ctl > button { width: 26px; height: 26px; display: grid; place-items: center; color: var(--ink-2); font-size: 0.7rem; letter-spacing: 0; border: 1px solid transparent; }
+    .beast-ctl > button:hover { color: var(--brand); border-color: var(--line-2); }
+    .beast-name { min-width: 92px; text-align: center; color: var(--ink); }
+    .beast-dots { display: flex; gap: 4px; padding: 0 4px; }
+    .beast-dots button { width: 7px; height: 7px; background: #333; padding: 0; }
+    .beast-dots button.on { background: var(--brand); }
+    .beast-dots button:hover { background: #777; }
+    body.in-app .beast-ctl { display: none; }
 
     /* ---------- Estructura ---------- */
     .dock { background: rgba(0, 0, 0, 0.88); padding: 12px 6px; }
@@ -632,6 +641,7 @@
     @media (max-width: 979px) {
       .login-title { margin-top: 24vh; }
       .lt-kicker { display: none; }
+      .beast-ctl { top: auto; right: 50%; transform: translateX(50%); bottom: max(10px, env(safe-area-inset-bottom, 0px)); }
       #totpModal { justify-content: flex-start; }
     }
     @media (max-width: 820px) {
@@ -764,6 +774,13 @@
     <div class="login-foot"><span>Cifrado AES-256 en tu dispositivo</span><span>2FA · Passkey</span></div>
   </div>
 </div>
+<div class="beast-ctl" id="beastCtl" role="group" aria-label="Criatura del login">
+  <button type="button" data-beast="prev" aria-label="Criatura anterior">◀</button>
+  <span class="beast-name" id="beastName" aria-live="polite">ARAÑA</span>
+  <button type="button" data-beast="next" aria-label="Criatura siguiente">▶</button>
+  <span class="beast-dots" id="beastDots"></span>
+  <button type="button" data-beast="auto" id="beastAuto" aria-label="Fijar esta criatura">❚❚</button>
+</div>
 <div class="corner-tag ct-l" aria-hidden="true">MDZ™ // LIMA</div><div class="corner-tag ct-r" aria-hidden="true">v5 · AES-256</div>
 
 <div id="modal" class="modal-backdrop" role="dialog" aria-modal="true"><div class="modal-card lg" id="modalCard"></div></div>
@@ -802,7 +819,7 @@
   let pendingMfaFactorId = null;
 
   // ---------- Preferencias locales (solo comodidad de este dispositivo) ----------
-  const PREF_DEFAULTS = { theme: "naranja", wall: "tenue", autolock: 5, clip: 30, views: {} };
+  const PREF_DEFAULTS = { theme: "naranja", wall: "tenue", beast: "auto", autolock: 5, clip: 30, views: {} };
   let prefs = (() => { try { return { ...PREF_DEFAULTS, ...JSON.parse(localStorage.getItem(PREFS_STORE) || "{}") }; } catch { return { ...PREF_DEFAULTS }; } })();
   function savePrefs() { try { localStorage.setItem(PREFS_STORE, JSON.stringify(prefs)); } catch {} }
   if (!prefs.v5) { prefs.theme = "naranja"; prefs.v5 = 1; savePrefs(); } // estreno del diseño araña
@@ -974,22 +991,34 @@
   }
 
   // =========================================================================
-  // LA ARAÑA (arte ASCII pixelado dibujado en un canvas, sin librerías)
-  // Se dibuja la escena a baja resolución (1 píxel = 1 carácter) y cada
+  // EL BESTIARIO (arte ASCII pixelado dibujado en un canvas, sin librerías)
+  // Araña · medusa · pulpo · tiburón · serpiente · cocodrilo.
+  // Cada criatura se dibuja a baja resolución (1 píxel = 1 carácter) y cada
   // celda se convierte en un carácter gris según su brillo.
-  //   canal R = patas e hilo · G = cuerpo · B = telaraña · lienzo aparte = ojos y reloj naranjas
+  //   canal R = patas/tentáculos/aletas · G = cuerpo · B = fondo (telaraña, burbujas, agua)
+  //   lienzo aparte = ojos y detalles naranjas
   // =========================================================================
+  const BEASTS = [
+    { id: "arana",     name: "Araña",     guard: "La araña vigila la puerta.",      body: " .:-=coO0#@", leg: " .:/>>o", bg: " ..-" },
+    { id: "medusa",    name: "Medusa",    guard: "La medusa vigila la puerta.",     body: " .:~=oO0@@", leg: " .:;|!i", bg: " .°o" },
+    { id: "pulpo",     name: "Pulpo",     guard: "El pulpo vigila la puerta.",      body: " .:-=oO0#@", leg: " .:~=oO", bg: " .°o" },
+    { id: "tiburon",   name: "Tiburón",   guard: "El tiburón vigila la puerta.",    body: " .:-=+*#%@", leg: " .:/<<#", bg: " .~-" },
+    { id: "cocodrilo", name: "Cocodrilo", guard: "El cocodrilo vigila la puerta.",  body: " .:=xX#%@@", leg: " .:>>x", bg: " .~-" }
+  ];
   const Spider = (() => {
     const cv = $("spiderCanvas");
     const ctx = cv.getContext("2d", { alpha: false });
-    const buf = document.createElement("canvas"), bctx = buf.getContext("2d", { willReadFrequently: true });
-    const acc = document.createElement("canvas"), actx = acc.getContext("2d", { willReadFrequently: true });
+    const mk = () => { const c = document.createElement("canvas"); return [c, c.getContext("2d", { willReadFrequently: true })]; };
+    const [buf, bctx] = mk(), [acc, actx] = mk(), [buf2, bctx2] = mk(), [acc2, actx2] = mk();
     const reduce = window.matchMedia("(prefers-reduced-motion: reduce)");
-    const RAMP_BODY = " .:-=coO0#@", RAMP_LEG = " .:/>>o", RAMP_WEB = " ..-", RAMP_ACC = " .:+*#@";
+    const RAMP_ACC = " .:+*#@";
     const GREYS = ["#141414", "#1f1f1f", "#2d2d2d", "#3f3f3f", "#555", "#6e6e6e", "#8c8c8c", "#adadad"];
-    let W = 0, H = 0, dpr = 1, cw = 9, ch = 14, cols = 0, rows = 0, fs = 15, bg = null;
+    const ROTATE_MS = 5000, FADE_S = 0.9;
+    let W = 0, H = 0, dpr = 1, cw = 9, ch = 14, cols = 0, rows = 0, fs = 15, bg = null, dither = null;
     let mode = "login", alarm = 0, enterT = 0, running = false, last = 0, raf = 0;
     let ptr = { x: -1, y: -1, t: 0 }, look = { x: 0, y: 0 }, flick = 0;
+    const startIdx = Math.max(0, BEASTS.findIndex(b => b.id === prefs.beast));
+    let cur = prefs.beast === "auto" || startIdx < 0 ? 0 : startIdx, prev = cur, fadeT = -99, lastSwap = performance.now();
 
     function resize() {
       dpr = Math.min(2, window.devicePixelRatio || 1);
@@ -999,21 +1028,66 @@
       cols = Math.ceil(W / cw); rows = Math.ceil(H / ch);
       cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr);
       cv.style.width = W + "px"; cv.style.height = H + "px";
-      buf.width = acc.width = cols; buf.height = acc.height = rows;
-      // textura de fondo fija: manchas suaves como en un grabado
-      bg = new Uint8Array(cols * rows);
+      for (const c of [buf, acc, buf2, acc2]) { c.width = cols; c.height = rows; }
+      bg = new Uint8Array(cols * rows); dither = new Float32Array(cols * rows);
       const seeds = Array.from({ length: 9 }, () => [Math.random() * 6.28, 0.04 + Math.random() * 0.09, 0.03 + Math.random() * 0.08]);
       for (let y = 0; y < rows; y++) for (let x = 0; x < cols; x++) {
         let v = 0; for (const [p, a, b] of seeds) v += Math.sin(x * a + p) * Math.cos(y * b * 1.7 - p);
         v = v / seeds.length + (Math.random() - 0.5) * 0.35;
         bg[y * cols + x] = v > 0.28 ? 2 : v > 0.16 ? 1 : 0;
+        dither[y * cols + x] = Math.random() * 0.75 + (y / rows) * 0.25; // la transición barre de arriba abajo
       }
       draw(performance.now());
     }
 
-    // ---------- geometría de la araña ----------
+    // ---------- utilidades de dibujo ----------
+    const ell = (c, x, y, rx, ry, rot = 0) => { c.beginPath(); c.ellipse(x, y, Math.max(0.1, rx), Math.max(0.1, ry), rot, 0, 6.29); c.fill(); };
+    function stroke(c, pts, w0, w1) { // polilínea que se adelgaza de w0 a w1
+      c.lineCap = "round"; c.lineJoin = "round";
+      for (let i = 1; i < pts.length; i++) { c.lineWidth = w0 + (w1 - w0) * (i / (pts.length - 1)); c.beginPath(); c.moveTo(pts[i - 1][0], pts[i - 1][1]); c.lineTo(pts[i][0], pts[i][1]); c.stroke(); }
+    }
+    function ribbon(c, spine, widthAt) { // cuerpo relleno a lo largo de una columna (serpiente, cocodrilo)
+      const L = [], Rt = [];
+      for (let i = 0; i < spine.length; i++) {
+        const a = spine[Math.max(0, i - 1)], b = spine[Math.min(spine.length - 1, i + 1)];
+        let nx = -(b[1] - a[1]), ny = b[0] - a[0]; const d = Math.hypot(nx, ny) || 1; nx /= d; ny /= d;
+        const w = widthAt(i / (spine.length - 1));
+        L.push([spine[i][0] + nx * w, spine[i][1] + ny * w]); Rt.push([spine[i][0] - nx * w, spine[i][1] - ny * w]);
+      }
+      c.beginPath(); c.moveTo(L[0][0], L[0][1]); L.forEach(p => c.lineTo(p[0], p[1])); for (let i = Rt.length - 1; i >= 0; i--) c.lineTo(Rt[i][0], Rt[i][1]); c.closePath(); c.fill();
+      return { L, R: Rt };
+    }
+    const G = v => `rgb(0,${Math.round(v)},0)`, RR = v => `rgb(${Math.round(v)},0,0)`, BB = v => `rgb(0,0,${Math.round(v)})`;
+    function grad(c, x0, y0, r0, x1, y1, r1, a, b) { const g = c.createRadialGradient(x0, y0, r0, x1, y1, r1); g.addColorStop(0, G(a)); g.addColorStop(1, G(b)); return g; }
+
+    // ---------- fondos ----------
+    function bgWeb(c, wx, wy, R, small) {
+      const WR = Math.hypot(W, H) * 0.62, spokes = 18;
+      c.strokeStyle = BB(small ? 120 : 255); c.lineWidth = cw * 0.55;
+      for (let i = 0; i < spokes; i++) { const a = i / spokes * 6.283 + 0.2; c.beginPath(); c.moveTo(wx, wy); c.lineTo(wx + Math.cos(a) * WR, wy + Math.sin(a) * WR); c.stroke(); }
+      c.lineWidth = cw * 0.4;
+      for (let r = R * 0.55; r < WR; r *= 1.22) { c.beginPath(); for (let i = 0; i <= spokes; i++) { const a = i / spokes * 6.283 + 0.2, sag = 0.94 + 0.06 * Math.cos(i * 1.7); const x = wx + Math.cos(a) * r * sag, y = wy + Math.sin(a) * r * sag; i ? c.lineTo(x, y) : c.moveTo(x, y); } c.stroke(); }
+    }
+    function bgSea(c, t, small) {
+      c.fillStyle = BB(small ? 110 : 200);
+      for (let i = 0; i < 46; i++) { // burbujas que suben
+        const sp = 30 + (i * 37) % 60, x = ((i * 977) % 1000) / 1000 * W + Math.sin(t * 1.3 + i) * 12, y = H - ((t * sp + i * 131) % (H + 80)) + 40, r = 2 + (i % 4) * 1.6;
+        ell(c, x, y, r * 1.6, r * 1.6);
+      }
+      c.strokeStyle = BB(small ? 60 : 90); c.lineWidth = cw * 1.6; // rayos de luz desde arriba
+      for (let i = 0; i < 6; i++) { const x = W * (0.1 + i * 0.17) + Math.sin(t * 0.3 + i) * 30; c.beginPath(); c.moveTo(x, -20); c.lineTo(x - H * 0.35, H); c.stroke(); }
+    }
+    function bgWaves(c, t, small) {
+      c.strokeStyle = BB(small ? 110 : 180); c.lineWidth = cw * 0.5;
+      for (let y = ch * 3; y < H; y += ch * 4.5) { c.beginPath(); for (let x = -10; x <= W + 10; x += cw * 2) { const yy = y + Math.sin(x * 0.012 + t * 0.8 + y * 0.03) * ch * 0.9; x < 0 ? c.moveTo(x, yy) : c.lineTo(x, yy); } c.stroke(); }
+    }
+    function bgSand(c, t, small) {
+      c.strokeStyle = BB(small ? 100 : 160); c.lineWidth = cw * 0.45;
+      for (let y = ch * 2; y < H; y += ch * 3.2) { c.beginPath(); for (let x = -10; x <= W + 10; x += cw * 2) { const yy = y + Math.sin(x * 0.006 + y * 0.05) * ch * 1.6; x < 0 ? c.moveTo(x, yy) : c.lineTo(x, yy); } c.stroke(); }
+    }
+
+    // ---------- criaturas (dibujadas centradas en 0,0 con tamaño R) ----------
     function leg(c, x0, y0, side, base, len, t, ph, w) {
-      // tres segmentos: fémur sube, tibia baja, tarso apoya
       const sw = Math.sin(t * 2.1 + ph) * 0.06 + (alarm ? Math.sin(t * 40 + ph) * 0.05 : 0);
       const a1 = base + sw, k1 = len * 0.42, k2 = len * 0.4, k3 = len * 0.22;
       const x1 = x0 + Math.cos(a1) * k1 * side, y1 = y0 + Math.sin(a1) * k1 - len * 0.16;
@@ -1021,112 +1095,260 @@
       const x2 = x1 + Math.cos(a2) * k2 * side, y2 = y1 + Math.sin(a2) * k2 + len * 0.18;
       const a3 = a2 + 0.35;
       const x3 = x2 + Math.cos(a3) * k3 * side, y3 = y2 + Math.sin(a3) * k3 + len * 0.06;
-      c.lineCap = "round"; c.lineJoin = "round";
-      c.lineWidth = w; c.beginPath(); c.moveTo(x0, y0); c.lineTo(x1, y1); c.stroke();
-      c.lineWidth = w * 0.78; c.beginPath(); c.moveTo(x1, y1); c.lineTo(x2, y2); c.stroke();
-      c.lineWidth = w * 0.5; c.beginPath(); c.moveTo(x2, y2); c.lineTo(x3, y3); c.stroke();
-      // articulaciones más claras
-      c.beginPath(); c.arc(x1, y1, w * 0.62, 0, 6.29); c.fill();
+      stroke(c, [[x0, y0], [x1, y1]], w, w); stroke(c, [[x1, y1], [x2, y2]], w * 0.78, w * 0.78); stroke(c, [[x2, y2], [x3, y3]], w * 0.5, w * 0.5);
+      ell(c, x1, y1, w * 0.62, w * 0.62);
     }
+    const DRAW = {
+      arana(b, a, t, R) {
+        b.strokeStyle = RR(150); b.lineWidth = cw * 0.7; b.beginPath(); b.moveTo(0, -H * 2); b.lineTo(0, -R * 0.2); b.stroke(); // hilo
+        b.strokeStyle = RR(255); b.fillStyle = RR(255);
+        const bases = [-1.05, -0.45, 0.15, 0.7], lens = [1.55, 1.25, 1.2, 1.5];
+        for (const side of [-1, 1]) for (let i = 0; i < 4; i++) leg(b, side * R * 0.14, -R * 0.18 + i * R * 0.07, side, bases[i], R * lens[i], t, i * 1.3 + (side > 0 ? 0 : 2.1), R * 0.075);
+        b.lineWidth = R * 0.045;
+        for (const side of [-1, 1]) { b.beginPath(); b.moveTo(side * R * 0.08, -R * 0.32); b.quadraticCurveTo(side * R * 0.2, -R * 0.5, side * R * 0.12, -R * 0.6); b.stroke(); }
+        const br = 1 + Math.sin(t * 1.6) * 0.015;
+        b.fillStyle = grad(b, -R * 0.14, R * 0.18, R * 0.04, 0, R * 0.45, R * 0.55, 255, 55); ell(b, 0, R * 0.46, R * 0.38 * br, R * 0.5 * br);
+        b.fillStyle = grad(b, -R * 0.06, -R * 0.24, R * 0.02, 0, -R * 0.12, R * 0.3, 230, 70); ell(b, 0, -R * 0.13, R * 0.22, R * 0.25);
+        b.fillStyle = G(90); ell(b, 0, R * 0.07, R * 0.08, R * 0.07);
+        b.fillStyle = G(120); for (const s of [-1, 1]) ell(b, s * R * 0.06, -R * 0.38, R * 0.05, R * 0.075);
+        a.fillStyle = "#fff";
+        const ex = look.x * R * 0.025, ey = look.y * R * 0.02, blink = (t % 5.5) < 0.12 ? 0.25 : 1;
+        for (const [x, y, r] of [[-0.07, -0.3, 0.038], [0.07, -0.3, 0.038], [-0.15, -0.27, 0.026], [0.15, -0.27, 0.026], [-0.035, -0.24, 0.022], [0.035, -0.24, 0.022], [-0.11, -0.22, 0.02], [0.11, -0.22, 0.02]])
+          ell(a, x * R + ex, y * R + ey, Math.max(cw * 0.55, r * R), Math.max(ch * 0.4, r * R * blink));
+        a.globalAlpha = 0.9; a.beginPath();
+        a.moveTo(-R * 0.1, R * 0.3); a.lineTo(R * 0.1, R * 0.3); a.lineTo(R * 0.022, R * 0.47); a.lineTo(R * 0.1, R * 0.64); a.lineTo(-R * 0.1, R * 0.64); a.lineTo(-R * 0.022, R * 0.47); a.closePath(); a.fill(); a.globalAlpha = 1;
+      },
+      medusa(b, a, t, R) {
+        const pulse = Math.sin(t * 2.2), sx = 1 + pulse * 0.08, sy = 1 - pulse * 0.07, top = -R * 0.55;
+        // tentáculos finos
+        b.strokeStyle = RR(230);
+        for (let i = 0; i < 11; i++) {
+          const x0 = (i / 10 - 0.5) * R * 1.2 * sx, pts = [];
+          for (let k = 0; k <= 14; k++) { const s = k / 14; pts.push([x0 + Math.sin(t * 1.7 + i * 0.9 + s * 4) * R * 0.1 * s + x0 * s * 0.25, R * 0.05 + s * R * (1.6 + (i % 3) * 0.2)]); }
+          stroke(b, pts, R * 0.03, R * 0.012);
+        }
+        // brazos orales (más gruesos y ondulados)
+        b.strokeStyle = G(150);
+        for (let i = 0; i < 4; i++) {
+          const x0 = (i - 1.5) * R * 0.13, pts = [];
+          for (let k = 0; k <= 12; k++) { const s = k / 12; pts.push([x0 + Math.sin(t * 2 + i * 1.7 + s * 6) * R * 0.08, R * 0.05 + s * R * 1.05]); }
+          stroke(b, pts, R * 0.11, R * 0.03);
+        }
+        // campana
+        b.fillStyle = grad(b, -R * 0.2, top + R * 0.12, R * 0.05, 0, -R * 0.1, R * 0.85, 225, 60);
+        b.beginPath(); b.ellipse(0, R * 0.05, R * 0.72 * sx, R * 0.62 * sy, 0, Math.PI, 0);
+        for (let i = 0; i <= 12; i++) { const x = R * 0.72 * sx * (1 - i / 6); b.lineTo(x, R * 0.05 + (i % 2 ? R * 0.07 : 0)); } // borde festoneado
+        b.closePath(); b.fill();
+        // gónadas naranjas
+        a.fillStyle = "#fff"; a.globalAlpha = 0.65; a.lineWidth = R * 0.05; a.strokeStyle = "#fff";
+        for (let i = 0; i < 4; i++) { a.beginPath(); a.arc((i - 1.5) * R * 0.28 * sx, -R * 0.2 * sy, R * 0.09, 0.2, Math.PI - 0.2); a.stroke(); }
+        a.globalAlpha = 1;
+      },
+      pulpo(b, a, t, R) {
+        // pulpo maligno: se abalanza cada pocos segundos y estira los tentáculos hacia ti
+        const cyc = t % 3.6, lunge = cyc < 0.5 ? Math.sin(cyc / 0.5 * Math.PI) : 0, spread = 1 + lunge * 0.35;
+        b.scale(1 + lunge * 0.14, 1 + lunge * 0.14);
+        const arms = [];
+        for (let i = 0; i < 8; i++) {
+          const side = i < 4 ? -1 : 1, j = i % 4, pts = [];
+          // abanico amenazante: dos brazos suben junto a la cabeza, el resto se abre hacia los lados y abajo
+          const a0 = Math.PI / 2 + side * ((-0.25 + j * 0.62) * spread + 0.35);
+          let x = side * R * (0.1 + j * 0.05), y = R * 0.05, ang = a0;
+          for (let k = 0; k < 22; k++) {
+            pts.push([x, y]);
+            const s = k / 21;
+            ang += Math.sin(t * 2.2 + i * 1.3 + k * 0.3) * 0.1 * (1 - lunge) + (s > 0.6 ? -side * 0.24 : side * 0.02);
+            const step = R * (0.13 - s * 0.065) * (1 + lunge * 0.25);
+            x += Math.cos(ang) * step; y += Math.sin(ang) * step;
+          }
+          arms.push([pts, side]);
+          b.strokeStyle = RR(200); stroke(b, pts, R * 0.16, R * 0.02);
+        }
+        // ventosas a lo largo de cada brazo
+        b.fillStyle = G(255);
+        for (const [pts, side] of arms) for (let k = 2; k < 15; k += 2) {
+          const [x, y] = pts[k], [x2, y2] = pts[k + 1], ang = Math.atan2(y2 - y, x2 - x), w = R * (0.06 - k * 0.003);
+          ell(b, x + Math.cos(ang + side * 1.57) * w, y + Math.sin(ang + side * 1.57) * w, R * 0.028, R * 0.028);
+        }
+        // manto bulboso con venas
+        const br = 1 + Math.sin(t * 1.4) * 0.04;
+        b.fillStyle = grad(b, -R * 0.12, -R * 0.75, R * 0.05, 0, -R * 0.4, R * 0.72, 240, 55); ell(b, 0, -R * 0.42, R * 0.48 * br, R * 0.62 * br);
+        b.fillStyle = G(120); ell(b, 0, R * 0.02, R * 0.4, R * 0.17);
+        b.globalCompositeOperation = "source-over";
+        b.strokeStyle = G(70); b.lineWidth = R * 0.018;
+        for (const s of [-1, 1]) { b.beginPath(); b.moveTo(s * R * 0.05, -R * 0.95); b.quadraticCurveTo(s * R * 0.32, -R * 0.62, s * R * 0.2, -R * 0.3); b.stroke(); }
+        // cejas en V (ceño fruncido)
+        b.fillStyle = G(30);
+        for (const s of [-1, 1]) { b.beginPath(); b.moveTo(s * R * 0.04, -R * 0.2); b.lineTo(s * R * 0.42, -R * 0.33); b.lineTo(s * R * 0.42, -R * 0.24); b.lineTo(s * R * 0.08, -R * 0.11); b.closePath(); b.fill(); }
+        b.globalCompositeOperation = "lighter";
+        // ojos rasgados que brillan
+        const glow = 0.75 + Math.sin(t * 3) * 0.25 + lunge * 0.3, blink = (t % 7) < 0.12 ? 0.2 : 1;
+        for (const s of [-1, 1]) {
+          a.save(); a.translate(s * R * 0.24, -R * 0.08); a.rotate(s * 0.38);
+          a.globalAlpha = Math.min(1, glow); a.fillStyle = "#fff"; ell(a, 0, 0, R * 0.13, R * 0.045 * blink);
+          a.globalAlpha = 1; a.fillStyle = "#000"; ell(a, look.x * R * 0.02, 0, R * 0.05, R * 0.012 * blink);
+          a.restore();
+        }
+      },
+      tiburon(b, a, t, R) {
+        // tiburón de frente: abre las fauces despacio y muerde hacia la pantalla
+        const cyc = t % 2.8;
+        const open = cyc < 1.7 ? Math.sin(cyc / 1.7 * Math.PI / 2) : cyc < 1.85 ? 1 - (cyc - 1.7) / 0.15 : 0;
+        const snap = cyc >= 1.7 && cyc < 2.1 ? Math.sin((cyc - 1.7) / 0.4 * Math.PI) : 0;
+        b.scale(1 + snap * 0.16 + open * 0.05, 1 + snap * 0.16 + open * 0.05);
+        if (snap) b.translate(Math.sin(t * 60) * R * 0.02, 0);
+        // aletas: dorsal arriba, pectorales a los lados
+        b.fillStyle = RR(255);
+        b.beginPath(); b.moveTo(-R * 0.16, -R * 0.5); b.quadraticCurveTo(-R * 0.02, -R * 0.9, R * 0.05, -R * 1.12); b.quadraticCurveTo(R * 0.1, -R * 0.75, R * 0.18, -R * 0.5); b.closePath(); b.fill();
+        for (const s of [-1, 1]) { b.beginPath(); b.moveTo(s * R * 0.62, R * 0.12); b.quadraticCurveTo(s * R * 1.05, R * 0.3, s * R * 1.45, R * (0.62 + Math.sin(t * 1.5 + s) * 0.04)); b.quadraticCurveTo(s * R * 1.0, R * 0.52, s * R * 0.55, R * 0.4); b.closePath(); b.fill(); }
+        // cabeza ancha: lomo oscuro arriba, vientre claro abajo
+        const g = b.createLinearGradient(0, -R * 0.6, 0, R * 0.7); g.addColorStop(0, G(120)); g.addColorStop(0.45, G(170)); g.addColorStop(1, G(250));
+        b.fillStyle = g; ell(b, 0, 0, R * 0.82, R * 0.62);
+        b.fillStyle = G(200); ell(b, 0, -R * 0.38, R * 0.32, R * 0.12); // hocico
+        // fauces: interior negro
+        const my = R * 0.18, mh = R * (0.06 + open * 0.34), mw = R * (0.5 + open * 0.06);
+        b.globalCompositeOperation = "source-over";
+        b.fillStyle = RR(28); ell(b, 0, my, mw, mh); // oscuridad de la boca (puntos tenues)
+        b.fillStyle = RR(60); ell(b, 0, my, mw * 0.55, mh * 0.5); // garganta
+        b.fillStyle = "#000"; ell(b, 0, my, mw * 0.3, mh * 0.28);
+        // dos filas de dientes arriba y abajo
+        for (const [row, sc, col] of [[0, 1, 255], [1, 0.62, 175]]) {
+          b.fillStyle = G(col); const n = 9 - row * 2;
+          for (let i = 0; i < n; i++) {
+            const u = (i + 0.5) / n * Math.PI, rx = mw * (0.94 - row * 0.2), ry = mh * (0.94 - row * 0.25);
+            const tw = R * 0.075 * sc, tl = R * (0.13 + open * 0.09) * sc;
+            for (const s of [-1, 1]) { // s=-1 arriba, s=1 abajo
+              const x = Math.cos(u + (s > 0 ? Math.PI : 0)) * rx * -s, y = my + Math.sin(u) * ry * s * 1;
+              const dir = -s; // apunta hacia el centro de la boca
+              b.beginPath(); b.moveTo(x - tw, y); b.lineTo(x + tw, y); b.lineTo(x, y + dir * tl); b.closePath(); b.fill();
+            }
+          }
+        }
+        // branquias a los lados
+        b.strokeStyle = G(55); b.lineWidth = R * 0.02;
+        for (const s of [-1, 1]) for (let i = 0; i < 4; i++) { const x = s * R * (0.6 + i * 0.045); b.beginPath(); b.moveTo(x, -R * 0.12); b.quadraticCurveTo(x + s * R * 0.03, R * 0.05, x, R * 0.22); b.stroke(); }
+        b.globalCompositeOperation = "lighter";
+        // encías naranjas alrededor de las fauces
+        const gs = 1 + snap * 0.16 + open * 0.05;
+        if (open > 0.15) { a.save(); a.scale(gs, gs); a.strokeStyle = "#fff"; a.globalAlpha = 0.5 * open; a.lineWidth = R * 0.03; a.beginPath(); a.ellipse(0, my, mw * 1.02, mh * 1.04, 0, 0, 6.29); a.stroke(); a.restore(); }
+        // ojos pequeños, fríos y rasgados a los costados
+        for (const s of [-1, 1]) { a.save(); a.scale(gs, gs); a.translate(s * R * 0.55, -R * 0.2); a.rotate(s * 0.3); a.fillStyle = "#fff"; ell(a, 0, 0, R * 0.07, R * 0.03); a.fillStyle = "#000"; ell(a, 0, 0, R * 0.025, R * 0.022); a.restore(); }
+      },
+      cocodrilo(b, a, t, R) {
+        // cocodrilo de perfil: abre las fauces y las cierra de golpe
+        const cyc = t % 3.2;
+        const open = cyc < 2.0 ? Math.sin(cyc / 2.0 * Math.PI / 2) : cyc < 2.12 ? 1 - (cyc - 2.0) / 0.12 : 0;
+        const snap = cyc >= 2.0 && cyc < 2.35 ? Math.sin((cyc - 2.0) / 0.35 * Math.PI) : 0;
+        const ang = open * 0.55;
+        b.scale(1, 1.25); a.scale(1, 1.25); // más alto: se lee mejor en caracteres
+        b.translate(snap * R * 0.12, 0);
+        if (snap) b.translate(0, Math.sin(t * 70) * R * 0.015);
+        // cola con crestas (ondula)
+        const N = 40, spine = [];
+        for (let i = 0; i < N; i++) { const s = i / (N - 1); spine.push([-R * 0.2 - s * R * 1.05, R * 0.05 + Math.sin(s * 4 - t * 2) * R * 0.08 * s]); }
+        b.fillStyle = grad(b, -R * 0.4, -R * 0.1, R * 0.05, -R * 0.6, 0, R * 1.4, 200, 90);
+        const tail = ribbon(b, spine, s => R * (0.2 * (1 - s) + 0.015));
+        b.fillStyle = G(230);
+        for (let i = 2; i < N - 2; i += 3) { const [x, y] = tail.L[i], w = R * 0.06 * (1 - i / N) + R * 0.015; b.beginPath(); b.moveTo(x - w, y); b.lineTo(x, y - w * 1.8); b.lineTo(x + w, y); b.closePath(); b.fill(); }
+        // patas
+        b.strokeStyle = RR(255);
+        const step = Math.sin(t * 2) * 0.1;
+        stroke(b, [[R * 0.25, R * 0.12], [R * (0.32 + step), R * 0.38], [R * (0.45 + step), R * 0.45]], R * 0.11, R * 0.07);
+        stroke(b, [[-R * 0.32, R * 0.14], [-R * (0.22 + step), R * 0.4], [-R * (0.08 + step), R * 0.46]], R * 0.13, R * 0.08);
+        // cuerpo con lomo de escamas en sierra
+        b.fillStyle = grad(b, 0, -R * 0.15, R * 0.05, 0, R * 0.1, R * 0.8, 185, 85);
+        b.beginPath(); b.moveTo(-R * 0.4, -R * 0.15); b.quadraticCurveTo(0, -R * 0.26, R * 0.45, -R * 0.2); b.lineTo(R * 0.5, R * 0.1); b.quadraticCurveTo(0, R * 0.32, -R * 0.45, R * 0.24); b.closePath(); b.fill();
+        b.fillStyle = G(255);
+        for (let i = 0; i < 9; i++) { const x = -R * 0.38 + i * R * 0.1, y = -R * (0.17 + Math.sin(i / 8 * Math.PI) * 0.06); b.beginPath(); b.moveTo(x - R * 0.035, y); b.lineTo(x, y - R * 0.08); b.lineTo(x + R * 0.035, y); b.closePath(); b.fill(); }
+        // mandíbulas (giran desde la bisagra)
+        const hx = R * 0.48, hy = -R * 0.02;
+        const jaw = (rot, upper) => {
+          b.save(); b.translate(hx, hy); b.rotate(rot);
+          b.fillStyle = grad(b, R * 0.3, upper ? -R * 0.1 : R * 0.05, R * 0.02, R * 0.4, 0, R * 0.7, upper ? 165 : 140, 80);
+          b.beginPath();
+          if (upper) { b.moveTo(-R * 0.05, -R * 0.2); b.quadraticCurveTo(R * 0.3, -R * 0.22, R * 1.05, -R * 0.08); b.quadraticCurveTo(R * 1.15, -R * 0.03, R * 1.08, R * 0.02); b.lineTo(0, R * 0.03); }
+          else { b.moveTo(0, R * 0.03); b.lineTo(R * 1.0, R * 0.05); b.quadraticCurveTo(R * 1.05, R * 0.1, R * 0.95, R * 0.13); b.quadraticCurveTo(R * 0.4, R * 0.2, -R * 0.02, R * 0.16); }
+          b.closePath(); b.fill();
+          // dientes en zigzag apuntando hacia la boca
+          b.fillStyle = G(255);
+          for (let i = 0; i < 10; i++) { const x = R * (0.12 + i * 0.095), y = upper ? R * 0.025 : R * 0.04, d = upper ? 1 : -1, l = R * (i % 3 === 1 ? 0.14 : 0.09); b.beginPath(); b.moveTo(x - R * 0.035, y); b.lineTo(x + R * 0.035, y); b.lineTo(x, y + d * l); b.closePath(); b.fill(); }
+          if (upper) { b.fillStyle = G(255); ell(b, R * 0.02, -R * 0.24, R * 0.09, R * 0.07); } // protuberancia del ojo
+          b.restore();
+        };
+        // interior de la boca (negro) para que resalten los dientes
+        b.globalCompositeOperation = "source-over";
+        b.save(); b.translate(hx, hy); b.fillStyle = RR(30); b.beginPath(); b.moveTo(0, R * 0.03);
+        b.lineTo(Math.cos(-ang) * R, Math.sin(-ang) * R + R * 0.03); b.lineTo(Math.cos(ang * 0.55) * R, Math.sin(ang * 0.55) * R + R * 0.05); b.closePath(); b.fill(); b.restore();
+        b.globalCompositeOperation = "lighter";
+        jaw(ang * 0.55, false); jaw(-ang, true);
+        // ojo amenazante: rendija vertical naranja sobre la protuberancia
+        a.save(); a.translate(snap * R * 0.12, 0); a.translate(hx, hy); a.rotate(-ang); a.translate(R * 0.02, -R * 0.24);
+        const blink = (t % 6) < 0.1 ? 0.2 : 1;
+        a.fillStyle = "#fff"; ell(a, 0, 0, R * 0.06, R * 0.045 * blink); a.fillStyle = "#000"; ell(a, look.x * R * 0.01, 0, R * 0.012, R * 0.04 * blink);
+        a.restore();
+        b.save(); b.translate(hx, hy); b.rotate(-ang); b.globalCompositeOperation = "source-over"; b.strokeStyle = G(25); b.lineWidth = R * 0.03;
+        b.beginPath(); b.moveTo(-R * 0.06, -R * 0.33); b.lineTo(R * 0.1, -R * 0.27); b.stroke(); b.restore(); // ceja
+        b.globalCompositeOperation = "lighter";
+      }
 
-    function scene(t) {
-      const small = mode === "app", wide = W >= 980;
-      // escritorio: araña a la izquierda y formulario a la derecha · celular: araña arriba, sobre el título
-      const R = small ? Math.min(W, H) * 0.2 : wide ? Math.min(W * 0.25, H * 0.32) : Math.min(W * 0.32, H * 0.14);
-      let sx = small ? W - R * 1.25 : wide ? W * 0.31 : W * 0.5, sy = small ? H - R * 1.35 : wide ? H * 0.57 : H * 0.13;
-      sy += Math.sin(t * 0.9) * R * 0.03;                       // se mece en su hilo
-      if (enterT) sy -= Math.pow(Math.min(1, (t - enterT) / 0.9), 2) * (sy + R * 2.5); // sube y se va
-      if (alarm) { sx += Math.sin(t * 55) * R * 0.025; }
-      // mirar al puntero
+    };
+    const LONG = { cocodrilo: 1 };
+
+    function scene(t, idx, b, a) {
+      const beast = BEASTS[idx], small = mode === "app", wide = W >= 980, long = LONG[beast.id];
+      let R = small ? Math.min(W, H) * 0.2 : wide ? Math.min(W * 0.25, H * 0.32) : Math.min(W * 0.32, H * 0.14);
+      if (long) R *= small ? 0.95 : wide ? 1.12 : 1.0;
+      let sx = small ? W - R * (long ? 1.5 : 1.25) : wide ? W * 0.31 : W * 0.5, sy = small ? H - R * 1.35 : wide ? H * 0.57 : H * 0.13;
+      if (!wide && !small && long) sx = W * 0.5 - R * 0.05;
+      if (long && wide && !small) sx = W * 0.31 - R * 0.05;
+      if (!wide && !small) sy += R * ({ medusa: 0.25, pulpo: 0.5 }[beast.id] || 0); // en celular, que no se corte arriba
+      sy += Math.sin(t * 0.9) * R * 0.03;
+      if (beast.id === "medusa") sy += Math.sin(t * 2.2 - 0.8) * R * 0.06;
+      if (enterT) sy -= Math.pow(Math.min(1, (t - enterT) / 0.9), 2) * (sy + R * 2.5);
+      if (alarm) sx += Math.sin(t * 55) * R * 0.025;
       const tx = ptr.t ? Math.max(-1, Math.min(1, (ptr.x - sx) / (W * 0.5))) : Math.sin(t * 0.4) * 0.3;
       const ty = ptr.t ? Math.max(-1, Math.min(1, (ptr.y - sy) / (H * 0.5))) : 0;
-      look.x += (tx - look.x) * 0.08; look.y += (ty - look.y) * 0.08;
-      const rot = look.x * 0.16, sc = alarm ? 1.07 : 1;
+      look.x += (tx - look.x) * 0.04; look.y += (ty - look.y) * 0.04;
+      const rot = (long ? 0.05 : 0.16) * look.x, sc = alarm ? 1.07 : 1;
 
-      const toCells = c => c.setTransform(1 / cw, 0, 0, 1 / ch, 0, 0);
-      bctx.setTransform(1, 0, 0, 1, 0, 0); bctx.fillStyle = "#000"; bctx.fillRect(0, 0, cols, rows);
-      actx.setTransform(1, 0, 0, 1, 0, 0); actx.fillStyle = "#000"; actx.fillRect(0, 0, cols, rows);
-      toCells(bctx); toCells(actx);
-      bctx.globalCompositeOperation = "lighter";
-
-      // telaraña (canal azul)
-      const wx = sx, wy = sy - R * (small ? 0.4 : 0.2), WR = Math.hypot(W, H) * 0.62;
-      bctx.strokeStyle = small ? "rgb(0,0,120)" : "rgb(0,0,255)"; bctx.lineWidth = cw * 0.55;
-      const spokes = 18;
-      for (let i = 0; i < spokes; i++) { const a = i / spokes * 6.283 + 0.2; bctx.beginPath(); bctx.moveTo(wx, wy); bctx.lineTo(wx + Math.cos(a) * WR, wy + Math.sin(a) * WR); bctx.stroke(); }
-      bctx.lineWidth = cw * 0.4;
-      for (let r = R * 0.55; r < WR; r *= 1.22) {
-        bctx.beginPath();
-        for (let i = 0; i <= spokes; i++) { const a = i / spokes * 6.283 + 0.2, sag = 0.94 + 0.06 * Math.cos(i * 1.7); const x = wx + Math.cos(a) * r * sag, y = wy + Math.sin(a) * r * sag; i ? bctx.lineTo(x, y) : bctx.moveTo(x, y); }
-        bctx.stroke();
-      }
-
-      // hilo del que cuelga (rojo)
-      bctx.strokeStyle = "rgb(150,0,0)"; bctx.lineWidth = cw * 0.7;
-      bctx.beginPath(); bctx.moveTo(sx, -10); bctx.lineTo(sx, sy - R * 0.2); bctx.stroke();
-
-      [bctx, actx].forEach(c => { c.translate(sx, sy); c.rotate(rot); c.scale(sc, sc); });
-
-      // patas (rojo)
-      bctx.strokeStyle = "rgb(255,0,0)"; bctx.fillStyle = "rgb(255,0,0)";
-      const bases = [-1.05, -0.45, 0.15, 0.7], lens = [1.55, 1.25, 1.2, 1.5];
-      for (const side of [-1, 1]) for (let i = 0; i < 4; i++) {
-        const y0 = -R * 0.18 + i * R * 0.07;
-        leg(bctx, side * R * 0.14, y0, side, bases[i], R * lens[i], t, i * 1.3 + (side > 0 ? 0 : 2.1), R * 0.075);
-      }
-      // pedipalpos
-      bctx.lineWidth = R * 0.045;
-      for (const side of [-1, 1]) { bctx.beginPath(); bctx.moveTo(side * R * 0.08, -R * 0.32); bctx.quadraticCurveTo(side * R * 0.2, -R * 0.5, side * R * 0.12, -R * 0.6); bctx.stroke(); }
-
-      // cuerpo (verde) con luz arriba a la izquierda
-      const breathe = 1 + Math.sin(t * 1.6) * 0.015;
-      let g = bctx.createRadialGradient(-R * 0.14, R * 0.18, R * 0.04, 0, R * 0.45, R * 0.55);
-      g.addColorStop(0, "rgb(0,255,0)"); g.addColorStop(0.55, "rgb(0,150,0)"); g.addColorStop(1, "rgb(0,55,0)");
-      bctx.fillStyle = g; bctx.beginPath(); bctx.ellipse(0, R * 0.46, R * 0.38 * breathe, R * 0.5 * breathe, 0, 0, 6.29); bctx.fill();
-      g = bctx.createRadialGradient(-R * 0.06, -R * 0.24, R * 0.02, 0, -R * 0.12, R * 0.3);
-      g.addColorStop(0, "rgb(0,230,0)"); g.addColorStop(1, "rgb(0,70,0)");
-      bctx.fillStyle = g; bctx.beginPath(); bctx.ellipse(0, -R * 0.13, R * 0.22, R * 0.25, 0, 0, 6.29); bctx.fill();
-      bctx.fillStyle = "rgb(0,90,0)"; bctx.beginPath(); bctx.ellipse(0, R * 0.07, R * 0.08, R * 0.07, 0, 0, 6.29); bctx.fill();
-      // quelíceros
-      bctx.fillStyle = "rgb(0,120,0)";
-      for (const side of [-1, 1]) { bctx.beginPath(); bctx.ellipse(side * R * 0.06, -R * 0.38, R * 0.05, R * 0.075, 0, 0, 6.29); bctx.fill(); }
-
-      // ojos y reloj de arena (naranja, lienzo aparte)
-      actx.fillStyle = "#fff";
-      const ex = look.x * R * 0.025, ey = look.y * R * 0.02;
-      const eyes = [[-0.07, -0.3, 0.038], [0.07, -0.3, 0.038], [-0.15, -0.27, 0.026], [0.15, -0.27, 0.026], [-0.035, -0.24, 0.022], [0.035, -0.24, 0.022], [-0.11, -0.22, 0.02], [0.11, -0.22, 0.02]];
-      const blink = (t % 5.5) < 0.12 ? 0.25 : 1;
-      for (const [x, y, r] of eyes) { actx.beginPath(); actx.ellipse(x * R + ex, y * R + ey, Math.max(cw * 0.55, r * R), Math.max(ch * 0.4, r * R * blink), 0, 0, 6.29); actx.fill(); }
-      actx.globalAlpha = 0.9;
-      actx.beginPath(); // reloj de arena
-      actx.moveTo(-R * 0.1, R * 0.3); actx.lineTo(R * 0.1, R * 0.3); actx.lineTo(R * 0.022, R * 0.47); actx.lineTo(R * 0.1, R * 0.64); actx.lineTo(-R * 0.1, R * 0.64); actx.lineTo(-R * 0.022, R * 0.47); actx.closePath(); actx.fill();
-      actx.globalAlpha = 1;
-      bctx.globalCompositeOperation = "source-over";
+      for (const c of [b, a]) { c.setTransform(1, 0, 0, 1, 0, 0); c.globalCompositeOperation = "source-over"; c.globalAlpha = 1; c.fillStyle = "#000"; c.fillRect(0, 0, cols, rows); c.setTransform(1 / cw, 0, 0, 1 / ch, 0, 0); }
+      b.globalCompositeOperation = "lighter";
+      if (beast.id === "arana") bgWeb(b, sx, sy - R * (small ? 0.4 : 0.2), R, small);
+      else if (beast.id === "medusa" || beast.id === "pulpo") bgSea(b, t, small);
+      else bgWaves(b, t, small);
+      for (const c of [b, a]) { c.translate(sx, sy); c.rotate(rot); c.scale(sc, sc); }
+      DRAW[beast.id](b, a, t, R);
+      b.globalCompositeOperation = "source-over";
     }
 
     function draw(now) {
       if (!W) return;
-      const t = now / 1000;
-      scene(t);
+      const t = now / 1000, beast = BEASTS[cur], p = Math.min(1, (t - fadeT) / FADE_S);
+      scene(t, cur, bctx, actx);
       const px = bctx.getImageData(0, 0, cols, rows).data, pa = actx.getImageData(0, 0, cols, rows).data;
+      let qx = null, qa = null, old = null;
+      if (p < 1) { scene(t, prev, bctx2, actx2); qx = bctx2.getImageData(0, 0, cols, rows).data; qa = actx2.getImageData(0, 0, cols, rows).data; old = BEASTS[prev]; }
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
       ctx.fillStyle = "#000"; ctx.fillRect(0, 0, W, H);
       ctx.font = `500 ${fs}px "JetBrains Mono", ui-monospace, Menlo, Consolas, monospace`;
       ctx.textBaseline = "top";
       const groups = GREYS.map(() => []), hot = [];
       flick = (flick + 1) % 997;
-      for (let y = 0, i = 0; y < rows; y++) for (let x = 0; x < cols; x++, i++) {
-        const o = i * 4, a = pa[o];
-        if (a > 24) { hot.push(i, a); continue; }
-        const r = px[o], g = px[o + 1], b = px[o + 2];
-        let ch2 = "", lvl = 0;
-        if (g > 18) { const v = g / 255; ch2 = RAMP_BODY[Math.min(RAMP_BODY.length - 1, 1 + (v * (RAMP_BODY.length - 1)) | 0)]; lvl = 2 + Math.round(v * 5); }
-        else if (r > 18) { const v = r / 255; ch2 = RAMP_LEG[Math.min(RAMP_LEG.length - 1, 1 + (v * (RAMP_LEG.length - 1)) | 0)]; lvl = 1 + Math.round(v * 5); }
-        else if (b > 22) { const v = b / 255; ch2 = RAMP_WEB[Math.min(RAMP_WEB.length - 1, 1 + (v * (RAMP_WEB.length - 1)) | 0)]; lvl = v > 0.6 ? 2 : 1; }
-        else if (bg[i]) { ch2 = bg[i] === 2 ? ">" : "-"; lvl = 0; if (((i * 7 + flick) % 211) === 0) ch2 = "<"; }
-        if (!ch2 || ch2 === " ") continue;
-        if (((i * 13 + flick * 3) % 389) === 0) ch2 = "/";
-        groups[Math.min(7, lvl)].push(i, ch2);
+      for (let i = 0, n = cols * rows; i < n; i++) {
+        let P = px, A = pa, B = beast;
+        if (qx && dither[i] > p) { P = qx; A = qa; B = old; }
+        const o = i * 4, av = A[o];
+        if (qx && Math.abs(dither[i] - p) < 0.035) { groups[5].push(i, "#"); continue; } // frente de la transición
+        if (av > 24) { hot.push(i, av); continue; }
+        const r = P[o], g = P[o + 1], bl = P[o + 2];
+        let c2 = "", lvl = 0;
+        if (g > 18) { const v = g / 255, rp = B.body; c2 = rp[Math.min(rp.length - 1, 1 + (v * (rp.length - 1)) | 0)]; lvl = 2 + Math.round(v * 5); }
+        else if (r > 18) { const v = r / 255, rp = B.leg; c2 = rp[Math.min(rp.length - 1, 1 + (v * (rp.length - 1)) | 0)]; lvl = 1 + Math.round(v * 5); }
+        else if (bl > 22) { const v = bl / 255, rp = B.bg; c2 = rp[Math.min(rp.length - 1, 1 + (v * (rp.length - 1)) | 0)]; lvl = v > 0.6 ? 2 : 1; }
+        else if (bg[i]) { c2 = bg[i] === 2 ? ">" : "-"; lvl = 0; if (((i * 7 + flick) % 211) === 0) c2 = "<"; }
+        if (!c2 || c2 === " ") continue;
+        if (((i * 13 + flick * 3) % 389) === 0) c2 = "/";
+        groups[Math.min(7, lvl)].push(i, c2);
       }
       for (let k = 0; k < groups.length; k++) {
         const L = groups[k]; if (!L.length) continue;
@@ -1141,13 +1363,41 @@
       }
     }
 
+    // ---------- rotación y controles ----------
+    const auto = () => prefs.beast === "auto" || !BEASTS.some(b => b.id === prefs.beast);
+    function show(idx, manual) {
+      idx = (idx + BEASTS.length) % BEASTS.length;
+      if (idx !== cur) { prev = cur; cur = idx; fadeT = performance.now() / 1000; }
+      lastSwap = performance.now();
+      if (manual) { prefs.beast = BEASTS[cur].id; savePrefs(); }
+      syncUI();
+      if (reduce.matches || !running) draw(performance.now());
+    }
+    function syncUI() {
+      const b = BEASTS[cur], n = $("beastName"), d = $("beastDots"), au = $("beastAuto");
+      if (n) n.textContent = b.name.toUpperCase();
+      if (d) d.innerHTML = BEASTS.map((x, i) => `<button type="button" class="${i === cur ? "on" : ""}" data-beast="${i}" aria-label="${x.name}" title="${x.name}"></button>`).join("");
+      if (au) { au.textContent = auto() ? "❚❚" : "▶"; au.title = auto() ? "Fijar esta criatura" : "Rotar cada 5 segundos"; au.setAttribute("aria-label", au.title); }
+      const sub = $("loginSub"); if (sub && /vigila la puerta/.test(sub.textContent)) sub.textContent = `${b.guard} Identifícate para entrar.`;
+    }
+    document.addEventListener("click", e => {
+      const el = e.target.closest("[data-beast]"); if (!el) return;
+      const v = el.dataset.beast;
+      if (v === "prev") show(cur - 1, true);
+      else if (v === "next") show(cur + 1, true);
+      else if (v === "auto") { prefs.beast = auto() ? BEASTS[cur].id : "auto"; savePrefs(); lastSwap = performance.now(); syncUI(); }
+      else show(Number(v), true);
+    });
+
     function loop(now) {
       raf = 0; if (!running) return;
+      if (auto() && now - lastSwap >= ROTATE_MS) show(cur + 1, false);
       const fps = mode === "app" ? 12 : 30;
       if (now - last >= 1000 / fps) { last = now; draw(now); }
       raf = requestAnimationFrame(loop);
     }
-    function start() { if (running) return; running = true; if (reduce.matches) { draw(performance.now()); return; } raf = requestAnimationFrame(loop); }
+    function start() { if (running) return; running = true; if (reduce.matches) { draw(performance.now()); running = false; reduceTimer(); return; } raf = requestAnimationFrame(loop); }
+    function reduceTimer() { clearInterval(reduceTimer._i); reduceTimer._i = setInterval(() => { if (auto() && !document.hidden) show(cur + 1, false); }, ROTATE_MS); }
     function stop() { running = false; if (raf) cancelAnimationFrame(raf); raf = 0; }
 
     window.addEventListener("resize", () => { clearTimeout(resize._t); resize._t = setTimeout(resize, 120); });
@@ -1158,10 +1408,14 @@
 
     return {
       wanted: () => !(mode === "app" && prefs.wall === "oculto"),
-      setMode(m) { mode = m; enterT = 0; if (this.wanted()) { start(); draw(performance.now()); } else stop(); },
+      setMode(m) { mode = m; enterT = 0; syncUI(); if (this.wanted()) { start(); draw(performance.now()); } else stop(); },
       alarm(on) { alarm = on ? 1 : 0; if (reduce.matches) draw(performance.now()); },
       enter() { enterT = performance.now() / 1000; },
-      redraw() { draw(performance.now()); }
+      redraw() { draw(performance.now()); },
+      _drawAt(ms) { stop(); fadeT = -99; draw(ms); }, // solo para pruebas
+      applyPref() { const i = BEASTS.findIndex(b => b.id === prefs.beast); if (i >= 0) show(i, false); else { lastSwap = performance.now(); syncUI(); } },
+      guard: () => BEASTS[cur].guard,
+      show
     };
   })();
 
@@ -1183,7 +1437,7 @@
     $("loginForm").style.display = view === "login" ? "flex" : "none";
     $("forcedMfaBox").style.display = view === "mfa" ? "block" : "none";
     $("vaultBox").style.display = ["unlock", "setup", "noconfig", "error"].includes(view) ? "flex" : "none";
-    $("loginSub").textContent = view === "login" ? "La araña vigila la puerta. Identifícate para entrar." : view === "mfa" ? "Último paso: protege tu cuenta con 2FA." : "Tus datos viajan cifrados. Solo tú tienes la llave.";
+    $("loginSub").textContent = view === "login" ? `${Spider.guard()} Identifícate para entrar.` : view === "mfa" ? "Último paso: protege tu cuenta con 2FA." : "Tus datos viajan cifrados. Solo tú tienes la llave.";
     $("totpModal").classList.add("open");
   }
   function openLogin() {
@@ -2478,7 +2732,8 @@
       <section class="panel lg">
         <div class="panel-head"><h3>Apariencia</h3><span class="count">SOLO ESTE DISPOSITIVO</span></div>
         <div class="set-row"><div class="t"><b>Color de acento</b></div><div class="swatches">${Object.entries(THEMES).map(([k, [n, c]]) => `<button type="button" class="swatch ${prefs.theme === k ? "active" : ""}" style="--sw:${c}" data-act="theme" data-val="${k}" title="${n}" aria-label="${n}"></button>`).join("")}</div></div>
-        <div class="set-row"><div class="t"><b>Araña de fondo dentro de la app</b></div>${sel("wall", [["tenue", "Tenue"], ["visible", "Visible"], ["oculto", "Oculto"]])}</div>
+        <div class="set-row"><div class="t"><b>Criatura del login</b><small>Rota cada 5 segundos o fija tu favorita. También puedes cambiarla con las flechas del login.</small></div>${sel("beast", [["auto", "Rotar cada 5 s"], ["arana", "Araña"], ["medusa", "Medusa"], ["pulpo", "Pulpo"], ["tiburon", "Tiburón"], ["cocodrilo", "Cocodrilo"]])}</div>
+        <div class="set-row"><div class="t"><b>Criatura de fondo dentro de la app</b></div>${sel("wall", [["tenue", "Tenue"], ["visible", "Visible"], ["oculto", "Oculto"]])}</div>
         <div class="set-row"><div class="t"><b>Instalar como app</b><small>${/iPhone|iPad/.test(navigator.userAgent) ? "En Safari: botón Compartir → “Agregar a inicio”." : "En Chrome: menú ⋮ → “Instalar app” o “Agregar a la pantalla principal”."}</small></div>${window.matchMedia("(display-mode: standalone)").matches ? `<span class="tag ok">Instalada</span>` : (installPrompt ? `<button type="button" class="btn btn-glass btn-sm" data-act="install">Instalar</button>` : "")}</div>
       </section>
       <section class="panel lg">
@@ -2853,7 +3108,7 @@
         .catch(ex => { showToast(ex.message, 4800); render(); });
       return;
     }
-    if (t.dataset.pref) { prefs[t.dataset.pref] = t.dataset.pref === "wall" ? t.value : Number(t.value); savePrefs(); applyTheme(); if (S.route === "home") render(); showToast("Preferencia guardada en este dispositivo."); return; }
+    if (t.dataset.pref) { prefs[t.dataset.pref] = ["wall", "beast"].includes(t.dataset.pref) ? t.value : Number(t.value); savePrefs(); applyTheme(); if (t.dataset.pref === "beast") Spider.applyPref(); if (S.route === "home") render(); showToast("Preferencia guardada en este dispositivo."); return; }
     if (t.dataset.ff && modalCtx?.type === "fe") {
       const i = Number(t.dataset.i), f = modalCtx.draft.fields[i], p = t.dataset.ff;
       if (p === "type") { f.type = t.value; if (t.value === "select" && !f.options) f.options = ["Opción 1", "Opción 2"]; renderModuleEditor(); }
