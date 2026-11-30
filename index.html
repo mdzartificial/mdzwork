@@ -642,6 +642,28 @@
       93% { text-shadow: 0.14em 0 rgba(0, 229, 255, 0.85), -0.14em 0 rgba(255, 43, 214, 0.85); transform: translateX(0.04em); clip-path: inset(30% 0 30% 0); }
       95% { text-shadow: 0.03em 0 rgba(255, 43, 214, 0.5), -0.03em 0 rgba(0, 229, 255, 0.5); transform: none; clip-path: none; }
     }
+    /* modo solo lectura / edición */
+    .edit-toggle { gap: 6px; white-space: nowrap; }
+    .edit-toggle.on { border-color: var(--acc); color: var(--acc); box-shadow: 0 0 0 1px var(--acc); }
+    .tap-copy { cursor: copy; -webkit-tap-highlight-color: rgba(255, 79, 18, 0.25); }
+    .tap-copy:active { color: var(--acc); }
+    .vimp-cols { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 8px; }
+    .vimp-cols .field span { font-size: 0.7rem; color: var(--ink-2); letter-spacing: 0.08em; text-transform: uppercase; }
+    .vimp-table { max-height: 46vh; overflow: auto; width: 100%; max-width: 100%; }
+    #vimpBody, #modalCard > * { min-width: 0; max-width: 100%; }
+    #modalCard:has(#vimpBody) { width: min(920px, calc(100vw - 24px)); max-width: calc(100vw - 24px); overflow-x: hidden; }
+    .vimp-table td, .vimp-table th { font-size: 0.76rem; white-space: nowrap; }
+    @media (max-width: 820px) {
+      /* la barra de arriba (con la búsqueda) queda fija y visible al bajar */
+      .topbar { position: sticky; top: 0; z-index: 25; margin-top: calc(-1 * max(16px, env(safe-area-inset-top, 0px))); padding-top: max(10px, env(safe-area-inset-top, 0px)); border-radius: 0 0 18px 18px; background: rgba(0, 0, 0, 0.96); }
+      .topbar .kicker { display: none; }
+      .topbar h2 { font-size: 1.15rem; }
+      .top-search { order: 3; flex-basis: 100%; }
+      .user-chip { display: none; }
+      .edit-toggle span { font-size: 0.7rem; letter-spacing: 0.08em; }
+      /* iPhone hace zoom y "salta" la página si el texto de un campo mide menos de 16 px */
+      input, select, textarea { font-size: 16px !important; }
+    }
     .geo-field { display: grid; gap: 8px; }
     .geo-btns { display: flex; gap: 8px; flex-wrap: wrap; }
     .geo-links { padding: 2px 0 6px; }
@@ -745,6 +767,7 @@
       <label class="top-search"><svg><use href="#i-search"/></svg><input type="search" id="globalSearch" placeholder="Buscar en todo…  ( / )" autocomplete="off" aria-label="Buscar en todos los módulos" /></label>
       <div class="top-actions">
         <div class="user-chip"><span class="avatar" id="userAvatar">M</span><span class="uc-text"><b id="userName">—</b><small id="userRole">—</small></span></div>
+        <button class="btn btn-glass btn-sm edit-toggle" type="button" id="editToggle" data-act="edit-mode" hidden></button>
         <button class="btn btn-glass btn-icon" type="button" data-act="lock" title="Bloquear (Ctrl+Shift+L)" aria-label="Bloquear"><svg class="i"><use href="#i-lock"/></svg></button>
         <button class="btn btn-danger btn-icon" type="button" data-act="logout" title="Cerrar sesión" aria-label="Cerrar sesión"><svg class="i"><use href="#i-logout"/></svg></button>
       </div>
@@ -831,7 +854,7 @@
     crypto: null, key: null, raw: null,
     modules: [], items: [],
     route: "home", query: "", filters: {}, views: {}, finMonth: null,
-    revealed: new Set(), tableMissing: false, unlockFails: 0
+    revealed: new Set(), tableMissing: false, unlockFails: 0, editOn: false, editUntil: 0
   };
   let pendingMfaFactorId = null;
 
@@ -1825,7 +1848,7 @@
   function lockVault(msg) {
     if (!S.key && !document.body.classList.contains("in-app")) return;
     S.key = null; if (S.raw) S.raw.fill(0); S.raw = null;
-    S.items = []; S.modules = []; S.revealed.clear(); S.query = "";
+    S.items = []; S.modules = []; S.revealed.clear(); S.query = ""; S.editOn = false; S.editUntil = 0;
     if (sb) sb.removeAllChannels();
     closeModal();
     $("view").innerHTML = ""; $("dock").innerHTML = ""; $("banner").innerHTML = "";
@@ -1901,9 +1924,31 @@
     }));
     ch.subscribe();
   }
-  function canEdit() { return !!S.key && S.role === "dev"; }
+  function canEdit() { return !!S.key && S.role === "dev"; } // permiso del usuario (las automatizaciones usan este)
+  // Modo edición: por defecto todo se ve en SOLO LECTURA para copiar sin riesgo. "Editar" lo abre 5 minutos.
+  const EDIT_MS = 5 * 60 * 1000;
+  const canTouch = () => canEdit() && S.editOn;
+  function setEditMode(on) {
+    S.editOn = !!on && canEdit(); S.editUntil = S.editOn ? Date.now() + EDIT_MS : 0;
+    syncEditToggle();
+  }
+  function syncEditToggle() {
+    const b = $("editToggle"); if (!b) return;
+    b.hidden = !canEdit();
+    b.classList.toggle("on", S.editOn);
+    b.innerHTML = S.editOn ? `<svg class="i"><use href="#i-edit"/></svg><span>Editando</span>` : `<svg class="i"><use href="#i-lock"/></svg><span>Solo lectura</span>`;
+    b.title = S.editOn ? "Edición activa (se apaga sola en 5 min). Toca para volver a solo lectura." : "Solo lectura: puedes ver y copiar sin riesgo. Toca para editar.";
+    document.body.classList.toggle("edit-on", S.editOn);
+  }
+  setInterval(() => {
+    if (S.editOn && Date.now() > S.editUntil) {
+      setEditMode(false);
+      if (!$("modal").classList.contains("open") && S.key) { render(); showToast("Volviste a solo lectura."); }
+    }
+  }, 15000);
   async function saveItem(modId, id, data) {
     if (!canEdit()) { showToast("Tu usuario es de solo lectura."); return false; }
+    if (S.editOn) S.editUntil = Date.now() + EDIT_MS;
     id = id || uuid();
     const payload = await encryptJSON(data, `${modId}:${id}`);
     const updated_at = new Date().toISOString();
@@ -2601,6 +2646,7 @@
     if (!S.key) return;
     if (S.route !== "home" && S.route !== "settings" && !(modById(S.route) && modById(S.route).enabled !== false)) S.route = "home";
     renderDock();
+    syncEditToggle();
     $("userName").textContent = S.username; $("userAvatar").textContent = (S.username || "M").slice(0, 1); $("userRole").textContent = ROLE_TXT();
     $("banner").innerHTML = S.tableMissing ? `<div class="banner lg"><b>Falta un paso en Supabase.</b> No existe la tabla <code>mdz_items</code>. Ejecuta el archivo <code>MDZ_Sanctuary_v4_supabase.sql</code> en el editor SQL de tu proyecto y recarga.</div>` : "";
     const m = modById(S.route);
@@ -2738,7 +2784,7 @@
         </section>
         <div class="main" style="gap:16px;">
           ${mods.includes("finanzas") ? `<section class="panel lg"><div class="panel-head"><div><h3>Gastos por categoría</h3><p>${escapeHtml(monthLabel(S.finMonth))}</p></div><button type="button" class="btn btn-glass btn-sm" data-act="nav" data-route="finanzas">Ver finanzas</button></div>${catBarsHTML(S.finMonth)}</section>` : ""}
-          ${canEdit() ? `<section class="panel lg"><div class="panel-head"><h3>Registro rápido</h3></div><div class="quick">${enabledModules().map(m => `<button type="button" data-act="new" data-mod="${escapeAttr(m.id)}" style="--mc:${escapeAttr(m.color || "")}">${iconHTML(m.icon)}${escapeHtml(m.name)}</button>`).join("")}</div></section>` : ""}
+          ${canTouch() ? `<section class="panel lg"><div class="panel-head"><h3>Registro rápido</h3></div><div class="quick">${enabledModules().map(m => `<button type="button" data-act="new" data-mod="${escapeAttr(m.id)}" style="--mc:${escapeAttr(m.color || "")}">${iconHTML(m.icon)}${escapeHtml(m.name)}</button>`).join("")}</div></section>` : ""}
         </div>
       </div>`;
   }
@@ -2765,7 +2811,7 @@
     const view = (prefs.views || {})[m.id] || "cards";
     const chipF = m.fields.find(x => x.chip && x.type === "select" && !x.hidden);
     const hasDue = m.fields.some(x => x.due && !x.hidden);
-    const extra = m.id === "finanzas" ? `<div class="panel lg"><div class="panel-head"><div class="month-nav"><button type="button" class="btn btn-glass btn-icon" data-act="fin-prev" aria-label="Mes anterior"><svg class="i" style="transform:rotate(-90deg)"><use href="#i-up"/></svg></button><b>${escapeHtml(monthLabel(S.finMonth))}</b><button type="button" class="btn btn-glass btn-icon" data-act="fin-next" aria-label="Mes siguiente"><svg class="i" style="transform:rotate(90deg)"><use href="#i-up"/></svg></button></div><span class="row-tools"><span class="count">GASTO POR CATEGORÍA</span>${canEdit() ? `<button type="button" class="btn btn-glass btn-sm" data-act="budgets">Presupuestos</button>` : ""}</span></div>${catBarsHTML(S.finMonth)}</div>`
+    const extra = m.id === "finanzas" ? `<div class="panel lg"><div class="panel-head"><div class="month-nav"><button type="button" class="btn btn-glass btn-icon" data-act="fin-prev" aria-label="Mes anterior"><svg class="i" style="transform:rotate(-90deg)"><use href="#i-up"/></svg></button><b>${escapeHtml(monthLabel(S.finMonth))}</b><button type="button" class="btn btn-glass btn-icon" data-act="fin-next" aria-label="Mes siguiente"><svg class="i" style="transform:rotate(90deg)"><use href="#i-up"/></svg></button></div><span class="row-tools"><span class="count">GASTO POR CATEGORÍA</span>${canTouch() ? `<button type="button" class="btn btn-glass btn-sm" data-act="budgets">Presupuestos</button>` : ""}</span></div>${catBarsHTML(S.finMonth)}</div>`
       : m.id === "vault" ? auditHTML(m)
       : m.id === "coche" ? `<div class="panel lg"><div class="panel-head"><h3>Consultas rápidas (Perú)</h3><p>Se abren en una pestaña nueva</p></div><div class="links">
           <a href="https://www.sat.gob.pe/" target="_blank" rel="noopener noreferrer">Papeletas SAT Lima</a><a href="https://www.sutran.gob.pe/" target="_blank" rel="noopener noreferrer">SUTRAN</a>
@@ -2775,10 +2821,11 @@
         <div class="mod-ico">${iconHTML(m.icon)}</div>
         <div class="t"><h3>${escapeHtml(m.name)}</h3><p>${escapeHtml(m.desc || "")}</p></div>
         <div class="row-tools">
-          ${canEdit() ? `<button type="button" class="btn btn-acc btn-sm" data-act="new" data-mod="${escapeAttr(m.id)}"><svg class="i"><use href="#i-plus"/></svg>Nuevo</button>` : ""}
-          ${m.fields.some(x => x.type === "geo" && !x.hidden) ? `${canEdit() ? `<button type="button" class="btn btn-glass btn-sm" data-act="geo-here" data-mod="${escapeAttr(m.id)}">📍 Guardar dónde estoy</button>` : ""}<button type="button" class="btn btn-glass btn-sm ${S.nearSort ? "active" : ""}" data-act="geo-near" data-mod="${escapeAttr(m.id)}" title="Ordena por distancia desde donde estás">${S.nearSort ? "✓ Cerca de mí" : "Cerca de mí"}</button>` : ""}
+          ${canTouch() ? `<button type="button" class="btn btn-acc btn-sm" data-act="new" data-mod="${escapeAttr(m.id)}"><svg class="i"><use href="#i-plus"/></svg>Nuevo</button>` : ""}
+          ${m.id === "vault" && canEdit() ? `<button type="button" class="btn btn-glass btn-sm" data-act="vault-import"><svg class="i"><use href="#i-plus"/></svg>Importar Excel / CSV</button>` : ""}
+          ${m.fields.some(x => x.type === "geo" && !x.hidden) ? `${canTouch() ? `<button type="button" class="btn btn-glass btn-sm" data-act="geo-here" data-mod="${escapeAttr(m.id)}">📍 Guardar dónde estoy</button>` : ""}<button type="button" class="btn btn-glass btn-sm ${S.nearSort ? "active" : ""}" data-act="geo-near" data-mod="${escapeAttr(m.id)}" title="Ordena por distancia desde donde estás">${S.nearSort ? "✓ Cerca de mí" : "Cerca de mí"}</button>` : ""}
           ${hasDue ? `<button type="button" class="btn btn-glass btn-sm" data-act="ics-mod" data-mod="${escapeAttr(m.id)}" title="Exporta las fechas pendientes a tu calendario"><svg class="i"><use href="#i-calplus"/></svg>Calendario</button>` : ""}
-          ${canEdit() ? `<button type="button" class="btn btn-glass btn-sm" data-act="edit-module" data-mod="${escapeAttr(m.id)}"><svg class="i"><use href="#i-edit"/></svg>Personalizar</button>` : ""}
+          ${canTouch() ? `<button type="button" class="btn btn-glass btn-sm" data-act="edit-module" data-mod="${escapeAttr(m.id)}"><svg class="i"><use href="#i-edit"/></svg>Personalizar</button>` : ""}
           <div class="segmented" role="group" aria-label="Vista"><button type="button" class="chip ${view === "cards" ? "active" : ""}" data-act="view" data-mod="${escapeAttr(m.id)}" data-view="cards">Tarjetas</button><button type="button" class="chip ${view === "table" ? "active" : ""}" data-act="view" data-mod="${escapeAttr(m.id)}" data-view="table">Tabla</button></div>
         </div>
       </section>
@@ -2805,7 +2852,7 @@
       return { i, r };
     }).filter(x => x.r.length);
     return `<div class="panel lg"><div class="panel-head"><div><h3>Auditoría de contraseñas</h3><p>${issues.length ? `${issues.length} acceso(s) conviene revisar` : "Todo en orden: sin contraseñas débiles ni repetidas."}</p></div>${issues.length ? `<span class="tag hot">${issues.length} por mejorar</span>` : `<span class="tag ok">OK</span>`}</div>
-      ${issues.length ? `<div class="timeline">${issues.slice(0, 8).map(x => `<div class="tl-row" data-act="edit" data-id="${escapeAttr(x.i.id)}" style="grid-template-columns:minmax(0,1fr) auto;"><div class="tl-main"><strong>${escapeHtml(titleOf(m, x.i))}</strong><span class="late">${escapeHtml(x.r.join(" · "))}</span></div><span class="btn btn-glass btn-sm">${canEdit() ? "Cambiar" : "Ver"}</span></div>`).join("")}</div>` : ""}</div>`;
+      ${issues.length ? `<div class="timeline">${issues.slice(0, 8).map(x => `<div class="tl-row" data-act="edit" data-id="${escapeAttr(x.i.id)}" style="grid-template-columns:minmax(0,1fr) auto;"><div class="tl-main"><strong>${escapeHtml(titleOf(m, x.i))}</strong><span class="late">${escapeHtml(x.r.join(" · "))}</span></div><span class="btn btn-glass btn-sm">${canTouch() ? "Cambiar" : "Ver"}</span></div>`).join("")}</div>` : ""}</div>`;
   }
   function filteredItems(m) {
     const f = S.filters[m.id] || { q: "", chip: "ALL" };
@@ -2820,7 +2867,7 @@
     const view = (prefs.views || {})[m.id] || "cards";
     const q = (S.filters[m.id] || {}).q || "";
     const count = `<p class="count" style="margin-bottom:10px;">MOSTRANDO ${list.length} DE ${total}${m.id === "finanzas" ? ` · ${escapeHtml(monthLabel(S.finMonth).toUpperCase())}` : ""}</p>`;
-    if (!list.length) return count + `<div class="empty">${total ? "Nada coincide con el filtro." : canEdit() ? `Aún no hay registros. Pulsa <b>Nuevo</b> para crear el primero.` : "Aún no hay registros."}</div>`;
+    if (!list.length) return count + `<div class="empty">${total ? "Nada coincide con el filtro." : canTouch() ? `Aún no hay registros. Pulsa <b>Nuevo</b> para crear el primero.` : "Aún no hay registros."}</div>`;
     if (view === "table") {
       const cols = visibleFields(m).filter(f => f.type !== "textarea").slice(0, 8);
       return count + `<div class="table-wrap"><table><thead><tr>${cols.map(c => `<th>${escapeHtml(c.label)}</th>`).join("")}</tr></thead><tbody>${list.map(it => `<tr data-act="edit" data-id="${escapeAttr(it.id)}">${cols.map(c => `<td>${plainValue(c, it.data[c.key], q)}</td>`).join("")}</tr>`).join("")}</tbody></table></div>`;
@@ -2854,6 +2901,178 @@
   const geoVal = v => v && typeof v === "object" && isFinite(v.lat) && isFinite(v.lng) ? v : null;
   const geoText = g => `${Number(g.lat).toFixed(5)}, ${Number(g.lng).toFixed(5)}`;
   const geoLinks = g => { const q = `${Number(g.lat)},${Number(g.lng)}`; return { map: `https://www.google.com/maps/search/?api=1&query=${q}`, route: `https://www.google.com/maps/dir/?api=1&destination=${q}`, waze: `https://waze.com/ul?ll=${q}&navigate=yes` }; };
+
+  // ---------- Importar contraseñas desde Excel (.xlsx) o CSV ----------
+  // El archivo se lee SOLO en este navegador (sin librerías externas) y cada registro se cifra antes de guardarse.
+  async function unzipEntries(buf) {
+    const u8 = new Uint8Array(buf), dv = new DataView(buf);
+    let eocd = -1;
+    for (let i = u8.length - 22; i >= Math.max(0, u8.length - 66000); i--) if (dv.getUint32(i, true) === 0x06054b50) { eocd = i; break; }
+    if (eocd < 0) throw new Error("El archivo no parece un Excel (.xlsx) válido.");
+    const n = dv.getUint16(eocd + 10, true), ent = {}; let p = dv.getUint32(eocd + 16, true);
+    for (let k = 0; k < n && p + 46 <= u8.length; k++) {
+      if (dv.getUint32(p, true) !== 0x02014b50) break;
+      const nlen = dv.getUint16(p + 28, true), elen = dv.getUint16(p + 30, true), clen = dv.getUint16(p + 32, true);
+      ent[new TextDecoder().decode(u8.subarray(p + 46, p + 46 + nlen))] = { method: dv.getUint16(p + 10, true), csize: dv.getUint32(p + 20, true), off: dv.getUint32(p + 42, true) };
+      p += 46 + nlen + elen + clen;
+    }
+    return async name => {
+      const e = ent[name]; if (!e) return null;
+      const ds = e.off + 30 + dv.getUint16(e.off + 26, true) + dv.getUint16(e.off + 28, true), data = u8.subarray(ds, ds + e.csize);
+      if (e.method === 0) return new TextDecoder().decode(data);
+      if (e.method !== 8 || typeof DecompressionStream === "undefined") throw new Error("Tu navegador no puede abrir este Excel. Guárdalo como CSV (Archivo › Guardar como › CSV) e impórtalo así.");
+      return await new Response(new Blob([data]).stream().pipeThrough(new DecompressionStream("deflate-raw"))).text();
+    };
+  }
+  const colIndex = L => { let n = 0; for (const ch of L.toUpperCase()) n = n * 26 + ch.charCodeAt(0) - 64; return Math.max(0, n - 1); };
+  const colName = i => { let s = ""; i++; while (i > 0) { const r = (i - 1) % 26; s = String.fromCharCode(65 + r) + s; i = Math.floor((i - 1) / 26); } return s; };
+  async function readXlsx(buf) {
+    const read = await unzipEntries(buf), X = t => new DOMParser().parseFromString(t, "application/xml");
+    const ss = await read("xl/sharedStrings.xml");
+    const shared = ss ? [...X(ss).getElementsByTagName("si")].map(si => [...si.getElementsByTagName("t")].map(t => t.textContent).join("")) : [];
+    let path = "xl/worksheets/sheet1.xml";
+    try {
+      const wb = X(await read("xl/workbook.xml")), rels = X(await read("xl/_rels/workbook.xml.rels")), sh = wb.getElementsByTagName("sheet")[0];
+      const rid = sh.getAttribute("r:id") || sh.getAttributeNS("http://schemas.openxmlformats.org/officeDocument/2006/relationships", "id");
+      const rel = [...rels.getElementsByTagName("Relationship")].find(r => r.getAttribute("Id") === rid);
+      if (rel) { const tg = rel.getAttribute("Target"); path = tg.startsWith("/") ? tg.slice(1) : "xl/" + tg.replace(/^\.\//, ""); }
+    } catch { /* se usa la hoja 1 */ }
+    const sx = await read(path); if (!sx) throw new Error("No encontré la hoja dentro del Excel.");
+    const rows = [];
+    for (const r of X(sx).getElementsByTagName("row")) {
+      const cells = [];
+      for (const c of r.getElementsByTagName("c")) {
+        const t = c.getAttribute("t"), col = colIndex((c.getAttribute("r") || "A").replace(/\d+/g, ""));
+        let v = "";
+        if (t === "s") { const vv = c.getElementsByTagName("v")[0]; v = vv ? (shared[Number(vv.textContent)] ?? "") : ""; }
+        else if (t === "inlineStr") v = [...c.getElementsByTagName("t")].map(x => x.textContent).join("");
+        else { const vv = c.getElementsByTagName("v")[0]; v = vv ? vv.textContent : ""; }
+        v = String(v).trim(); if (v) cells[col] = v;
+      }
+      rows.push(cells);
+    }
+    return rows;
+  }
+  function parseCSV(text) { // comas o punto y coma, con comillas
+    text = String(text).replace(/^﻿/, "");
+    const first = text.split(/\r?\n/)[0] || "", sep = (first.match(/;/g) || []).length > (first.match(/,/g) || []).length ? ";" : ",";
+    const rows = []; let row = [], cur = "", q = false;
+    for (let i = 0; i < text.length; i++) {
+      const ch = text[i];
+      if (q) { if (ch === '"') { if (text[i + 1] === '"') { cur += '"'; i++; } else q = false; } else cur += ch; }
+      else if (ch === '"') q = true;
+      else if (ch === sep) { row.push(cur); cur = ""; }
+      else if (ch === "\n" || ch === "\r") { if (ch === "\r" && text[i + 1] === "\n") i++; row.push(cur); rows.push(row); row = []; cur = ""; }
+      else cur += ch;
+    }
+    if (cur !== "" || row.length) { row.push(cur); rows.push(row); }
+    return rows.map(r => r.map(x => x.trim()));
+  }
+  const IMP_HEAD = { servicio: /^(name|nombre|servicio|sitio|site|title|t[ií]tulo|cuenta|plataforma|sistema)$/i, usuario: /^(user ?name|user|usuario|login|correo|email|e-mail)$/i, pass: /^(pass ?word|pass|contrase[ñn]a|clave|pwd)$/i, host: /^(url|link|enlace|web|website|host|p[aá]gina)$/i, notas: /^(note|notes|nota|notas|comentario|observaci[oó]n(es)?)$/i, ignorar: /^$/ };
+  const IMP_ROLES = [["servicio", "Servicio"], ["usuario", "Usuario"], ["pass", "Contraseña"], ["host", "Enlace / URL"], ["notas", "Notas"], ["ignorar", "No importar"]];
+  const isUrlish = s => /^(https?:\/\/|www\.)/i.test(s);
+  function guessCategory(d) {
+    const t = fold(`${d.servicio || ""} ${d.host || ""}`);
+    if (/\b(bcp|interbank|bbva|scotiabank|banco|bank|caja|yape|plin|pichincha|banbif|mibanco)\b/.test(t)) return "Bancos";
+    if (/(gmail|outlook|hotmail|yahoo|correo|mail\.|webmail|zoho)/.test(t)) return "Correo";
+    if (/(facebook|instagram|tiktok|linkedin|twitter|(?:^|[^a-z])x\.com|youtube|whatsapp|telegram|pinterest|threads)/.test(t)) return "Redes";
+    if (/(gob\.pe|sunat|reniec|sunarp|servir|minjus|pj\.gob|poder judicial|mef\.gob|osce|seace|essalud|onp|sis\.)/.test(t)) return "Sistemas";
+    return d.host ? "Accesos Web" : "Otros";
+  }
+  function analyzeGrid(grid) {
+    // 1) filas con todo en UNA celda separado por comas (por ejemplo, la exportación de Chrome pegada en Excel)
+    const info = grid.map(r => {
+      const vals = r.filter(v => v !== undefined && v !== "");
+      if (vals.length === 1 && (vals[0].match(/,/g) || []).length >= 2 && !/\s/.test(vals[0].split(",")[0])) return { kind: "csv", cells: (parseCSV(vals[0])[0] || []).filter(x => x !== "") };
+      if (!vals.length) return { kind: "empty" };
+      const roles = {}; let hits = 0;
+      r.forEach((v, i) => { if (v === undefined) return; for (const [k, re] of Object.entries(IMP_HEAD)) if (k !== "ignorar" && re.test(v)) { roles[i] = k; hits++; break; } });
+      if (hits >= 2) return { kind: "header", roles };
+      return { kind: vals.length >= 2 ? "table" : "single", row: r };
+    });
+    // 2) papel de cada columna de las filas tipo tabla: columnas con enlaces = URL; las demás, en orden = servicio, usuario, contraseña, notas
+    const header = info.find(x => x.kind === "header");
+    let roles = {};
+    if (header) roles = { ...header.roles };
+    else {
+      const cols = {}; info.filter(x => x.kind === "table").forEach(x => x.row.forEach((v, i) => { if (v === undefined) return; cols[i] = cols[i] || { n: 0, url: 0 }; cols[i].n++; if (isUrlish(v)) cols[i].url++; }));
+      const order = ["servicio", "usuario", "pass"]; let k = 0, hasHost = false;
+      Object.keys(cols).map(Number).sort((a, b) => a - b).forEach(i => {
+        if (cols[i].url / cols[i].n >= 0.5) { roles[i] = hasHost ? "notas" : "host"; hasHost = true; }
+        else roles[i] = order[k++] || "notas";
+      });
+    }
+    return { info, roles, hasTable: info.some(x => x.kind === "table") };
+  }
+  function buildEntries(an) {
+    const existing = new Set(itemsOf("vault").map(i => `${fold(i.data.servicio)}|${fold(i.data.usuario)}`));
+    const seen = new Set(), out = []; let skipped = 0;
+    an.info.forEach((x, idx) => {
+      let d = {};
+      if (x.kind === "csv") {
+        const url = x.cells.find(isUrlish), rest = x.cells.filter(v => v !== url);
+        d = { servicio: rest[0], usuario: rest[1], pass: rest[2], host: url, notas: rest.slice(3).join(" · ") || undefined };
+      } else if (x.kind === "table") {
+        const notes = [];
+        x.row.forEach((v, i) => { if (v === undefined) return; const r = an.roles[i] || "notas"; if (r === "ignorar") return; if (r === "notas") notes.push(v); else if (d[r]) notes.push(v); else d[r] = v; });
+        if (notes.length) d.notas = notes.join(" · ");
+      } else { if (x.kind === "single") skipped++; return; }
+      if (!d.servicio && d.host) { try { d.servicio = new URL(/^https?:/i.test(d.host) ? d.host : `https://${d.host}`).hostname.replace(/^www\./, ""); } catch { /* sin nombre */ } }
+      if (!d.usuario && !d.pass) { skipped++; return; }
+      if (!d.servicio) d.servicio = "Sin nombre";
+      Object.keys(d).forEach(k => { if (d[k] === undefined || d[k] === "") delete d[k]; });
+      d.categoria = guessCategory(d);
+      const key = `${fold(d.servicio)}|${fold(d.usuario)}`, full = `${key}|${d.pass || ""}`;
+      const status = existing.has(key) ? "dup" : seen.has(full) ? "rep" : "new";
+      seen.add(full);
+      out.push({ row: idx + 1, data: d, status, on: status === "new" });
+    });
+    return { entries: out, skipped };
+  }
+  function openVaultImport() {
+    if (!canEdit()) return;
+    setEditMode(true);
+    modalCtx = { type: "vimport" };
+    openModal(`<h3><span class="mod-ico" style="width:38px;height:38px;border-radius:12px;">${iconHTML("i-key")}</span>Importar contraseñas</h3>
+      <p class="hint-text">Elige tu Excel (.xlsx) o un CSV (por ejemplo, el que exporta Chrome o Google). El archivo se lee solo en este navegador: nada sale sin cifrar. Antes de guardar verás una vista previa.</p>
+      <div class="field span2" style="margin-top:10px;"><input type="file" id="vimpFile" accept=".xlsx,.csv,text/csv,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet" /></div>
+      <div id="vimpBody"></div>
+      <div class="modal-actions"><span class="spacer"></span><button type="button" class="btn btn-glass btn-sm" data-act="close-modal">Cancelar</button><button type="button" class="btn btn-acc btn-sm" data-act="vimp-save" id="vimpSave" disabled>Importar</button></div>`, "lgw");
+  }
+  async function loadVaultImportFile(file) {
+    const body = $("vimpBody"); body.innerHTML = `<p class="hint-text">Leyendo ${escapeHtml(file.name)}…</p>`;
+    try {
+      const grid = /\.csv$/i.test(file.name) || /csv/.test(file.type) ? parseCSV(await file.text()) : await readXlsx(await file.arrayBuffer());
+      modalCtx.an = analyzeGrid(grid);
+      renderVaultImport();
+    } catch (ex) { body.innerHTML = `<div class="error-msg">${escapeHtml(ex.message || "No se pudo leer el archivo.")}</div>`; }
+  }
+  function renderVaultImport() {
+    const an = modalCtx.an, { entries, skipped } = buildEntries(an);
+    modalCtx.entries = entries;
+    const cols = Object.keys(an.roles).map(Number).sort((a, b) => a - b);
+    const nOn = entries.filter(e => e.on).length, nDup = entries.filter(e => e.status !== "new").length;
+    const ST = { new: `<span class="tag ok">Nueva</span>`, dup: `<span class="tag hot">Ya existe</span>`, rep: `<span class="tag">Repetida</span>` };
+    $("vimpBody").innerHTML = `
+      ${an.hasTable && cols.length ? `<div class="vimp-map"><p class="hint-text">Revisa qué es cada columna de tu tabla:</p><div class="vimp-cols">${cols.map(i => `<label class="field"><span>Columna ${colName(i)}</span><select data-vimp-col="${i}">${IMP_ROLES.map(([k, l]) => `<option value="${k}" ${an.roles[i] === k ? "selected" : ""}>${l}</option>`).join("")}</select></label>`).join("")}</div></div>` : ""}
+      <p class="count" style="margin:10px 0 6px;">${entries.length} ENCONTRADAS · ${nOn} SE IMPORTARÁN${nDup ? ` · ${nDup} YA ESTABAN (NO SE TOCAN)` : ""}${skipped ? ` · ${skipped} FILA(S) SIN USUARIO NI CONTRASEÑA` : ""}</p>
+      <div class="table-wrap vimp-table"><table><thead><tr><th><input type="checkbox" data-act="vimp-all" ${nOn && nOn === entries.length ? "checked" : ""} aria-label="Todas" /></th><th>Servicio</th><th>Usuario</th><th>Contraseña</th><th>Enlace</th><th>Categoría</th><th>Estado</th></tr></thead><tbody>
+      ${entries.map((e, k) => `<tr><td><input type="checkbox" data-vimp-row="${k}" ${e.on ? "checked" : ""} aria-label="Importar fila ${e.row}" /></td><td>${escapeHtml(e.data.servicio)}</td><td>${escapeHtml(e.data.usuario || "—")}</td><td class="mono">${e.data.pass ? `•••••• <span class="hint-text">(${e.data.pass.length})</span>` : "—"}</td><td>${escapeHtml(e.data.host ? e.data.host.replace(/^https?:\/\//i, "").slice(0, 38) : "—")}</td><td>${escapeHtml(e.data.categoria)}</td><td>${ST[e.status]}</td></tr>`).join("")}
+      </tbody></table></div>
+      <p class="hint-text" style="margin-top:8px;">Las que “ya existen” (mismo servicio y usuario) se dejan como están; márcalas solo si quieres un registro adicional. Después de importar, borra el Excel de tu equipo: tus claves ya quedan cifradas aquí.</p>`;
+    const b = $("vimpSave"); b.disabled = !nOn; b.textContent = nOn ? `Cifrar e importar ${nOn}` : "Importar";
+  }
+  async function saveVaultImport() {
+    const list = (modalCtx.entries || []).filter(e => e.on); if (!list.length) return;
+    const b = $("vimpSave"); b.disabled = true; b.textContent = "Cifrando…";
+    const rows = list.map(e => ({ id: uuid(), module: "vault", data: { ...e.data } }));
+    try { await saveItemsBulk(rows); }
+    catch (ex) { b.disabled = false; b.textContent = "Reintentar"; $("vimpBody").insertAdjacentHTML("afterbegin", `<div class="error-msg">No se pudo guardar: ${escapeHtml(ex.message || "")}</div>`); return; }
+    const now = new Date().toISOString();
+    rows.forEach(r => S.items.push({ id: r.id, module: "vault", data: r.data, updated_at: now }));
+    closeModal(); S.route = "vault"; render();
+    showToast(`${rows.length} contraseña(s) importadas y cifradas.`, 4200);
+  }
   function plainValue(f, v, q) {
     if (v === undefined || v === null || v === "") return `<span style="color:var(--ink-3)">—</span>`;
     if (f.type === "password") return "••••••••";
@@ -2867,7 +3086,7 @@
     return highlight(v, q);
   }
   function cardHTML(m, it, q, showModule, n = 0) {
-    const d = it.data, done = isDone(m, it), edit = canEdit();
+    const d = it.data, done = isDone(m, it), edit = canTouch();
     const title = titleOf(m, it);
     const tags = visibleFields(m).filter(f => f.chip && d[f.key]).map(f => `<span class="tag ${DONE_VALUES.includes(d[f.key]) ? "ok" : (d[f.key] === "Alta" || d[f.key] === "Pendiente") ? "hot" : ""}">${escapeHtml(d[f.key])}</span>`);
     if (showModule) tags.unshift(`<span class="tag">${escapeHtml(m.name)}</span>`);
@@ -2902,7 +3121,7 @@
       if (f.type === "password") {
         if (!v) return;
         const rk = `${it.id}:${f.key}`, shown = S.revealed.has(rk), lvl = passStrength(v);
-        rows.push(`<div class="v-row"><span>${escapeHtml(f.label)}</span><span class="v-val mono v-secret${shown ? " revealed" : ""}">${shown ? escapeHtml(v) : "••••••••••"}</span><span class="v-actions"><button type="button" class="v-btn" data-act="reveal" data-id="${escapeAttr(it.id)}" data-key="${escapeAttr(f.key)}" title="${shown ? "Ocultar" : "Mostrar 15 s"}"><svg><use href="#${shown ? "i-eye-off" : "i-eye"}"/></svg></button><button type="button" class="v-btn" data-act="copy" data-id="${escapeAttr(it.id)}" data-key="${escapeAttr(f.key)}" title="Copiar contraseña"><svg><use href="#i-key"/></svg></button></span></div>
+        rows.push(`<div class="v-row"><span>${escapeHtml(f.label)}</span><span class="v-val mono v-secret tap-copy${shown ? " revealed" : ""}" data-act="copy" data-id="${escapeAttr(it.id)}" data-key="${escapeAttr(f.key)}" title="Toca para copiar">${shown ? escapeHtml(v) : "••••••••••"}</span><span class="v-actions"><button type="button" class="v-btn" data-act="reveal" data-id="${escapeAttr(it.id)}" data-key="${escapeAttr(f.key)}" title="${shown ? "Ocultar" : "Mostrar 15 s"}"><svg><use href="#${shown ? "i-eye-off" : "i-eye"}"/></svg></button><button type="button" class="v-btn" data-act="copy" data-id="${escapeAttr(it.id)}" data-key="${escapeAttr(f.key)}" title="Copiar contraseña"><svg><use href="#i-key"/></svg></button></span></div>
           <div class="v-row" style="min-height:0; background:none; padding-block:0 4px;"><span>Fortaleza</span><div class="s-track" data-lvl="${lvl}"><i></i><i></i><i></i><i></i></div><span class="hint-text">${STRENGTH_LABEL[lvl]}</span></div>`);
         return;
       }
@@ -2916,7 +3135,8 @@
       else if (f.type === "number") val = escapeHtml(Number(v).toLocaleString("es-PE"));
       else { val = highlight(v, q); mono = f.copy || f.type === "email" || f.type === "phone"; }
       if (f.copy || f.type === "email" || f.type === "phone") act = `<button type="button" class="v-btn" data-act="copy" data-id="${escapeAttr(it.id)}" data-key="${escapeAttr(f.key)}" title="Copiar ${escapeAttr(f.label.toLowerCase())}"><svg><use href="#i-copy"/></svg></button>`;
-      rows.push(`<div class="v-row"><span>${escapeHtml(f.label)}</span><span class="v-val${mono ? " mono" : ""}">${val}</span><span class="v-actions">${act}</span></div>`);
+      const tap = f.copy || f.type === "email" || f.type === "phone" ? ` tap-copy" data-act="copy" data-id="${escapeAttr(it.id)}" data-key="${escapeAttr(f.key)}" title="Toca para copiar` : "";
+      rows.push(`<div class="v-row"><span>${escapeHtml(f.label)}</span><span class="v-val${mono ? " mono" : ""}${tap}">${val}</span><span class="v-actions">${act}</span></div>`);
     });
     const hasDates = itemEvents(m, it).length > 0;
     const upd = it.updated_at ? new Date(it.updated_at) : null;
@@ -3040,7 +3260,7 @@
   function openItemForm(modId, id) {
     const m = modById(modId); if (!m) return;
     const it = id ? S.items.find(i => i.id === id) : null;
-    const ro = !canEdit();
+    const ro = !canTouch();
     if (!it && ro) return;
     modalCtx = { type: "item", modId, id: it ? it.id : null };
     const evs = it ? itemEvents(m, it) : [];
@@ -3054,6 +3274,7 @@
       <div class="modal-actions">
         ${it && !ro ? `<button type="button" class="btn btn-danger btn-sm" data-act="delete" data-id="${escapeAttr(it.id)}"><svg class="i"><use href="#i-trash"/></svg>Eliminar</button>` : ""}<span class="spacer"></span>
         <button type="button" class="btn btn-glass btn-sm" data-act="close-modal">${ro ? "Cerrar" : "Cancelar"}</button>
+        ${ro && it && canEdit() ? `<button type="button" class="btn btn-acc btn-sm" data-act="edit-unlock" data-mod="${escapeAttr(m.id)}" data-id="${escapeAttr(it.id)}"><svg class="i"><use href="#i-edit"/></svg>Editar</button>` : ""}
         ${ro ? "" : `<button type="submit" form="itemForm" class="btn btn-acc btn-sm">${it ? "Guardar cambios" : "Guardar"}</button>`}
       </div>`, m.fields.length > 6 ? "lgw" : "");
   }
@@ -3203,6 +3424,11 @@
       case "nav": S.route = el.dataset.route; if (S.route !== "home") { S.query = ""; $("globalSearch").value = ""; } closeModal(); render(); window.scrollTo({ top: 0, behavior: "smooth" }); break;
       case "clear-search": S.query = ""; $("globalSearch").value = ""; render(); break;
       case "new": openItemForm(modId); break;
+      case "edit-mode": { setEditMode(!S.editOn); render(); showToast(S.editOn ? "Edición activa por 5 minutos." : "Solo lectura: copia sin miedo."); break; }
+      case "edit-unlock": { setEditMode(true); render(); openItemForm(modId, id); break; }
+      case "vault-import": openVaultImport(); break;
+      case "vimp-save": saveVaultImport(); break;
+      case "vimp-all": { const on = el.checked; (modalCtx.entries || []).forEach(x => { x.on = on; }); const keep = modalCtx.entries; renderVaultImportKeep(keep); break; }
       case "geo-here": { openItemForm(modId); setTimeout(() => document.querySelector('#modalCard [data-act="geo-fill"]')?.click(), 80); break; }
       case "geo-fill": {
         const wrap = el.closest(".geo-field"); if (!wrap) break;
@@ -3222,7 +3448,7 @@
       case "geo-copy": { const it = S.items.find(i => i.id === id); const g = it && geoVal(it.data[el.dataset.key]); if (g) copyText(geoText(g), "Coordenadas"); break; }
       case "edit": openItemForm(S.items.find(i => i.id === id)?.module, id); break;
       case "delete": {
-        const it = S.items.find(i => i.id === id); if (!it || !canEdit()) break;
+        const it = S.items.find(i => i.id === id); if (!it || !canTouch()) break;
         const m = modById(it.module);
         if (await askConfirm("¿Eliminar este registro?", `“${titleOf(m, it)}” se borrará de Supabase para siempre.`)) { if (await deleteItemRow(id)) { closeModal(); render(); showToast("Registro eliminado."); } }
         else closeModal();
@@ -3258,8 +3484,8 @@
       case "chip": (S.filters[modId] ||= { q: "", chip: "ALL" }).chip = el.dataset.val; el.parentElement.querySelectorAll(".chip").forEach(c => c.classList.toggle("active", c === el)); refreshList(); break;
       case "fin-prev": case "fin-next": { const [y, mo] = S.finMonth.split("-").map(Number); const d = new Date(y, mo - 1 + (act === "fin-next" ? 1 : -1), 1); S.finMonth = `${d.getFullYear()}-${pad(d.getMonth() + 1)}`; render(); break; }
       case "gen-pw": { const inp = document.getElementsByName(el.dataset.target)[0]; if (inp) { inp.value = generateStrongPass(18); inp.type = "text"; inp.dispatchEvent(new Event("input", { bubbles: true })); showToast("Contraseña de 18 caracteres generada."); } break; }
-      case "edit-module": { const m = modById(modId); if (m && canEdit()) openModuleEditor(markBuiltinFields(clone(m)), false); break; }
-      case "new-module": if (canEdit()) openNewModulePicker(); break;
+      case "edit-module": { const m = modById(modId); if (m && canTouch()) openModuleEditor(markBuiltinFields(clone(m)), false); break; }
+      case "new-module": if (canTouch()) openNewModulePicker(); break;
       case "tpl": {
         const t = Number(el.dataset.i) >= 0 ? TEMPLATES[Number(el.dataset.i)] : { name: "Nuevo módulo", icon: "i-grid", color: THEMES[prefs.theme]?.[1] || "#ff5a6e", desc: "", fields: [{ key: "titulo", label: "Título", type: "text", title: true, required: true }, { key: "fecha", label: "Fecha", type: "date", card: true, due: true }, { key: "monto", label: "Monto", type: "money", card: true }, { key: "notas", label: "Notas", type: "textarea", card: true }] };
         openModuleEditor({ id: `m_${b64(rnd(6)).replace(/[^a-zA-Z0-9]/g, "").slice(0, 8).toLowerCase()}`, name: t.name, icon: t.icon, color: t.color, desc: t.desc, enabled: true, fields: clone(t.fields) }, true); break;
@@ -3412,6 +3638,20 @@
   Spider.setMode("login");
   tickClock();
   checkSessionAndBoot();
+
+  // vista previa de importación: casillas y columnas
+  function renderVaultImportKeep(keep) {
+    const map = new Map(keep.map(e => [e.row, e.on])); renderVaultImport();
+    modalCtx.entries.forEach(e => { if (map.has(e.row)) e.on = map.get(e.row); });
+    document.querySelectorAll("[data-vimp-row]").forEach(c => { c.checked = modalCtx.entries[Number(c.dataset.vimpRow)].on; });
+    const n = modalCtx.entries.filter(e => e.on).length, b = $("vimpSave"); b.disabled = !n; b.textContent = n ? `Cifrar e importar ${n}` : "Importar";
+  }
+  document.addEventListener("change", e => {
+    const t = e.target;
+    if (t.id === "vimpFile" && t.files && t.files[0]) loadVaultImportFile(t.files[0]);
+    else if (t.dataset && t.dataset.vimpCol !== undefined && modalCtx && modalCtx.an) { modalCtx.an.roles[Number(t.dataset.vimpCol)] = t.value; renderVaultImport(); }
+    else if (t.dataset && t.dataset.vimpRow !== undefined && modalCtx && modalCtx.entries) { modalCtx.entries[Number(t.dataset.vimpRow)].on = t.checked; const n = modalCtx.entries.filter(x => x.on).length, b = $("vimpSave"); b.disabled = !n; b.textContent = n ? `Cifrar e importar ${n}` : "Importar"; }
+  });
 
 </script>
 </body>
