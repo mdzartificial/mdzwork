@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, minimum-scale=1, viewport-fit=cover" />
   <meta name="theme-color" content="#000000" />
   <meta name="referrer" content="no-referrer" />
-  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob:; connect-src https://fsiqjdstgqkcsofxwrxu.supabase.co wss://fsiqjdstgqkcsofxwrxu.supabase.co; base-uri 'none'; form-action 'none'; object-src 'none'; manifest-src 'self'" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob:; connect-src 'self' blob: https://fsiqjdstgqkcsofxwrxu.supabase.co wss://fsiqjdstgqkcsofxwrxu.supabase.co; base-uri 'none'; form-action 'none'; object-src 'none'; manifest-src 'self'" />
   <title>MDZ™ Sanctuary | KROKY</title>
   <link rel="icon" type="image/png" sizes="64x64" href="favicon.png?v=2" />
   <link rel="apple-touch-icon" href="icon-180.png" />
@@ -16,7 +16,8 @@
   <meta name="apple-mobile-web-app-title" content="Sanctuary" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.min.js"}}</script>
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js" integrity="sha384-0w2KAL2YHP6wKOkUDzkCDGgVvfmHnj02DHeQ6XcHOgTfFsGyonKOpShMH1x6nk9o" crossorigin="anonymous"></script>
   <style>
     /* =========================================================================
@@ -380,6 +381,24 @@
     /* MDZ_PATCH_V59 tabla editable */
     /* MDZ_PATCH_V60B cuentas */
     /* MDZ_PATCH_V61B periodo */
+    /* MDZ_PATCH_V62B cuentas v2 */
+    .acc-panel .panel-head p b { color: var(--ink); font-family: var(--mono); }
+    .acc-card { position: relative; text-align: left; padding: 14px 14px 12px 16px; border: 1px solid var(--line-2, rgba(255,255,255,.14)); background: linear-gradient(160deg, rgba(255,255,255,.045), rgba(255,255,255,0) 60%), #0a0a0a; display: flex; flex-direction: column; gap: 6px; cursor: pointer; overflow: hidden; transition: border-color .2s, transform .2s; }
+    .acc-card::before { content: ""; position: absolute; inset: 0 auto 0 0; width: 3px; background: var(--ac, var(--acc)); }
+    .acc-card:hover { border-color: var(--ac, var(--acc)); transform: translateY(-1px); }
+    .acc-card.active { border-color: var(--ac, var(--acc)); box-shadow: 0 0 0 1px var(--ac, var(--acc)) inset; }
+    .acc-card .acc-top { display: flex; justify-content: space-between; align-items: center; gap: 6px; }
+    .acc-card .acc-name { font-family: var(--mono); font-size: 0.64rem; letter-spacing: .12em; text-transform: uppercase; color: var(--ink-2); }
+    .acc-card .acc-bal { font-family: var(--mono); font-size: 1.25rem; font-weight: 600; letter-spacing: -.01em; }
+    .acc-card .acc-bal.neg { color: var(--bad, #ff5a5a); }
+    .acc-card .acc-sub { font-size: 0.7rem; color: var(--ink-3); }
+    .acc-card .acc-flow { display: flex; gap: 10px; flex-wrap: wrap; font-family: var(--mono); font-size: 0.68rem; }
+    .acc-card .acc-flow .in { color: var(--ok, #3dffb0); } .acc-card .acc-flow .out { color: var(--acc); } .acc-card .acc-flow .tr { color: var(--ink-2); }
+    .acc-card .acc-edit { width: 26px; height: 26px; display: grid; place-items: center; border: 1px solid var(--line-2, rgba(255,255,255,.15)); background: #050505; color: var(--ink-2); cursor: pointer; }
+    .acc-card .acc-edit:hover { color: var(--ac, var(--acc)); border-color: var(--ac, var(--acc)); }
+    .acc-card .acc-edit svg { width: 14px; height: 14px; }
+    .acc-card .acc-cta { font-size: 0.7rem; color: var(--ac, var(--acc)); }
+    .move-arrow { align-self: end; text-align: center; font-size: 1.2rem; color: var(--acc); padding-bottom: 10px; }
     .fin-period { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
     .trend { display: flex; flex-direction: column; gap: 8px; }
     .trend-row { display: grid; grid-template-columns: 74px minmax(0, 1fr) 104px; gap: 10px; align-items: center; font-size: 0.76rem; }
@@ -830,6 +849,143 @@
     @media (max-width: 820px) { .toy-label small { display: none; } .shell .toy { flex-basis: 148px; } .shell .toy-blister { height: 136px; } .toy-fig { width: 90px; height: 120px; } }
     body.lite .shell .toy { backdrop-filter: none !important; background: #121418; box-shadow: none; }
     body.lite .toy-fig { filter: none; }
+    /* ===================== v7.0 · ESTILO B "EDITORIAL BENTO" =====================
+       Negro profundo, tipografía enorme y pesada, bloques bento planos, etiquetas técnicas mono,
+       un solo acento naranja. El 3D vive dentro de una "vitrina". Va al final: manda sobre lo anterior. */
+    :root { --b-bg: #0a0a0a; --b-blk: #121212; --b-blk2: #171717; --b-line: #222; --b-line2: #2e2e2e; --b-ink: #f2f2f2; --b-ink2: #a3a3a3; --b-ink3: #6b6b6b; --b-org: #ff4f12; }
+    html, body, body.in-app { background: var(--b-bg); }
+    /* ---------- LOGIN ---------- */
+    body:not(.in-app) .spider-veil, body:not(.in-app) .corner-tag { display: none !important; }
+    body:not(.in-app)::before { display: none !important; }
+    #totpModal.open { display: grid !important; grid-template-columns: minmax(0, 1fr) minmax(330px, 400px); grid-template-rows: auto minmax(240px, 1fr) auto;
+      grid-template-areas: "title card" "vit card" "meta card"; column-gap: clamp(24px, 4vw, 64px); row-gap: 18px; align-items: stretch; justify-items: stretch;
+      padding: max(28px, env(safe-area-inset-top, 0px)) clamp(18px, 3.2vw, 48px) max(24px, env(safe-area-inset-bottom, 0px)); height: 100dvh; overflow-y: auto; }
+    #totpModal .login-title { grid-area: title; margin: 0 !important; text-align: left; align-self: start; padding-top: 6px; }
+    #totpModal .lt-kicker { display: inline-flex; align-items: center; gap: 0; font-family: var(--mono); font-size: 0.68rem; letter-spacing: 0.22em; color: var(--b-ink2); text-transform: uppercase; margin-bottom: 14px; }
+    #totpModal .lt-kicker::before { width: 8px; height: 8px; border-radius: 0 !important; box-shadow: none; background: var(--b-org); }
+    body:not(.in-app) #totpModal .login-title h1 { font-family: 'Inter', var(--display); font-weight: 900; font-size: clamp(3.6rem, min(13.5vw, 21vh), 15rem); line-height: 0.8; letter-spacing: -0.075em;
+      margin: 0 0 0 -0.05em; color: var(--b-ink); background: none; -webkit-text-fill-color: currentColor; filter: none; text-transform: uppercase; animation: none !important; }
+    body:not(.in-app) #totpModal .login-title h1::after { content: none; }
+    #totpModal .login-title h1 > span { display: block; }
+    #totpModal .login-title h1 em { font-style: normal; color: var(--b-org); -webkit-text-fill-color: var(--b-org); }
+    #totpModal .login-title h1 .l2::after { content: "®"; font-size: 0.13em; font-weight: 600; letter-spacing: 0; vertical-align: top; margin-left: 0.18em; color: var(--b-ink2); -webkit-text-fill-color: var(--b-ink2); }
+    body.auth-alert-red #totpModal .login-title h1 { color: #ff4040; -webkit-text-fill-color: #ff4040; }
+    .vitrine { display: none; }
+    #totpModal .vitrine { grid-area: vit; display: block; position: relative; min-height: 240px; border: 1px solid var(--b-line2); background: transparent; pointer-events: none; }
+    #totpModal .vitrine::before, #totpModal .vitrine::after { content: ""; position: absolute; width: 14px; height: 14px; border-color: var(--b-org); border-style: solid; }
+    #totpModal .vitrine::before { top: -1px; left: -1px; border-width: 2px 0 0 2px; }
+    #totpModal .vitrine::after { bottom: -1px; right: -1px; border-width: 0 2px 2px 0; }
+    .vt-tag { position: absolute; top: 10px; left: 10px; background: rgba(10, 10, 10, 0.66); padding: 3px 6px; font-family: var(--mono); font-size: 0.62rem; letter-spacing: 0.2em; color: var(--b-ink2); text-transform: uppercase; }
+    .vt-tag.r { left: auto; right: 10px; color: var(--b-ink3); }
+    .vt-spec { position: absolute; left: 12px; bottom: 12px; display: none; gap: 0; pointer-events: auto; }
+    body.s3d .vt-spec { display: inline-flex; }
+    .vt-spec button { font-family: var(--mono); font-size: 0.6rem; letter-spacing: 0.16em; padding: 7px 10px; color: var(--b-ink2); background: rgba(10, 10, 10, 0.72); border: 1px solid var(--b-line2); margin-right: -1px; cursor: pointer; }
+    .vt-spec button:hover { color: #fff; border-color: #555; }
+    .vt-spec button[aria-pressed="true"] { color: #000; background: var(--b-org); border-color: var(--b-org); }
+    .vt-credit { position: absolute; right: 12px; bottom: 14px; display: none; pointer-events: auto; font-family: var(--mono); font-size: 0.56rem; letter-spacing: 0.08em; color: var(--b-ink3); text-decoration: none; background: rgba(10, 10, 10, 0.6); padding: 3px 6px; }
+    .vt-credit:hover { color: var(--b-org); }
+    body.s3d.spec-sarco .vt-credit { display: block; }
+    body.s3d.spec-sarco.sarco-loading #vtTag::after { content: " · CARGANDO…"; color: var(--b-org); }
+    #totpModal .login-meta { grid-area: meta; align-self: end; font-family: var(--mono); font-size: 0.62rem; line-height: 1.8; letter-spacing: 0.2em; color: var(--b-ink3); text-transform: uppercase; }
+    #totpModal #loginModalCard, #totpModal #loginModalCard.lg { grid-area: card; align-self: center; justify-self: stretch; max-width: none; width: 100%; padding: 26px 0 8px; margin: 0 !important;
+      background: transparent !important; border: 0 !important; border-top: 1px solid var(--b-line2) !important; box-shadow: none !important; backdrop-filter: none !important; -webkit-backdrop-filter: none !important; clip-path: none !important; border-radius: 0 !important; }
+    #totpModal #loginModalCard::before, #totpModal #loginModalCard::after { display: none !important; }
+    #totpModal .status-pill { border-radius: 0 !important; background: transparent; border: 1px solid var(--b-line2); font-family: var(--mono); font-size: 0.62rem; letter-spacing: 0.16em; text-transform: uppercase; }
+    #totpModal .term-id { font-family: var(--mono); color: var(--b-ink3); letter-spacing: 0.2em; }
+    #totpModal #loginSub { font-size: 0.95rem; color: var(--b-ink2); margin: 16px 0 8px; font-family: 'Inter', var(--display); letter-spacing: -0.01em; }
+    #totpModal .field > label, #totpModal .totp-top label { font-family: var(--mono) !important; font-size: 0.62rem !important; letter-spacing: 0.2em; text-transform: uppercase; color: var(--b-ink3) !important; font-weight: 500 !important; }
+    #totpModal .input-wrap, #totpModal input, #totpModal .totp-input { border-radius: 0 !important; }
+    #totpModal input, #totpModal .totp-input { background: transparent !important; border: 0 !important; border-bottom: 1px solid var(--b-line2) !important; box-shadow: none !important; color: var(--b-ink); font-family: 'Inter', var(--display); font-size: 1.05rem; }
+    #totpModal input:focus, #totpModal .totp-input:focus { border-bottom-color: var(--b-org) !important; box-shadow: 0 1px 0 var(--b-org) !important; background: transparent !important; }
+    #totpModal .totp-input { font-family: var(--mono); font-size: 1.6rem; letter-spacing: 0.5em; }
+    #totpModal .input-wrap, #totpModal .input-wrap:focus-within { border: 0 !important; background: transparent !important; box-shadow: none !important; outline: 0 !important; }
+    #totpModal input:focus, #totpModal .totp-input:focus { outline: 0 !important; }
+    #totpModal .totp-box { background: transparent !important; border: 0 !important; padding-left: 0; padding-right: 0; border-radius: 0 !important; }
+    #totpModal .timer-bar { background: var(--b-line); height: 2px; border-radius: 0 !important; }
+    #totpModal .timer-fill { background: var(--b-org); border-radius: 0 !important; }
+    #totpModal .btn-login { border-radius: 0 !important; background: var(--b-org) !important; color: #000 !important; box-shadow: none !important; border: 0; height: 54px; font-family: 'Inter', var(--display); font-weight: 800; font-size: 1rem; letter-spacing: -0.01em; justify-content: space-between; padding: 0 18px; text-transform: uppercase; }
+    #totpModal .btn-login:hover { background: #ff6a33 !important; filter: none; }
+    #totpModal .login-foot { font-family: var(--mono); font-size: 0.6rem; letter-spacing: 0.14em; color: var(--b-ink3); text-transform: uppercase; border-top: 1px solid var(--b-line); padding-top: 12px; }
+    .beast-ctl { top: max(16px, env(safe-area-inset-top, 0px)) !important; right: max(16px, env(safe-area-inset-right, 0px)) !important; bottom: auto !important; left: auto !important; transform: none !important; border-radius: 0 !important; background: transparent !important; border: 1px solid var(--b-line2) !important; backdrop-filter: none !important; -webkit-backdrop-filter: none !important; }
+    .beast-ctl > .beast-lite { border-radius: 0 !important; font-family: var(--mono); color: var(--b-ink2); background: transparent; }
+    body.lite .beast-ctl > .beast-lite { color: #000; background: var(--b-org); }
+    @media (max-width: 820px) {
+      #totpModal.open { display: flex !important; flex-direction: column; align-items: stretch; justify-content: flex-start; gap: 16px; height: auto; min-height: 100dvh; padding-top: max(64px, calc(env(safe-area-inset-top, 0px) + 52px)); }
+      #totpModal .login-title { padding-top: 0; }
+      body:not(.in-app) #totpModal .login-title h1 { font-size: clamp(3.4rem, 23vw, 9rem); }
+      #totpModal .vitrine { flex: none; height: clamp(200px, 34vh, 340px); min-height: 0; }
+      #totpModal #loginModalCard, #totpModal #loginModalCard.lg { align-self: stretch; padding-top: 18px; }
+      #totpModal .login-meta { order: 9; padding-bottom: 8px; }
+      .vt-tag.r { display: none; }
+      .vt-credit { font-size: 0.5rem; top: 30px; bottom: auto; left: 10px; right: auto; }
+      #totpModal .login-meta { text-align: left; align-self: stretch; }
+    }
+    @media (max-height: 620px) and (min-width: 821px) { #totpModal.open { height: auto; min-height: 100dvh; } }
+    /* ---------- APP ---------- */
+    body.in-app #spiderCanvas, body.in-app #spider3d, body.in-app .spider-veil { display: none !important; }
+    body.in-app::before, body.in-app::after { display: none !important; }
+    body.in-app, body.in-app .shell { font-family: 'Inter', var(--display); color: var(--b-ink); }
+    .lg, body.in-app .lg, body.in-app .card.lg, body.in-app .tl-row, body.in-app .panel, body.in-app .kpi, body.in-app .hero, body.in-app .modal-card, .modal-card.lg {
+      background: var(--b-blk) !important; border: 1px solid var(--b-line) !important; box-shadow: none !important; backdrop-filter: none !important; -webkit-backdrop-filter: none !important; }
+    body.in-app .lg::before, body.in-app .lg::after, .modal-card.lg::before, .modal-card.lg::after { display: none !important; }
+    body.in-app .topbar.lg { background: transparent !important; border: 0 !important; border-bottom: 1px solid var(--b-line) !important; }
+    body.in-app .top-title h2 { font-family: 'Inter', var(--display); font-weight: 900; font-size: clamp(2rem, 4.4vw, 3.6rem); letter-spacing: -0.06em; line-height: 0.9; text-transform: uppercase; }
+    body.in-app .kicker, body.in-app .sec-title, body.in-app .kpi-top span, body.in-app .count, body.in-app th, body.in-app .pill, body.in-app .tag { font-family: var(--mono); letter-spacing: 0.16em; text-transform: uppercase; }
+    body.in-app .kicker { color: var(--b-org); font-size: 0.64rem; }
+    body.in-app h3, body.in-app .panel-head h3, body.in-app .hero h3, body.in-app .mod-head h3, body.in-app .modal-card h3 { font-family: 'Inter', var(--display); font-weight: 800; letter-spacing: -0.035em; }
+    body.in-app .hero h3 { font-size: clamp(1.8rem, 4vw, 3rem); font-weight: 900; letter-spacing: -0.055em; line-height: 0.95; }
+    body.in-app .hero h3 span { text-shadow: none; color: var(--b-org); }
+    body.in-app .kpi b, body.in-app .acc-bal { font-family: 'Inter', var(--display); font-weight: 800; letter-spacing: -0.045em; }
+    body.in-app .kpi b { font-size: clamp(1.25rem, 1.85vw, 2rem); }
+    body.in-app .kpi:hover, body.in-app .card.lg:hover { transform: none; border-color: #3a3a3a !important; }
+    body.in-app .dock.lg { background: var(--b-bg) !important; border: 0 !important; border-right: 1px solid var(--b-line) !important; }
+    body.in-app .dock-btn { border-radius: 0 !important; font-family: var(--mono); font-size: 0.56rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--b-ink3); }
+    body.in-app .dock-btn:hover { background: var(--b-blk) !important; color: #fff; }
+    body.in-app .dock-btn.active { background: var(--b-blk2) !important; color: #fff; box-shadow: inset 2px 0 0 var(--b-org) !important; }
+    body.in-app .dock-btn.active svg { filter: none; color: var(--b-org); }
+    body.in-app .btn { border-radius: 0 !important; box-shadow: none !important; }
+    body.in-app .btn-glass, body.in-app .v-btn { background: transparent !important; border: 1px solid var(--b-line2) !important; color: var(--b-ink); }
+    body.in-app .btn-glass:hover, body.in-app .v-btn:hover { border-color: var(--b-org) !important; color: #fff; }
+    body.in-app .btn-acc, body.in-app .btn-solid { background: var(--b-org) !important; border-color: var(--b-org) !important; color: #000 !important; font-weight: 700; }
+    body.in-app .segmented { border-radius: 0 !important; background: transparent; border: 1px solid var(--b-line2); padding: 0; gap: 0; }
+    body.in-app .chip { border-radius: 0 !important; font-family: var(--mono); font-size: 0.66rem; letter-spacing: 0.1em; text-transform: uppercase; }
+    body.in-app .chip.active { background: var(--b-org) !important; color: #000 !important; box-shadow: none !important; }
+    body.in-app input, body.in-app select, body.in-app textarea { border-radius: 0 !important; background: #0d0d0d; border-color: var(--b-line2); }
+    body.in-app input:focus, body.in-app select:focus, body.in-app textarea:focus { border-color: var(--b-org); box-shadow: 0 0 0 1px var(--b-org); }
+    body.in-app .top-search { border-radius: 0 !important; background: var(--b-blk) !important; border: 1px solid var(--b-line) !important; }
+    body.in-app .mod-ico, body.in-app .seal { background: var(--b-bg) !important; border: 1px solid var(--b-line2) !important; }
+    body.in-app table { border-collapse: collapse; }
+    body.in-app th { color: var(--b-ink3); font-size: 0.6rem; border-bottom: 1px solid var(--b-line2); }
+    body.in-app td { border-bottom: 1px solid var(--b-line); }
+    body.in-app .bar-fill, body.in-app .meter > *, body.in-app .s-track > * { box-shadow: none !important; }
+    /* módulos de otros hilos: cuentas, periodos, tendencias, herramientas de tabla */
+    body.in-app .acc-panel { background: transparent !important; border: 0 !important; padding-left: 0; padding-right: 0; }
+    body.in-app .acc-card { background: var(--b-blk) !important; border: 1px solid var(--b-line) !important; border-top: 3px solid var(--ac, var(--b-org)) !important; border-radius: 0 !important; box-shadow: none !important; }
+    body.in-app .acc-name { font-family: var(--mono); font-size: 0.64rem; letter-spacing: 0.18em; text-transform: uppercase; color: var(--b-ink2); }
+    body.in-app .acc-bal { font-size: clamp(1.4rem, 2.4vw, 2rem); color: var(--b-ink); }
+    body.in-app .acc-sub, body.in-app .acc-flow { font-family: var(--mono); font-size: 0.62rem; letter-spacing: 0.06em; color: var(--b-ink3); }
+    body.in-app .acc-edit, body.in-app .acc-cta { border-radius: 0 !important; }
+    body.in-app .acc-cta { border: 1px dashed var(--b-line2) !important; background: transparent !important; }
+    body.in-app .fin-period { border-radius: 0 !important; }
+    body.in-app .fin-stats > * { border-radius: 0 !important; background: var(--b-blk); border: 1px solid var(--b-line); }
+    body.in-app .trend, body.in-app .trend-row, body.in-app .trend-bars, body.in-app .trend-bars > * { border-radius: 0 !important; box-shadow: none !important; }
+    body.in-app .trend-row { border-bottom: 1px solid var(--b-line); }
+    body.in-app .tbl-tools, body.in-app .th-tools, body.in-app .td-tools { border-radius: 0 !important; }
+    body.in-app .tbl-tools button, body.in-app .th-tools button, body.in-app .td-tools button { border-radius: 0 !important; background: transparent; border: 1px solid var(--b-line2); }
+    /* vitrina de módulos en bento: cajas planas, cuadradas y oscuras */
+    .shell .toy { border-radius: 0 !important; background: var(--b-blk) !important; border: 1px solid var(--b-line) !important; box-shadow: none !important; backdrop-filter: none !important; -webkit-backdrop-filter: none !important; }
+    .shell .toy:hover, .shell .toy:focus-visible { transform: none; border-color: var(--mc) !important; }
+    .shell .toy-hang { display: none; }
+    .shell .toy-blister { border-radius: 0 !important; background: radial-gradient(80% 70% at 50% 40%, color-mix(in srgb, var(--mc) 16%, transparent), transparent 70%), var(--b-bg) !important; border: 1px solid var(--b-line) !important; }
+    .toy-blister::after { display: none; }
+    .shelf-head { font-family: 'Inter', var(--display); font-weight: 900; font-size: clamp(1.4rem, 2.6vw, 2rem); letter-spacing: -0.05em; text-transform: uppercase; }
+    .shelf-dot { border-radius: 0 !important; box-shadow: none; background: var(--b-org); }
+    .toy-label b { font-weight: 800; letter-spacing: -0.03em; }
+    .toy-top { font-family: var(--mono); }
+    .toast.lg, .toast { background: #f2f2f2 !important; color: #0a0a0a !important; border: 0 !important; border-left: 4px solid var(--b-org) !important; font-weight: 600; }
+    .toast::before { color: var(--b-org); }
+    @media (max-width: 820px) { body.in-app .dock.lg { border-right: 0 !important; border-top: 1px solid var(--b-line) !important; background: rgba(10, 10, 10, 0.97) !important; }
+      body.in-app .dock-btn.active { box-shadow: inset 0 2px 0 var(--b-org) !important; } body.in-app .top-title { flex: 1 1 0; min-width: 0; } body.in-app .top-title h2 { font-size: 1.25rem; letter-spacing: -0.05em; line-height: 1; } body.in-app .edit-toggle { padding: 0 9px !important; gap: 5px; } body.in-app .edit-toggle span { font-size: 0.56rem; letter-spacing: 0.04em; } body.in-app .top-actions { gap: 6px; } body.in-app .topbar.lg { background: var(--b-bg) !important; } body.in-app .hero .kicker { white-space: normal; } }
   </style>
 </head>
 <body class="locked-screen">
@@ -906,7 +1062,11 @@
 
 <!-- ============================== LOGIN ============================== -->
 <div id="totpModal" class="open">
-  <div class="login-title" aria-hidden="false"><span class="lt-kicker"><span class="px-mark"><svg viewBox="0 0 11 11" shape-rendering="crispEdges"><path fill="currentColor" d="M0 0h1v1h-1zM3 0h1v1h-1zM7 0h1v1h-1zM10 0h1v1h-1zM1 1h1v1h-1zM4 1h1v1h-1zM6 1h1v1h-1zM9 1h1v1h-1zM2 2h1v1h-1zM5 2h1v1h-1zM8 2h1v1h-1zM0 3h1v1h-1zM1 3h1v1h-1zM3 3h1v1h-1zM4 3h1v1h-1zM5 3h1v1h-1zM6 3h1v1h-1zM7 3h1v1h-1zM9 3h1v1h-1zM10 3h1v1h-1zM2 4h1v1h-1zM3 4h1v1h-1zM4 4h1v1h-1zM5 4h1v1h-1zM6 4h1v1h-1zM7 4h1v1h-1zM8 4h1v1h-1zM0 5h1v1h-1zM1 5h1v1h-1zM3 5h1v1h-1zM4 5h1v1h-1zM5 5h1v1h-1zM6 5h1v1h-1zM7 5h1v1h-1zM9 5h1v1h-1zM10 5h1v1h-1zM2 6h1v1h-1zM4 6h1v1h-1zM5 6h1v1h-1zM6 6h1v1h-1zM8 6h1v1h-1zM1 7h1v1h-1zM3 7h1v1h-1zM4 7h1v1h-1zM6 7h1v1h-1zM7 7h1v1h-1zM9 7h1v1h-1zM0 8h1v1h-1zM3 8h1v1h-1zM4 8h1v1h-1zM6 8h1v1h-1zM7 8h1v1h-1zM10 8h1v1h-1zM3 9h1v1h-1zM4 9h1v1h-1zM5 9h1v1h-1zM6 9h1v1h-1zM7 9h1v1h-1zM4 10h1v1h-1zM5 10h1v1h-1zM6 10h1v1h-1z"/><path fill="var(--brand,#ff4f12)" d="M4 2h1v1h-1zM6 2h1v1h-1zM5 7h1v1h-1zM5 8h1v1h-1z"/></svg></span>MDZ™ · KROKY</span><h1>SANCTUARY</h1></div>
+  <div class="login-title" aria-hidden="false"><span class="lt-kicker"><span class="px-mark"><svg viewBox="0 0 11 11" shape-rendering="crispEdges"><path fill="currentColor" d="M0 0h1v1h-1zM3 0h1v1h-1zM7 0h1v1h-1zM10 0h1v1h-1zM1 1h1v1h-1zM4 1h1v1h-1zM6 1h1v1h-1zM9 1h1v1h-1zM2 2h1v1h-1zM5 2h1v1h-1zM8 2h1v1h-1zM0 3h1v1h-1zM1 3h1v1h-1zM3 3h1v1h-1zM4 3h1v1h-1zM5 3h1v1h-1zM6 3h1v1h-1zM7 3h1v1h-1zM9 3h1v1h-1zM10 3h1v1h-1zM2 4h1v1h-1zM3 4h1v1h-1zM4 4h1v1h-1zM5 4h1v1h-1zM6 4h1v1h-1zM7 4h1v1h-1zM8 4h1v1h-1zM0 5h1v1h-1zM1 5h1v1h-1zM3 5h1v1h-1zM4 5h1v1h-1zM5 5h1v1h-1zM6 5h1v1h-1zM7 5h1v1h-1zM9 5h1v1h-1zM10 5h1v1h-1zM2 6h1v1h-1zM4 6h1v1h-1zM5 6h1v1h-1zM6 6h1v1h-1zM8 6h1v1h-1zM1 7h1v1h-1zM3 7h1v1h-1zM4 7h1v1h-1zM6 7h1v1h-1zM7 7h1v1h-1zM9 7h1v1h-1zM0 8h1v1h-1zM3 8h1v1h-1zM4 8h1v1h-1zM6 8h1v1h-1zM7 8h1v1h-1zM10 8h1v1h-1zM3 9h1v1h-1zM4 9h1v1h-1zM5 9h1v1h-1zM6 9h1v1h-1zM7 9h1v1h-1zM4 10h1v1h-1zM5 10h1v1h-1zM6 10h1v1h-1z"/><path fill="var(--brand,#ff4f12)" d="M4 2h1v1h-1zM6 2h1v1h-1zM5 7h1v1h-1zM5 8h1v1h-1z"/></svg></span>MDZ™ · KROKY</span><h1 aria-label="Sanctuary"><span class="l1">SANC</span><span class="l2">TUA<em>RY</em></span></h1></div>
+  <div class="vitrine" id="vitrine"><span class="vt-tag" id="vtTag" aria-hidden="true">ESPÉCIMEN 02 · SARCOSUCHUS</span><span class="vt-tag r" aria-hidden="true">3D · TIEMPO REAL</span>
+    <div class="vt-spec" role="group" aria-label="Espécimen del login"><button type="button" data-spec="arana" aria-pressed="false">01 ARAÑA</button><button type="button" data-spec="sarco" aria-pressed="true">02 SARCOSUCHUS</button></div>
+    <a class="vt-credit" id="vtCredit" href="https://sketchfab.com/3d-models/sarcosuchus-5bcc802472444070991c13a2781023db" target="_blank" rel="noopener noreferrer">Modelo “Sarcosuchus” · Pablo Medrano · CC BY 4.0</a></div>
+  <div class="login-meta" aria-hidden="true">MDZ™ · KROKY<br>LIMA, PE · AES-256<br>BÓVEDA PERSONAL CIFRADA</div>
   <div id="loginModalCard" class="lg">
     <div class="login-head">
       <div class="term-row"><span class="status-pill"><span class="status-dot"></span><span id="loginCloudText">Bóveda sellada</span></span><span class="term-id">ACCESO // 01</span></div>
@@ -938,7 +1098,7 @@
       <div id="totpErrorMsg" class="error-msg" role="alert"></div>
       <button type="submit" class="btn btn-solid btn-login" id="btnLogin">Entrar <span aria-hidden="true">→</span></button>
     </form>
-    <div class="login-foot"><span>Cifrado AES-256 en tu dispositivo</span><span>2FA · v6.1</span></div>
+    <div class="login-foot"><span>Cifrado AES-256 en tu dispositivo</span><span>2FA · v7.0</span></div>
   </div>
 </div>
 <div class="beast-ctl" id="beastCtl" role="group" aria-label="Criatura del login">
@@ -949,7 +1109,7 @@
   <button type="button" data-beast="auto" id="beastAuto" aria-label="Fijar esta criatura">❚❚</button>
   <button type="button" id="beastLite" class="beast-lite" aria-pressed="false" aria-label="Modo ligero" title="Activar modo ligero">⚡</button>
 </div>
-<div class="corner-tag ct-l" aria-hidden="true">MDZ™ // LIMA</div><div class="corner-tag ct-r" aria-hidden="true">v6.1 · AES-256</div>
+<div class="corner-tag ct-l" aria-hidden="true">MDZ™ // LIMA</div><div class="corner-tag ct-r" aria-hidden="true">v7.0 · AES-256</div>
 
 <div id="modal" class="modal-backdrop" role="dialog" aria-modal="true"><div class="modal-card lg" id="modalCard"></div></div>
 <div id="toast" class="toast lg" role="status"></div>
@@ -1639,7 +1799,7 @@
       if (!W) return;
       if (BEASTS[cur].id === "arana") {
         const st = { lite, mode, W, H, look, alarm, enterT, reduce: reduce.matches, onReady: () => draw(performance.now()) };
-        if (window.S3D && window.S3D.on(st)) { st.L = smoothLayout(); const tx = ptr.t ? Math.max(-1, Math.min(1, (ptr.x - st.L.sx) / (W * 0.5))) : Math.sin(now / 3300) * 0.4, ty = ptr.t ? Math.max(-1, Math.min(1, (ptr.y - st.L.sy) / (H * 0.5))) : Math.cos(now / 4300) * 0.3; look.x += (tx - look.x) * 0.04; look.y += (ty - look.y) * 0.04; window.S3D.frame(now, st); return; }
+        if (window.S3D && window.S3D.on(st)) { st.L = smoothLayout(); applyClip(st.L); const tx = ptr.t ? Math.max(-1, Math.min(1, (ptr.x - st.L.sx) / (W * 0.5))) : Math.sin(now / 3300) * 0.4, ty = ptr.t ? Math.max(-1, Math.min(1, (ptr.y - st.L.sy) / (H * 0.5))) : Math.cos(now / 4300) * 0.3; look.x += (tx - look.x) * 0.04; look.y += (ty - look.y) * 0.04; window.S3D.frame(now, st); return; }
         drawSmooth(now); return;
       }
       const t = now / 1000, beast = BEASTS[cur], p = Math.min(1, (t - fadeT) / FADE_S);
@@ -1776,6 +1936,15 @@
     function smoothLayout() {
       const small = mode === "app", wide = W >= 980;
       let S, sx, sy;
+      const vt = !small && document.getElementById("vitrine");
+      if (vt && vt.getClientRects().length) { // v7: la araña vive dentro de la vitrina del login
+        const r = vt.getBoundingClientRect();
+        if (r.width > 60 && r.height > 60) {
+          S = Math.min(r.width * 0.92 / (2 * SEXT[2]), r.height * 0.84 / (SEXT[1] - SEXT[0]));
+          sx = r.left + r.width / 2; sy = r.top + (r.height - (SEXT[1] - SEXT[0]) * S) / 2 - SEXT[0] * S;
+          return { S, sx, sy, small, clip: r };
+        }
+      }
       if (small) { S = Math.min(W, H) * 0.13; sx = W - S * 1.6; sy = H - S * 1.5; }
       else if (wide) { S = Math.min(W * 0.17, H * 0.27); sx = W * 0.31; sy = H * 0.56; }
       else { const [z0, z1] = mobileZone(performance.now()), zh = z1 - z0; S = Math.min(W * 0.92 / (2 * SEXT[2]), zh / (SEXT[1] - SEXT[0])); sx = W * 0.5; sy = z0 + (zh - (SEXT[1] - SEXT[0]) * S) / 2 - SEXT[0] * S; }
@@ -1839,8 +2008,14 @@
       const g = c.createLinearGradient(p[0] - r, p[1] - r, p[0] + r, p[1] + r); g.addColorStop(0, "#e2e6ea"); g.addColorStop(0.5, "#5d636b"); g.addColorStop(1, "#111316");
       c.fillStyle = g; c.beginPath(); c.moveTo(p[0], p[1] - r * 1.2); c.lineTo(p[0] + r, p[1]); c.lineTo(p[0], p[1] + r * 1.2); c.lineTo(p[0] - r, p[1]); c.closePath(); c.fill();
     }
+    let clipStr = "";
+    function applyClip(L) { // recorta los lienzos a la vitrina
+      const r = L.clip, v = r ? `inset(${Math.max(0, r.top)}px ${Math.max(0, W - r.right)}px ${Math.max(0, H - r.bottom)}px ${Math.max(0, r.left)}px)` : "none";
+      const c3 = document.getElementById("spider3d"); if (v === clipStr && (!c3 || c3.dataset.clip === v)) return;
+      clipStr = v; cv.style.clipPath = v; if (c3) { c3.style.clipPath = v; c3.dataset.clip = v; }
+    }
     function drawSmooth(now) {
-      const t = now / 1000, L = smoothLayout(), c = ctx, glow = !lite;
+      const t = now / 1000, L = smoothLayout(), c = ctx, glow = !lite; applyClip(L);
       let { S, sx, sy } = L;
       if (introT < 0) introT = t;
       const intro = reduce.matches || L.small ? 1 : Math.min(1, (t - introT) / 1.8), ease = 1 - Math.pow(1 - intro, 3);
@@ -2511,29 +2686,107 @@
     const fin = modById("finanzas"), f = fin && fin.fields.find(x => x.key === "cuenta");
     return (f && Array.isArray(f.options)) ? f.options : [];
   }
+  const ACC_COLORS = ["#4f8cff", "#3dffb0", "#ffc35a", "#b58cff", "#ff5a6e", "#4fe8ff", "#ff9a3d", "#9aa4b2"];
+  function accMeta() { const fin = modById("finanzas"); return (fin && fin.accounts) || {}; }
+  function accColor(k) { const i = finAccounts().indexOf(k); return i < 0 ? "#9aa4b2" : ACC_COLORS[i % ACC_COLORS.length]; }
   function accountStats() {
-    const acc = {}, ym = S.finMonth;
-    const get = k => acc[k] || (acc[k] = { bal: 0, inc: 0, out: 0, n: 0 });
+    const acc = {}, ym = S.finMonth, meta = accMeta();
+    const get = k => { if (!acc[k]) { const mm = meta[k] || {}; const ini = Number(mm.inicial) || 0; acc[k] = { bal: ini, ini, desde: mm.desde || "", set: mm.inicial !== undefined && mm.inicial !== "", inc: 0, out: 0, tin: 0, tout: 0, n: 0 }; } return acc[k]; };
     finAccounts().forEach(get);
+    const counts = (k, f) => { const a = get(k); return !a.desde || String(f || "") >= a.desde; };
     itemsOf("finanzas").forEach(it => {
       const d = it.data, v = Math.abs(Number(d.monto) || 0); if (!v) return;
-      const src = d.cuenta || "Sin cuenta", mon = inMonth(d.fecha, ym);
+      const src = d.cuenta || "Sin cuenta", per = inMonth(d.fecha, ym);
       if (d.tipo === "Transferencia") {
-        const a = get(src); a.bal -= v; if (mon) a.n++;
-        if (d.cuenta_destino) { const b = get(d.cuenta_destino); b.bal += v; if (mon) b.n++; }
+        const a = get(src); if (counts(src, d.fecha)) a.bal -= v; if (per) { a.tout += v; a.n++; }
+        if (d.cuenta_destino) { const b = get(d.cuenta_destino); if (counts(d.cuenta_destino, d.fecha)) b.bal += v; if (per) { b.tin += v; b.n++; } }
         return;
       }
-      const a = get(src);
-      if (d.tipo === "Ingreso") { a.bal += v; if (mon) { a.inc += v; a.n++; } } else { a.bal -= v; if (mon) { a.out += v; a.n++; } }
+      const a = get(src), ok = counts(src, d.fecha);
+      if (d.tipo === "Ingreso") { if (ok) a.bal += v; if (per) { a.inc += v; a.n++; } } else { if (ok) a.bal -= v; if (per) { a.out += v; a.n++; } }
     });
     return acc;
   }
   function accountsHTML() {
-    const st = accountStats(), sel = (S.filters.finanzas || {}).cuenta || "";
+    const st = accountStats(), sel = (S.filters.finanzas || {}).cuenta || "", ed = canTouch();
     const keys = Object.keys(st).filter(k => k !== "Sin cuenta" || st[k].n || st[k].bal);
-    return `<section class="panel lg"><div class="panel-head"><div><h3>Cuentas</h3><p>Saldo acumulado de cada cuenta y movimientos de ${escapeHtml(monthLabel(S.finMonth))}. Toca una para filtrar.</p></div>${sel ? `<button type="button" class="btn btn-glass btn-sm" data-act="fin-acc" data-val="">Ver todas</button>` : ""}</div>
-      <div class="acc-grid">${keys.map(k => { const a = st[k]; return `<button type="button" class="acc-tile ${sel === k ? "active" : ""}" data-act="fin-acc" data-val="${escapeAttr(k)}"><small>${escapeHtml(k)}</small><b class="${a.bal < 0 ? "neg" : ""}">${escapeHtml(money(a.bal))}</b><span>${isMonthPeriod(S.finMonth) ? "Mes" : "Periodo"}: +${escapeHtml(money(a.inc))} · −${escapeHtml(money(a.out))}</span></button>`; }).join("")}</div>
-      <p class="hint-text" style="margin-top:8px;">Para que el saldo sea real, registra una vez un <b>Ingreso</b> “Saldo inicial” en cada cuenta. Entre tus cuentas usa el tipo <b>Transferencia</b> (no cuenta como gasto). Puedes renombrar o agregar cuentas en Personalizar → “Cuenta / banco”.</p></section>`;
+    const total = keys.filter(k => k !== "Sin cuenta").reduce((s, k) => s + st[k].bal, 0);
+    const per = isMonthPeriod(S.finMonth) ? "el mes" : S.finMonth === "all" ? "todo" : S.finMonth;
+    const card = k => {
+      const a = st[k], c = k === "Sin cuenta" ? "#9aa4b2" : accColor(k);
+      const sub = a.set ? `Inicial ${money(a.ini)}${a.desde ? ` · desde ${fmtDate(parseDateVal("date", a.desde))}` : ""}` : (k === "Sin cuenta" ? "Movimientos sin cuenta asignada" : "");
+      return `<div class="acc-card ${sel === k ? "active" : ""}" style="--ac:${c}" data-act="fin-acc" data-val="${escapeAttr(k)}" role="button" tabindex="0" title="Toca para ver sus movimientos">
+        <div class="acc-top"><span class="acc-name">${escapeHtml(k)}</span>${ed && k !== "Sin cuenta" ? `<button type="button" class="acc-edit" data-act="acc-edit" data-val="${escapeAttr(k)}" title="Saldo inicial y ajustes"><svg><use href="#i-edit"/></svg></button>` : ""}</div>
+        <span class="acc-bal ${a.bal < 0 ? "neg" : ""}">${escapeHtml(money(a.bal))}</span>
+        ${sub ? `<span class="acc-sub">${escapeHtml(sub)}</span>` : (ed ? `<span class="acc-cta" data-act="acc-edit" data-val="${escapeAttr(k)}">+ Poner saldo inicial</span>` : `<span class="acc-sub">Sin saldo inicial</span>`)}
+        <span class="acc-flow"><span class="in">+${escapeHtml(money(a.inc + a.tin))}</span><span class="out">−${escapeHtml(money(a.out + a.tout))}</span>${a.tin || a.tout ? `<span class="tr">⇄ ${escapeHtml(money(a.tin + a.tout))}</span>` : ""}</span>
+      </div>`;
+    };
+    return `<section class="panel lg acc-panel"><div class="panel-head"><div><h3>Mis cuentas</h3><p>Disponible hoy <b>${escapeHtml(money(total))}</b> · entradas y salidas de ${escapeHtml(per)}</p></div>
+      <span class="row-tools">${sel ? `<button type="button" class="btn btn-glass btn-sm" data-act="fin-acc" data-val="">Ver todas</button>` : ""}${ed ? `<button type="button" class="btn btn-glass btn-sm" data-act="acc-new"><svg class="i"><use href="#i-plus"/></svg>Nueva cuenta</button><button type="button" class="btn btn-acc btn-sm" data-act="fin-move">⇄ Mover dinero</button>` : ""}</span></div>
+      <div class="acc-grid">${keys.map(card).join("")}</div>
+      ${!ed && keys.some(k => k !== "Sin cuenta" && !st[k].set) ? `<p class="hint-text" style="margin-top:8px;">Pulsa <b>Editar</b> arriba para poner el saldo inicial de cada cuenta y mover dinero entre ellas.</p>` : ""}</section>`;
+  }
+  function accFieldOpts(fn) { const fin = modById("finanzas"); if (!fin) return; ["cuenta", "cuenta_destino"].forEach(k => { const f = fin.fields.find(x => x.key === k); if (f) f.options = fn(f.options || []); }); }
+  function openAccEdit(name) {
+    const isNew = !name, mm = isNew ? {} : (accMeta()[name] || {}), used = name ? itemsOf("finanzas").filter(it => it.data.cuenta === name || it.data.cuenta_destino === name).length : 0;
+    modalCtx = { type: "acc", name };
+    openModal(`<h3>${isNew ? "Nueva cuenta" : escapeHtml(name)}</h3><p>${isNew ? "Agrega un banco, billetera o caja." : "Escribe cuánto tienes en esta cuenta y desde qué fecha. Solo se suman los movimientos desde ese día."}</p>
+      <form id="accForm" class="form-grid" autocomplete="off">
+        ${isNew ? `<div class="field span2"><label>Nombre</label><input type="text" name="name" required maxlength="32" placeholder="Ej.: Scotiabank (viajes)" /></div>` : ""}
+        <div class="field"><label>Saldo que tienes (S/)</label><input type="number" name="inicial" step="0.01" inputmode="decimal" value="${escapeAttr(mm.inicial ?? "")}" placeholder="0.00" /></div>
+        <div class="field"><label>A la fecha</label><input type="date" name="desde" value="${escapeAttr(mm.desde || todayISO())}" /></div>
+        <div id="accErr" class="error-msg span2" role="alert"></div>
+      </form>
+      <div class="modal-actions">${!isNew ? `<button type="button" class="btn btn-danger btn-sm" data-act="acc-del" data-val="${escapeAttr(name)}" ${used ? `disabled title="Tiene ${used} movimiento(s)"` : ""}>Quitar cuenta</button>` : ""}<span class="spacer"></span>
+        <button type="button" class="btn btn-glass btn-sm" data-act="close-modal">Cancelar</button><button type="submit" form="accForm" class="btn btn-acc btn-sm">Guardar</button></div>`, "sm");
+  }
+  async function submitAccForm(f) {
+    const fin = modById("finanzas"), err = $("accErr"); if (!fin) return;
+    let name = modalCtx.name;
+    if (!name) {
+      name = f.elements.name.value.trim();
+      if (!name) { err.textContent = "Ponle un nombre."; return; }
+      if (finAccounts().some(o => fold(o) === fold(name))) { err.textContent = "Ya existe una cuenta con ese nombre."; return; }
+      accFieldOpts(o => [...o.filter(x => x !== "Otra"), name, ...(o.includes("Otra") ? ["Otra"] : [])]);
+    }
+    const raw = f.elements.inicial.value.trim(), ini = raw === "" ? "" : Number(raw);
+    if (raw !== "" && !isFinite(ini)) { err.textContent = "Monto no válido."; return; }
+    fin.accounts = { ...(fin.accounts || {}) };
+    if (raw === "") delete fin.accounts[name]; else fin.accounts[name] = { inicial: ini, desde: f.elements.desde.value || todayISO() };
+    if (await saveModules()) { closeModal(); render(); showToast("Cuenta guardada."); }
+  }
+  async function deleteAccount(name) {
+    const fin = modById("finanzas"); if (!fin) return;
+    if (itemsOf("finanzas").some(it => it.data.cuenta === name || it.data.cuenta_destino === name)) { showToast("Esa cuenta tiene movimientos; no se puede quitar."); return; }
+    accFieldOpts(o => o.filter(x => x !== name));
+    if (fin.accounts) { fin.accounts = { ...fin.accounts }; delete fin.accounts[name]; }
+    if (await saveModules()) { closeModal(); render(); showToast("Cuenta quitada."); }
+  }
+  function openMoveMoney(from) {
+    const st = accountStats(), accs = finAccounts();
+    if (accs.length < 2) { showToast("Necesitas al menos dos cuentas."); return; }
+    const opt = sel => accs.map(a => `<option value="${escapeAttr(a)}" ${a === sel ? "selected" : ""}>${escapeHtml(a)} · ${escapeHtml(money((st[a] || {}).bal || 0))}</option>`).join("");
+    modalCtx = { type: "move" };
+    openModal(`<h3>⇄ Mover dinero</h3><p>Pasa dinero entre tus cuentas. No cuenta como gasto ni como ingreso.</p>
+      <form id="moveForm" class="form-grid" autocomplete="off">
+        <div class="field"><label>Sale de</label><select name="from">${opt(from || accs[0])}</select></div>
+        <div class="field"><label>Entra a</label><select name="to">${opt(accs.find(a => a !== (from || accs[0])))}</select></div>
+        <div class="field"><label>Monto (S/)</label><input type="number" name="monto" step="0.01" min="0.01" inputmode="decimal" required placeholder="0.00" /></div>
+        <div class="field"><label>Fecha</label><input type="date" name="fecha" value="${todayISO()}" /></div>
+        <div class="field span2"><label>Nota (opcional)</label><input type="text" name="nota" maxlength="80" placeholder="Ej.: ahorro del mes" /></div>
+        <div id="moveErr" class="error-msg span2" role="alert"></div>
+      </form>
+      <div class="modal-actions"><span class="spacer"></span><button type="button" class="btn btn-glass btn-sm" data-act="close-modal">Cancelar</button><button type="submit" form="moveForm" class="btn btn-acc btn-sm">Mover</button></div>`, "sm");
+  }
+  async function submitMoveForm(f) {
+    const err = $("moveErr"), from = f.elements.from.value, to = f.elements.to.value, monto = Number(f.elements.monto.value);
+    if (from === to) { err.textContent = "Elige dos cuentas distintas."; return; }
+    if (!(monto > 0)) { err.textContent = "Escribe un monto mayor a 0."; return; }
+    const nota = f.elements.nota.value.trim();
+    err.textContent = "Cifrando y guardando…";
+    const ok = await saveItem("finanzas", null, { concepto: nota || `${from.split(" (")[0]} → ${to.split(" (")[0]}`, tipo: "Transferencia", monto, cuenta: from, cuenta_destino: to, fecha: f.elements.fecha.value || todayISO() });
+    if (ok) { closeModal(); render(); showToast(`Movido ${money(monto)} de ${from} a ${to}.`); } else err.textContent = "No se pudo guardar.";
   }
 
   async function saveModules() {
@@ -3377,7 +3630,7 @@
   // =========================================================================
   const eyeSvg = `<svg viewBox="0 0 11 11" shape-rendering="crispEdges"><path fill="currentColor" d="M0 0h1v1h-1zM3 0h1v1h-1zM7 0h1v1h-1zM10 0h1v1h-1zM1 1h1v1h-1zM4 1h1v1h-1zM6 1h1v1h-1zM9 1h1v1h-1zM2 2h1v1h-1zM5 2h1v1h-1zM8 2h1v1h-1zM0 3h1v1h-1zM1 3h1v1h-1zM3 3h1v1h-1zM4 3h1v1h-1zM5 3h1v1h-1zM6 3h1v1h-1zM7 3h1v1h-1zM9 3h1v1h-1zM10 3h1v1h-1zM2 4h1v1h-1zM3 4h1v1h-1zM4 4h1v1h-1zM5 4h1v1h-1zM6 4h1v1h-1zM7 4h1v1h-1zM8 4h1v1h-1zM0 5h1v1h-1zM1 5h1v1h-1zM3 5h1v1h-1zM4 5h1v1h-1zM5 5h1v1h-1zM6 5h1v1h-1zM7 5h1v1h-1zM9 5h1v1h-1zM10 5h1v1h-1zM2 6h1v1h-1zM4 6h1v1h-1zM5 6h1v1h-1zM6 6h1v1h-1zM8 6h1v1h-1zM1 7h1v1h-1zM3 7h1v1h-1zM4 7h1v1h-1zM6 7h1v1h-1zM7 7h1v1h-1zM9 7h1v1h-1zM0 8h1v1h-1zM3 8h1v1h-1zM4 8h1v1h-1zM6 8h1v1h-1zM7 8h1v1h-1zM10 8h1v1h-1zM3 9h1v1h-1zM4 9h1v1h-1zM5 9h1v1h-1zM6 9h1v1h-1zM7 9h1v1h-1zM4 10h1v1h-1zM5 10h1v1h-1zM6 10h1v1h-1z"/><path fill="var(--brand,#ff4f12)" d="M4 2h1v1h-1zM6 2h1v1h-1zM5 7h1v1h-1zM5 8h1v1h-1z"/></svg>`; // marca: araña pixelada
   const ROLE_TXT = () => S.role === "dev" ? "DEV · EDICIÓN" : "SOLO LECTURA";
-  if (!S.finMonth) { const d = new Date(); S.finMonth = `${d.getFullYear()}-${pad(d.getMonth() + 1)}`; }
+  if (!S.finMonth) { const d = new Date(); S.finMonth = String(d.getFullYear()); } // Finanzas abre por año
   const monthLabel = ym => { if (ym === "all") return "todo el historial"; if (String(ym).length === 4) return `año ${ym}`; const [y, m] = ym.split("-").map(Number); return new Date(y, m - 1, 1).toLocaleDateString("es-PE", { month: "long", year: "numeric" }); };
   const inMonth = (iso, ym) => ym === "all" ? !!iso : String(ym).length === 4 ? String(iso || "").slice(0, 4) === ym : String(iso || "").slice(0, 7) === ym;
   const isMonthPeriod = ym => String(ym).length === 7;
@@ -3526,7 +3779,7 @@
     const pk = pkFor(S.email);
     const mods = enabledModules().map(m => m.id);
     const k = [];
-    if (mods.includes("finanzas")) { const t = finTotals(S.finMonth); k.push(kpi("Balance del mes", money(t.bal), `Ingresos ${money(t.inc)} · Gastos ${money(t.out)}`, "i-wallet", { route: "finanzas", cls: t.bal >= 0 ? "pos" : "neg", mc: modById("finanzas").color })); }
+    if (mods.includes("finanzas")) { const t = finTotals(S.finMonth); k.push(kpi(isMonthPeriod(S.finMonth) ? "Balance del mes" : S.finMonth === "all" ? "Balance total" : `Balance ${S.finMonth}`, money(t.bal), `Ingresos ${money(t.inc)} · Gastos ${money(t.out)}`, "i-wallet", { route: "finanzas", cls: t.bal >= 0 ? "pos" : "neg", mc: modById("finanzas").color })); }
     const week = dueEntries(7); k.push(kpi("Próximos 7 días", String(week.length), week[0] ? `${titleOf(week[0].m, week[0].it)} · ${relInfo(week[0].d, week[0].f.type).text}` : "Nada urgente", "i-calendar", { route: mods.includes("agenda") ? "agenda" : null, mc: "#4fe8ff" }));
     if (mods.includes("coche")) { const m = modById("coche"); const pend = itemsOf("coche").filter(i => !isDone(m, i)); const debt = pend.reduce((a, i) => a + (Number(i.data.monto) || 0), 0); k.push(kpi("Vehículo por pagar", money(debt), `${pend.length} pendiente(s)`, "i-car", { route: "coche", cls: debt ? "neg" : "", mc: m.color })); }
     if (mods.includes("vault")) { const v = vaultStats(); k.push(kpi("Bóveda", `${v.total} accesos`, `${v.weak} débiles · ${v.reused} repetidas`, "i-key", { route: "vault", mc: modById("vault").color })); }
@@ -4305,6 +4558,10 @@
       case "mods-restore": await restoreRemovedMods(); break;
       case "mhist": await openModulesHistory(); break;
       case "mhist-restore": await restoreModulesHistory(Number(el.dataset.i)); break;
+      case "acc-edit": e.stopPropagation(); if (canTouch()) openAccEdit(el.dataset.val); break;
+      case "acc-new": if (canTouch()) openAccEdit(null); break;
+      case "acc-del": await deleteAccount(el.dataset.val); break;
+      case "fin-move": if (canTouch()) openMoveMoney((S.filters.finanzas || {}).cuenta || ""); break;
       case "fin-acc": { const f = (S.filters.finanzas ||= { q: "", chip: "ALL" }); f.cuenta = el.dataset.val || ""; render(); break; }
       case "fe-delete-module-old": {
         const d = modalCtx.draft, n = itemsOf(d.id).length;
@@ -4377,6 +4634,8 @@
       return;
     }
     if (f.id === "addColForm") { e.preventDefault(); return submitAddColumn(f); }
+    if (f.id === "accForm") { e.preventDefault(); return submitAccForm(f); }
+    if (f.id === "moveForm") { e.preventDefault(); return submitMoveForm(f); }
     if (f.id === "passForm") {
       e.preventDefault(); const err = $("passErr"), n1 = f.elements.n1.value, n2 = f.elements.n2.value;
       if (n1.length < 10) { err.textContent = "La nueva contraseña necesita 10 caracteres o más."; return; }
@@ -4490,7 +4749,7 @@
   // =========================================================================
   window.S3D = (() => {
     const URL3 = "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.min.js";
-    let T = null, state = "idle", renderer, scene, camera, rig, body, legs = [], accentMats = [], glowSprites = [], dust, beams = [], cv3, W3 = 0, H3 = 0, introT = -1, lastT = 0;
+    let T = null, GLTFL = null, sarco = null, sarcoState = "idle", web = null, thread = null, spec = (typeof prefs !== "undefined" && prefs.spec) || "sarco", state = "idle", renderer, scene, camera, rig, body, legs = [], accentMats = [], glowSprites = [], dust, beams = [], cv3, W3 = 0, H3 = 0, introT = -1, lastT = 0;
     const LEGS = [ // patas del lado derecho: base, rodilla, tobillo, punta (x, y, z)
       [[0.12, 0.28, 0.02], [0.5, 0.86, 0.5], [0.8, 1.02, 0.28], [0.98, 1.24, -0.2]],
       [[0.17, 0.2, 0.02], [0.78, 0.56, 0.55], [1.14, 0.56, 0.3], [1.42, 0.46, -0.2]],
@@ -4566,12 +4825,12 @@
       });
       // hilo y telaraña detrás de la araña
       const th = new T.BufferGeometry(); th.setAttribute("position", new T.Float32BufferAttribute([0, 0.5, 0, 0, 30, 0], 3));
-      rig.add(new T.Line(th, new T.LineBasicMaterial({ color: 0xe8edf2, transparent: true, opacity: 0.5 })));
+      thread = new T.Line(th, new T.LineBasicMaterial({ color: 0xe8edf2, transparent: true, opacity: 0.5 })); rig.add(thread);
       const wp = [], cz = -0.22;
       for (let k = 0; k < 14; k++) { const a = k / 14 * 6.283; wp.push(0, 0, cz, Math.cos(a) * 9, Math.sin(a) * 9, cz); }
       for (let r = 0.5; r < 8; r *= 1.3) for (let k = 0; k < 14; k++) { const a0 = k / 14 * 6.283, a1 = (k + 1) / 14 * 6.283; wp.push(Math.cos(a0) * r, Math.sin(a0) * r, cz, Math.cos(a1) * r * 1.02, Math.sin(a1) * r * 1.02, cz); }
       const wgeo = new T.BufferGeometry(); wgeo.setAttribute("position", new T.Float32BufferAttribute(wp, 3));
-      const web = new T.LineSegments(wgeo, new T.LineBasicMaterial({ color: 0xd8e0e8, transparent: true, opacity: 0.13 })); web.position.set(0, -0.1, 0); scene.add(web);
+      web = new T.LineSegments(wgeo, new T.LineBasicMaterial({ color: 0xd8e0e8, transparent: true, opacity: 0.13 })); web.position.set(0, -0.1, 0); scene.add(web);
       // luces
       scene.add(new T.HemisphereLight(0x8ea2b6, 0x050505, 0.12));
       const key = new T.SpotLight(0xe4edf6, 320, 40, 0.3, 0.8, 1.6); key.position.set(-5, 8, 7); key.target.position.set(0, 0, 0); scene.add(key, key.target);
@@ -4589,6 +4848,18 @@
       const dg = new T.BufferGeometry(); dg.setAttribute("position", new T.BufferAttribute(dp, 3));
       dust = new T.Points(dg, new T.PointsMaterial({ size: 0.025, map: glowT, color: 0xd6e0ea, transparent: true, opacity: 0.55, blending: T.AdditiveBlending, depthWrite: false }));
       scene.add(dust);
+    }
+    function loadSarco(onReady) { // modelo real (glTF) de Sketchfab: Sarcosuchus de Pablo Medrano, CC BY 4.0
+      if (sarcoState !== "idle") return; sarcoState = "loading";
+      import("https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/loaders/GLTFLoader.js").then(m => {
+        new m.GLTFLoader().load("sarcosuchus.glb", g => {
+          const o = g.scene, box = new T.Box3().setFromObject(o), size = box.getSize(new T.Vector3()), c = box.getCenter(new T.Vector3());
+          o.position.sub(c); const k = 4.3 / Math.max(size.x, size.z, size.y * 1.6);
+          sarco = new T.Group(); const pivot = new T.Group(); pivot.add(o); pivot.scale.setScalar(k); sarco.add(pivot);
+          o.traverse(n => { if (n.isMesh && n.material) { n.material.envMapIntensity = 1.1; if (n.material.roughness !== undefined) n.material.roughness = Math.min(1, (n.material.roughness || 0.6) * 0.9); } });
+          scene.add(sarco); sarcoState = "ready"; onReady && onReady();
+        }, undefined, () => { sarcoState = "failed"; });
+      }).catch(() => { sarcoState = "failed"; });
     }
     const _a = () => new T.Vector3(), up = () => new T.Vector3(0, 1, 0), zA = () => new T.Vector3(0, 0, 1);
     function place(m, a, b, extra) { // coloca un cilindro de altura 1 entre a y b
@@ -4621,6 +4892,14 @@
       if (st.enterT) y += Math.pow(Math.min(1, (t - st.enterT) / 0.8), 2) * 6;
       rig.position.set(st.alarm ? Math.sin(t * 55) * 0.02 : 0, y, 0);
       body.scale.setScalar(1 + Math.sin(t * 1.4) * 0.008);
+      const showSarco = spec === "sarco" && sarcoState !== "failed";
+      if (showSarco && sarcoState === "idle") loadSarco(st.onReady);
+      const sOn = showSarco && sarco;
+      rig.visible = !showSarco; if (web) web.visible = !showSarco;
+      if (sarco) {
+        sarco.visible = !!sOn;
+        if (sOn) { sarco.rotation.set(0.32 - st.look.y * 0.15, -0.75 + st.look.x * 0.6 + Math.sin(t * 0.25) * 0.15, 0); sarco.position.set(0, -0.15 + Math.sin(t * 0.8) * 0.02 + (1 - ease) * -0.6 + (st.enterT ? Math.pow(Math.min(1, (t - st.enterT) / 0.8), 2) * 6 : 0), 0); const cl = st.L.clip, fit = cl ? Math.min(1, (cl.width / S) * 0.86 / 4.3, (cl.height / S) * 1.5 / 4.3) : 1; const sc = (0.85 + 0.15 * ease) * fit; sarco.scale.setScalar(sc); }
+      }
       legPose(t, st.alarm);
       const pulse = 0.6 + 0.4 * Math.sin(t * 2), col = st.alarm ? 0xff2a2a : 0xff3d00;
       for (const m of accentMats) { m.emissive.setHex(col); m.color.setHex(col); m.emissiveIntensity = 0.9 + pulse * 0.8; }
@@ -4632,13 +4911,18 @@
     }
     return {
       on(st) {
-        if (st.lite || st.mode !== "login" || state === "failed") { if (cv3) cv3.style.display = "none"; return false; }
+        const bc = document.body.classList;
+        if (st.lite || st.mode !== "login" || state === "failed") { if (cv3) cv3.style.display = "none"; bc.remove("s3d"); return false; }
         if (state === "idle") { state = "loading"; import(URL3).then(m => { try { build(m); state = "ready"; st.onReady && st.onReady(); } catch (e) { state = "failed"; console.warn("3D no disponible", e); } }).catch(() => { state = "failed"; }); }
-        if (state !== "ready") return false;
+        if (state !== "ready") { bc.remove("s3d"); return false; }
+        bc.add("s3d"); bc.toggle("sarco-loading", spec === "sarco" && sarcoState === "loading"); bc.toggle("sarco-failed", sarcoState === "failed");
         cv3.style.display = ""; return true;
       },
       frame,
-      ready: () => state === "ready"
+      ready: () => state === "ready",
+      sarcoReady: () => sarcoState === "ready",
+      spec: () => spec,
+      setSpec(v) { spec = v; try { prefs.spec = v; savePrefs(); } catch {} }
     };
   })();
 
@@ -4695,6 +4979,24 @@
     el.hidden = !show; el.innerHTML = show ? shelfHTML() : "";
   }
   render = (orig => function () { const r = orig.apply(this, arguments); try { renderShelf(); } catch (e) { console.warn(e); } return r; })(render);
+
+  // v7.0 · selector de espécimen en la vitrina del login (araña procedimental / Sarcosuchus real)
+  function syncSpec() {
+    const bc = document.body.classList, want = (window.S3D && window.S3D.spec()) || "sarco";
+    const cur = bc.contains("s3d") && !bc.contains("sarco-failed") ? want : "arana";
+    document.querySelectorAll("[data-spec]").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.spec === want)));
+    const r = document.querySelector(".vt-tag.r"); if (r) r.textContent = bc.contains("s3d") ? "3D · TIEMPO REAL" : "VECTOR · MODO LIGERO";
+    const tag = document.getElementById("vtTag"); if (tag) tag.textContent = cur === "sarco" ? "ESPÉCIMEN 02 · SARCOSUCHUS" : "ESPÉCIMEN 01 · ARACHNE";
+    if (bc.contains("spec-sarco") !== (cur === "sarco")) bc.toggle("spec-sarco", cur === "sarco");
+    const sub = document.getElementById("loginSub"), A = "La araña vigila la puerta. Identifícate para entrar.", B = "El sarcosuchus vigila la puerta. Identifícate para entrar.";
+    if (sub && (sub.textContent === A || sub.textContent === B)) sub.textContent = cur === "sarco" ? B : A;
+  }
+  document.addEventListener("click", e => {
+    const b = e.target.closest && e.target.closest("[data-spec]"); if (!b || !window.S3D) return;
+    window.S3D.setSpec(b.dataset.spec); syncSpec();
+  });
+  syncSpec();
+  try { new MutationObserver(syncSpec).observe(document.body, { attributes: true, attributeFilter: ["class"] }); } catch {}
 
 </script>
 </body>
