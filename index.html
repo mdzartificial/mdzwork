@@ -378,6 +378,36 @@
     .fe-row input, .fe-row select { padding: 9px 10px; font-size: 0.82rem; }
     .fe-btns { display: inline-flex; gap: 4px; }
     /* MDZ_PATCH_V59 tabla editable */
+    /* MDZ_PATCH_V60B cuentas */
+    /* MDZ_PATCH_V61B periodo */
+    .fin-period { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+    .trend { display: flex; flex-direction: column; gap: 8px; }
+    .trend-row { display: grid; grid-template-columns: 74px minmax(0, 1fr) 104px; gap: 10px; align-items: center; font-size: 0.76rem; }
+    .trend-row > span:first-child { color: var(--ink-2); text-transform: capitalize; white-space: nowrap; }
+    .trend-row > span:last-child { text-align: right; font-family: var(--mono); font-variant-numeric: tabular-nums; }
+    .trend-row button { all: unset; cursor: pointer; }
+    .trend-bars { display: flex; flex-direction: column; gap: 3px; }
+    .trend-bars i { display: block; height: 7px; }
+    .trend-bars i.in { background: var(--ok, #3dffb0); }
+    .trend-bars i.out { background: var(--acc); }
+    .trend-legend { display: flex; gap: 14px; font-size: 0.7rem; color: var(--ink-3); margin-bottom: 8px; }
+    .trend-legend i { display: inline-block; width: 10px; height: 10px; margin-right: 5px; vertical-align: -1px; }
+    .neg-t { color: var(--bad, #ff5a5a); }
+    .fin-stats { display: grid; grid-template-columns: repeat(auto-fill, minmax(160px, 1fr)); gap: 10px; margin-bottom: 14px; }
+    .fin-stats div { border: 1px solid var(--line-2, rgba(255,255,255,.15)); padding: 10px 12px; background: #0b0b0b; }
+    .fin-stats small { display: block; font-family: var(--mono); font-size: 0.6rem; letter-spacing: .12em; text-transform: uppercase; color: var(--ink-3); }
+    .fin-stats b { font-family: var(--mono); font-size: 0.98rem; }
+    .fin-stats span { display: block; font-size: 0.7rem; color: var(--ink-2); }
+    @media (max-width: 720px) { .trend-row { grid-template-columns: 58px minmax(0, 1fr) 88px; } }
+    .acc-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(170px, 1fr)); gap: 10px; }
+    .acc-tile { text-align: left; padding: 12px 14px; border: 1px solid var(--line-2, rgba(255,255,255,.15)); background: #0b0b0b; color: var(--ink); display: flex; flex-direction: column; gap: 4px; cursor: pointer; font: inherit; }
+    .acc-tile:hover, .acc-tile.active { border-color: var(--acc); }
+    .acc-tile.active { box-shadow: inset 0 0 0 1px var(--acc); }
+    .acc-tile small { font-family: var(--mono); font-size: 0.62rem; letter-spacing: .12em; text-transform: uppercase; color: var(--ink-3); }
+    .acc-tile b { font-size: 1.05rem; font-family: var(--mono); }
+    .acc-tile b.neg { color: var(--bad, #ff5a5a); }
+    .acc-tile span { font-size: 0.72rem; color: var(--ink-2); }
+    .big-amt.tr { color: var(--ink-2); }
     .tbl-tools { display: flex; flex-wrap: wrap; gap: 8px; margin: 10px 0 0; }
     .th-tools { display: inline-flex; gap: 2px; margin-left: 6px; vertical-align: middle; }
     .th-tools button, .td-tools button { width: 22px; height: 22px; display: inline-grid; place-items: center; border: 1px solid var(--line-2, rgba(255,255,255,.15)); background: #0b0b0b; color: var(--ink-2); font-size: 0.7rem; line-height: 1; padding: 0; cursor: pointer; }
@@ -778,6 +808,28 @@
     .beast-ctl > .beast-lite::after { content: "LIGERO"; }
     body.lite #totpModal #loginModalCard { background: rgba(22, 24, 28, 0.94); }
     body.lite .beast-ctl { background: rgba(20, 22, 26, 0.94); }
+    /* v6.1 · vitrina de módulos: cajas de juguete de vidrio con una figura por módulo */
+    .toy-shelf { min-width: 0; margin: 0 0 18px; }
+    .toy-shelf[hidden] { display: none; }
+    .shelf-head { display: flex; justify-content: space-between; align-items: baseline; margin: 2px 4px 12px; font-family: var(--display); font-weight: 700; font-size: 1.15rem; letter-spacing: -0.02em; }
+    .shelf-head small { font-family: var(--mono, inherit); font-size: 0.66rem; letter-spacing: 0.14em; color: var(--ink-3); text-transform: uppercase; }
+    .shelf-dot { display: inline-block; width: 7px; height: 7px; border-radius: 50% !important; background: var(--acc); box-shadow: 0 0 10px var(--acc); margin-right: 9px; vertical-align: middle; }
+    .shelf-row { display: flex; gap: 14px; overflow-x: auto; padding: 6px 4px 14px; scroll-snap-type: x mandatory; scrollbar-width: thin; -webkit-overflow-scrolling: touch; }
+    .shell .toy { flex: 0 0 172px; scroll-snap-align: start; position: relative; display: flex; flex-direction: column; gap: 8px; padding: 22px 12px 12px; text-align: left; color: var(--ink); border-radius: 24px !important; border: 1px solid rgba(255, 255, 255, 0.14); background: linear-gradient(160deg, rgba(255, 255, 255, 0.11), rgba(255, 255, 255, 0.025) 45%, rgba(255, 255, 255, 0.05)); box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.22), 0 18px 40px rgba(0, 0, 0, 0.45); backdrop-filter: blur(16px) saturate(150%); -webkit-backdrop-filter: blur(16px) saturate(150%); transition: transform 0.35s cubic-bezier(.2, .8, .2, 1), border-color 0.3s; cursor: pointer; }
+    .shell .toy:hover, .shell .toy:focus-visible { transform: translateY(-5px); border-color: color-mix(in srgb, var(--mc) 60%, transparent); }
+    .shell .toy-hang { position: absolute; top: 8px; left: 50%; width: 34px; height: 7px; transform: translateX(-50%); border-radius: 99px !important; background: #000; box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.9), 0 1px 0 rgba(255, 255, 255, 0.12); }
+    .toy-top { display: flex; justify-content: space-between; font-size: 0.62rem; letter-spacing: 0.12em; color: var(--ink-3); text-transform: uppercase; }
+    .toy-top b { color: var(--mc); font-weight: 600; }
+    .shell .toy-blister { position: relative; display: grid; place-items: center; height: 158px; border-radius: 18px !important; background: radial-gradient(90% 70% at 50% 35%, color-mix(in srgb, var(--mc) 22%, transparent), transparent 70%), linear-gradient(180deg, rgba(255, 255, 255, 0.06), rgba(0, 0, 0, 0.25)); border: 1px solid rgba(255, 255, 255, 0.1); overflow: hidden; }
+    .toy-blister::after { content: ""; position: absolute; inset: 0; background: linear-gradient(115deg, transparent 30%, rgba(255, 255, 255, 0.16) 42%, transparent 50%); pointer-events: none; }
+    .toy-fig { width: 104px; height: 138px; transition: transform 0.45s cubic-bezier(.2, .8, .2, 1); filter: drop-shadow(0 10px 14px rgba(0, 0, 0, 0.5)); }
+    .toy:hover .toy-fig { transform: translateY(-4px) rotate(-3deg) scale(1.04); }
+    .toy-label { display: grid; gap: 2px; }
+    .toy-label b { font-family: var(--display); font-size: 1rem; font-weight: 700; letter-spacing: -0.02em; }
+    .toy-label small { font-size: 0.6rem; color: var(--ink-3); letter-spacing: 0.06em; }
+    @media (max-width: 820px) { .toy-label small { display: none; } .shell .toy { flex-basis: 148px; } .shell .toy-blister { height: 136px; } .toy-fig { width: 90px; height: 120px; } }
+    body.lite .shell .toy { backdrop-filter: none !important; background: #121418; box-shadow: none; }
+    body.lite .toy-fig { filter: none; }
   </style>
 </head>
 <body class="locked-screen">
@@ -847,6 +899,7 @@
       </div>
     </header>
     <div id="banner"></div>
+    <section id="toyShelf" class="toy-shelf" aria-label="Tus módulos" hidden></section>
     <div id="view" class="main" aria-live="polite"></div>
   </div>
 </div>
@@ -885,7 +938,7 @@
       <div id="totpErrorMsg" class="error-msg" role="alert"></div>
       <button type="submit" class="btn btn-solid btn-login" id="btnLogin">Entrar <span aria-hidden="true">→</span></button>
     </form>
-    <div class="login-foot"><span>Cifrado AES-256 en tu dispositivo</span><span>2FA · v6.0</span></div>
+    <div class="login-foot"><span>Cifrado AES-256 en tu dispositivo</span><span>2FA · v6.1</span></div>
   </div>
 </div>
 <div class="beast-ctl" id="beastCtl" role="group" aria-label="Criatura del login">
@@ -896,7 +949,7 @@
   <button type="button" data-beast="auto" id="beastAuto" aria-label="Fijar esta criatura">❚❚</button>
   <button type="button" id="beastLite" class="beast-lite" aria-pressed="false" aria-label="Modo ligero" title="Activar modo ligero">⚡</button>
 </div>
-<div class="corner-tag ct-l" aria-hidden="true">MDZ™ // LIMA</div><div class="corner-tag ct-r" aria-hidden="true">v6.0 · AES-256</div>
+<div class="corner-tag ct-l" aria-hidden="true">MDZ™ // LIMA</div><div class="corner-tag ct-r" aria-hidden="true">v6.1 · AES-256</div>
 
 <div id="modal" class="modal-backdrop" role="dialog" aria-modal="true"><div class="modal-card lg" id="modalCard"></div></div>
 <div id="toast" class="toast lg" role="status"></div>
@@ -1584,7 +1637,11 @@
     const EDGE = { v: "|", h: "-", d1: "/", d2: "\\" }, NOISE = "░▒▓█<>/\\";
     function draw(now) {
       if (!W) return;
-      if (BEASTS[cur].id === "arana") { drawSmooth(now); return; }
+      if (BEASTS[cur].id === "arana") {
+        const st = { lite, mode, W, H, look, alarm, enterT, reduce: reduce.matches, onReady: () => draw(performance.now()) };
+        if (window.S3D && window.S3D.on(st)) { st.L = smoothLayout(); const tx = ptr.t ? Math.max(-1, Math.min(1, (ptr.x - st.L.sx) / (W * 0.5))) : Math.sin(now / 3300) * 0.4, ty = ptr.t ? Math.max(-1, Math.min(1, (ptr.y - st.L.sy) / (H * 0.5))) : Math.cos(now / 4300) * 0.3; look.x += (tx - look.x) * 0.04; look.y += (ty - look.y) * 0.04; window.S3D.frame(now, st); return; }
+        drawSmooth(now); return;
+      }
       const t = now / 1000, beast = BEASTS[cur], p = Math.min(1, (t - fadeT) / FADE_S);
       const tq = reduce.matches ? t : Math.floor(t * 12) / 12; // la criatura se mueve a saltos; el glitch sí va a velocidad completa
       const Rc = scene(tq, cur, bctx, actx);
@@ -2239,7 +2296,7 @@
   // =========================================================================
   async function loadAll() {
     const [cfgRes, itRes] = await Promise.all([
-      sb.from("mdz_config").select("key, value").in("key", ["crypto_v1", "modules_v1", "telegram_v1"]),
+      sb.from("mdz_config").select("key, value").in("key", ["crypto_v1", "modules_v1", "telegram_v1", "modules_removed_v1"]),
       sb.from("mdz_items").select("id, module, payload, updated_at")
     ]);
     S.tableMissing = !!itRes.error;
@@ -2248,8 +2305,12 @@
     if (crow && crow.value && crow.value.salt !== S.crypto.salt) { lockVault("La frase maestra cambió en otro dispositivo. Vuelve a entrar."); return false; }
     const mrow = (cfgRes.data || []).find(r => r.key === "modules_v1");
     let saved = null;
-    if (mrow && mrow.value && mrow.value.enc) { try { saved = await decryptJSON(mrow.value.enc, "config:modules_v1"); } catch (e) { console.warn("modules_v1 no descifra", e); } }
+    S.modulesUnsafe = false;
+    if (mrow && mrow.value && mrow.value.enc) { try { saved = await decryptJSON(mrow.value.enc, "config:modules_v1"); } catch (e) { console.warn("modules_v1 no descifra", e); S.modulesUnsafe = true; } }
+    const rrow = (cfgRes.data || []).find(r => r.key === "modules_removed_v1");
+    S.removedMods = new Set((rrow && rrow.value && Array.isArray(rrow.value.ids)) ? rrow.value.ids : []);
     S.modules = mergeModules(saved);
+    if (S.modulesUnsafe) setTimeout(() => showToast("Tu configuración de módulos no se pudo leer. No guardaré cambios de módulos para no borrarla. Recarga la página.", 8000), 600);
     const trow = (cfgRes.data || []).find(r => r.key === "telegram_v1");
     S.tg = trow && trow.value ? trow.value : { enabled: false, detail: "titulo" };
     const out = []; let bad = 0;
@@ -2372,8 +2433,113 @@
     queueAgenda();
     return true;
   }
+  async function snapshotModules(force) {
+    const day = todayISO();
+    if (S.snapDay === day && !force) return;
+    const { data, error } = await sb.from("mdz_config").select("key, value").in("key", ["modules_v1", "modules_hist_v1"]);
+    if (error) return;
+    const cur = (data || []).find(r => r.key === "modules_v1"), hist = (data || []).find(r => r.key === "modules_hist_v1");
+    const list = (hist && hist.value && Array.isArray(hist.value.list)) ? hist.value.list : [];
+    if (!cur || !cur.value || !cur.value.enc) { S.snapDay = day; return; }
+    if (force || !list.length || String(list[list.length - 1].at).slice(0, 10) !== day) {
+      list.push({ at: new Date().toISOString(), salt: S.crypto && S.crypto.salt, enc: cur.value.enc });
+      while (list.length > 15) list.shift();
+      const r = await sb.from("mdz_config").upsert({ key: "modules_hist_v1", value: { list } }, { onConflict: "key" });
+      if (r.error) return;
+    }
+    S.snapDay = day;
+  }
+  async function loadModulesHistory() {
+    const { data } = await sb.from("mdz_config").select("key, value").eq("key", "modules_hist_v1");
+    const row = (data || [])[0];
+    return (row && row.value && Array.isArray(row.value.list)) ? row.value.list : [];
+  }
+  async function openModulesHistory() {
+    const list = (await loadModulesHistory()).slice().reverse();
+    modalCtx = { type: "mhist", list };
+    openModal(`<h3>Historial de configuración</h3><p>Copias automáticas (una por día) de tus módulos: campos, columnas, presupuestos, opciones y orden. Restaurar NO borra ni cambia tus registros.</p>
+      ${list.length ? `<div class="timeline">${list.map((h, i) => `<div class="tl-row" style="grid-template-columns:minmax(0,1fr) auto;"><div class="tl-main"><strong>${escapeHtml(new Date(h.at).toLocaleString("es-PE", { dateStyle: "full", timeStyle: "short" }))}</strong><span>Configuración tal como estaba antes de los cambios de ese día</span></div><button type="button" class="btn btn-glass btn-sm" data-act="mhist-restore" data-i="${i}">Restaurar</button></div>`).join("")}</div>` : `<div class="empty">Aún no hay copias. Se crea una la primera vez que cambias algo cada día.</div>`}
+      <div class="modal-actions"><button type="button" class="btn btn-glass btn-sm" data-act="close-modal">Cerrar</button></div>`, "sm");
+  }
+  async function restoreModulesHistory(i) {
+    const h = (modalCtx && modalCtx.list || [])[i]; if (!h) return;
+    let mods;
+    try { mods = await decryptJSON(h.enc, "config:modules_v1"); } catch { showToast("Esa copia es de antes de cambiar la frase maestra y ya no se puede abrir.", 5200); return; }
+    const ok = await askConfirm("¿Restaurar esta configuración?", "Tus módulos volverán a como estaban ese día. Los registros no se tocan. La configuración actual queda guardada en el historial.", "Restaurar", false);
+    closeModal(); if (!ok) return;
+    await snapshotModules(true).catch(() => {});
+    S.modules = mergeModules(mods);
+    if (await saveModules()) { render(); showToast("Configuración restaurada."); }
+  }
+  async function saveRemovedMods() {
+    const r = await sb.from("mdz_config").upsert({ key: "modules_removed_v1", value: { ids: [...(S.removedMods || [])] } }, { onConflict: "key" });
+    if (r.error) { showToast(`No se pudo guardar: ${r.error.message}`); return false; }
+    return true;
+  }
+  async function deleteModuleFully(modId) {
+    const m = modById(modId); if (!m || !canEdit()) return;
+    const its = itemsOf(m.id), n = its.length;
+    const ok = await askConfirm(`¿Eliminar el módulo ${m.name}?`, n ? `Se borrarán para siempre sus ${n} registro(s) (y sus archivos). Si no estás segura, mejor usa el ojo para ocultarlo o descarga antes un respaldo.` : "No tiene registros. Podrás volver a traerlo vacío desde Ajustes.", "Eliminar módulo");
+    closeModal(); if (!ok) return;
+    if (n) {
+      for (const it of its) await removeItemFiles(it).catch(() => {});
+      const ids = its.map(i => i.id);
+      if (S.tg && S.tg.enabled) await sb.from("mdz_reminders").delete().in("item_id", ids).then(() => {}, () => {});
+      const { error } = await sb.from("mdz_items").delete().eq("module", m.id);
+      if (error) { showToast(`No se pudo borrar: ${error.message}`); return; }
+    }
+    S.items = S.items.filter(i => i.module !== m.id);
+    if (DEFAULT_MODULES.some(d => d.id === m.id)) { (S.removedMods ||= new Set()).add(m.id); if (!(await saveRemovedMods())) return; }
+    S.modules = S.modules.filter(x => x.id !== m.id);
+    await saveModules(); queueAgenda();
+    if (S.route === m.id) S.route = "settings";
+    render(); showToast("Módulo eliminado.");
+  }
+  async function restoreRemovedMods() {
+    if (!S.removedMods || !S.removedMods.size || !canEdit()) return;
+    const names = DEFAULT_MODULES.filter(d => S.removedMods.has(d.id)).map(d => d.name).join(", ");
+    const ok = await askConfirm("¿Volver a traer los módulos eliminados?", `${names}. Vuelven vacíos (los registros borrados no regresan).`, "Traer", false);
+    closeModal(); if (!ok) return;
+    S.removedMods = new Set();
+    if (!(await saveRemovedMods())) return;
+    S.modules = mergeModules(S.modules);
+    await saveModules(); render(); showToast("Módulos restaurados.");
+  }
+
+  // ---------- Finanzas por cuenta ----------
+  function finAccounts() {
+    const fin = modById("finanzas"), f = fin && fin.fields.find(x => x.key === "cuenta");
+    return (f && Array.isArray(f.options)) ? f.options : [];
+  }
+  function accountStats() {
+    const acc = {}, ym = S.finMonth;
+    const get = k => acc[k] || (acc[k] = { bal: 0, inc: 0, out: 0, n: 0 });
+    finAccounts().forEach(get);
+    itemsOf("finanzas").forEach(it => {
+      const d = it.data, v = Math.abs(Number(d.monto) || 0); if (!v) return;
+      const src = d.cuenta || "Sin cuenta", mon = inMonth(d.fecha, ym);
+      if (d.tipo === "Transferencia") {
+        const a = get(src); a.bal -= v; if (mon) a.n++;
+        if (d.cuenta_destino) { const b = get(d.cuenta_destino); b.bal += v; if (mon) b.n++; }
+        return;
+      }
+      const a = get(src);
+      if (d.tipo === "Ingreso") { a.bal += v; if (mon) { a.inc += v; a.n++; } } else { a.bal -= v; if (mon) { a.out += v; a.n++; } }
+    });
+    return acc;
+  }
+  function accountsHTML() {
+    const st = accountStats(), sel = (S.filters.finanzas || {}).cuenta || "";
+    const keys = Object.keys(st).filter(k => k !== "Sin cuenta" || st[k].n || st[k].bal);
+    return `<section class="panel lg"><div class="panel-head"><div><h3>Cuentas</h3><p>Saldo acumulado de cada cuenta y movimientos de ${escapeHtml(monthLabel(S.finMonth))}. Toca una para filtrar.</p></div>${sel ? `<button type="button" class="btn btn-glass btn-sm" data-act="fin-acc" data-val="">Ver todas</button>` : ""}</div>
+      <div class="acc-grid">${keys.map(k => { const a = st[k]; return `<button type="button" class="acc-tile ${sel === k ? "active" : ""}" data-act="fin-acc" data-val="${escapeAttr(k)}"><small>${escapeHtml(k)}</small><b class="${a.bal < 0 ? "neg" : ""}">${escapeHtml(money(a.bal))}</b><span>${isMonthPeriod(S.finMonth) ? "Mes" : "Periodo"}: +${escapeHtml(money(a.inc))} · −${escapeHtml(money(a.out))}</span></button>`; }).join("")}</div>
+      <p class="hint-text" style="margin-top:8px;">Para que el saldo sea real, registra una vez un <b>Ingreso</b> “Saldo inicial” en cada cuenta. Entre tus cuentas usa el tipo <b>Transferencia</b> (no cuenta como gasto). Puedes renombrar o agregar cuentas en Personalizar → “Cuenta / banco”.</p></section>`;
+  }
+
   async function saveModules() {
     if (!canEdit()) return false;
+    if (S.modulesUnsafe) { showToast("No guardé: tu configuración de módulos no se pudo leer al entrar. Recarga la página.", 5200); return false; }
+    await snapshotModules().catch(e => console.warn("historial:", e));
     const { error } = await sb.from("mdz_config").upsert({ key: "modules_v1", value: { enc: await encryptJSON(S.modules, "config:modules_v1") } }, { onConflict: "key" });
     if (error) { showToast(`No se pudo guardar la configuración: ${error.message}`); return false; }
     return true;
@@ -2835,7 +3001,10 @@
         let ok = true;
         if (r.kind === "gasto" || r.kind === "ingreso") {
           const cat = FIN_CATS.find(c => fold2(c) === fold2(r.category)) || "";
-          ok = !!(await saveItem("finanzas", null, { concepto: txt || (r.kind === "gasto" ? "Gasto" : "Ingreso"), tipo: r.kind === "gasto" ? "Gasto" : "Ingreso", monto: Math.abs(Number(r.amount) || 0), categoria: cat, fecha, notas: "Registrado desde Telegram" }));
+          let concepto = txt, cuenta = "";
+          const words = concepto.split(/\s+/);
+          for (const a of finAccounts()) { const w = fold2(String(a).split(/[ (]/)[0]); const ix = w ? words.findIndex(x => fold2(x).replace(/^#/, "") === w) : -1; if (ix >= 0) { cuenta = a; words.splice(ix, 1); concepto = words.join(" "); break; } }
+          ok = !!(await saveItem("finanzas", null, { concepto: concepto || (r.kind === "gasto" ? "Gasto" : "Ingreso"), tipo: r.kind === "gasto" ? "Gasto" : "Ingreso", monto: Math.abs(Number(r.amount) || 0), categoria: cat, ...(cuenta ? { cuenta } : {}), fecha, notas: "Registrado desde Telegram" }));
         } else if (r.kind === "tarea") {
           ok = !!(await saveItem("pendientes", null, { tarea: txt || "Tarea", prioridad: "Media", notas: "Registrada desde Telegram" }));
         } else if (r.kind === "nota") {
@@ -2885,10 +3054,12 @@
       { key: "notas", label: "Notas", type: "textarea", card: true }] },
     { id: "finanzas", name: "Finanzas", icon: "i-wallet", color: "#3dffb0", desc: "Gastos, ingresos y balance del mes.", builtin: true, enabled: true, fields: [
       { key: "concepto", label: "Concepto", type: "text", title: true, required: true },
-      { key: "tipo", label: "Tipo", type: "select", options: ["Gasto", "Ingreso"], chip: true, required: true, default: "Gasto" },
+      { key: "tipo", label: "Tipo", type: "select", options: ["Gasto", "Ingreso", "Transferencia"], chip: true, required: true, default: "Gasto" },
       { key: "monto", label: "Monto", type: "money", card: true, required: true },
       { key: "categoria", label: "Categoría", type: "select", options: ["Comida", "Transporte", "Hogar", "Servicios", "Salud", "Educación", "Ocio", "Compras", "Coche", "Trabajo", "Suscripciones", "Otros"], chip: true },
       { key: "metodo", label: "Método", type: "select", options: ["Efectivo", "Tarjeta", "Yape / Plin", "Transferencia"], card: true },
+      { key: "cuenta", label: "Cuenta / banco", type: "select", options: ["BCP (sueldo)", "BBVA (empresa)", "Interbank (ahorros)", "PREX (compras)", "Efectivo", "Otra"], card: true },
+      { key: "cuenta_destino", label: "Cuenta destino (solo transferencias)", type: "select", options: ["BCP (sueldo)", "BBVA (empresa)", "Interbank (ahorros)", "PREX (compras)", "Efectivo", "Otra"], card: true },
       { key: "fecha", label: "Fecha", type: "date", card: true, required: true, default: "today" },
       { key: "recurrente", label: "Se repite cada mes", type: "checkbox" },
       { key: "notas", label: "Notas", type: "textarea" }] },
@@ -3038,7 +3209,9 @@
       def.fields.forEach(df => { if (!m.fields.some(f => f.key === df.key)) m.fields.push(clone(df)); }); // campo nuevo de una versión posterior
     });
     list.forEach(m => { if (!m.fields.some(f => f.title)) { const f = m.fields.find(x => !x.hidden) || m.fields[0]; if (f) f.title = true; } });
-    return list;
+    const fin = list.find(x => x.id === "finanzas"), tipoF = fin && fin.fields.find(f => f.key === "tipo");
+    if (tipoF && Array.isArray(tipoF.options) && !tipoF.options.includes("Transferencia")) tipoF.options.push("Transferencia");
+    return list.filter(m => !(S.removedMods && S.removedMods.has(m.id)));
   }
   const modById = id => S.modules.find(m => m.id === id);
   const enabledModules = () => S.modules.filter(m => m.enabled !== false);
@@ -3094,7 +3267,9 @@
   function matchItem(m, it, q) {
     if (!q) return true;
     const fq = fold(q);
-    return m.fields.some(f => f.type !== "password" && f.type !== "habit" && f.type !== "geo" && fold(f.type === "file" ? (it.data[f.key] || {}).name : it.data[f.key]).includes(fq));
+    const pw = new Set(m.fields.filter(f => f.type === "password").map(f => f.key));
+    const hay = fold(Object.entries(it.data || {}).filter(([k, v]) => !pw.has(k) && !k.includes("__") && v !== null && v !== undefined && typeof v !== "boolean").map(([, v]) => typeof v === "object" ? (Array.isArray(v) ? "" : (v.name || "")) : String(v)).join(" | "));
+    return fq.split(/\s+/).filter(Boolean).every(t => hay.includes(t));
   }
   function sortItems(m, list) {
     const due = m.fields.find(f => f.due && !f.hidden);
@@ -3203,8 +3378,35 @@
   const eyeSvg = `<svg viewBox="0 0 11 11" shape-rendering="crispEdges"><path fill="currentColor" d="M0 0h1v1h-1zM3 0h1v1h-1zM7 0h1v1h-1zM10 0h1v1h-1zM1 1h1v1h-1zM4 1h1v1h-1zM6 1h1v1h-1zM9 1h1v1h-1zM2 2h1v1h-1zM5 2h1v1h-1zM8 2h1v1h-1zM0 3h1v1h-1zM1 3h1v1h-1zM3 3h1v1h-1zM4 3h1v1h-1zM5 3h1v1h-1zM6 3h1v1h-1zM7 3h1v1h-1zM9 3h1v1h-1zM10 3h1v1h-1zM2 4h1v1h-1zM3 4h1v1h-1zM4 4h1v1h-1zM5 4h1v1h-1zM6 4h1v1h-1zM7 4h1v1h-1zM8 4h1v1h-1zM0 5h1v1h-1zM1 5h1v1h-1zM3 5h1v1h-1zM4 5h1v1h-1zM5 5h1v1h-1zM6 5h1v1h-1zM7 5h1v1h-1zM9 5h1v1h-1zM10 5h1v1h-1zM2 6h1v1h-1zM4 6h1v1h-1zM5 6h1v1h-1zM6 6h1v1h-1zM8 6h1v1h-1zM1 7h1v1h-1zM3 7h1v1h-1zM4 7h1v1h-1zM6 7h1v1h-1zM7 7h1v1h-1zM9 7h1v1h-1zM0 8h1v1h-1zM3 8h1v1h-1zM4 8h1v1h-1zM6 8h1v1h-1zM7 8h1v1h-1zM10 8h1v1h-1zM3 9h1v1h-1zM4 9h1v1h-1zM5 9h1v1h-1zM6 9h1v1h-1zM7 9h1v1h-1zM4 10h1v1h-1zM5 10h1v1h-1zM6 10h1v1h-1z"/><path fill="var(--brand,#ff4f12)" d="M4 2h1v1h-1zM6 2h1v1h-1zM5 7h1v1h-1zM5 8h1v1h-1z"/></svg>`; // marca: araña pixelada
   const ROLE_TXT = () => S.role === "dev" ? "DEV · EDICIÓN" : "SOLO LECTURA";
   if (!S.finMonth) { const d = new Date(); S.finMonth = `${d.getFullYear()}-${pad(d.getMonth() + 1)}`; }
-  const monthLabel = ym => { const [y, m] = ym.split("-").map(Number); return new Date(y, m - 1, 1).toLocaleDateString("es-PE", { month: "long", year: "numeric" }); };
-  const inMonth = (iso, ym) => String(iso || "").slice(0, 7) === ym;
+  const monthLabel = ym => { if (ym === "all") return "todo el historial"; if (String(ym).length === 4) return `año ${ym}`; const [y, m] = ym.split("-").map(Number); return new Date(y, m - 1, 1).toLocaleDateString("es-PE", { month: "long", year: "numeric" }); };
+  const inMonth = (iso, ym) => ym === "all" ? !!iso : String(ym).length === 4 ? String(iso || "").slice(0, 4) === ym : String(iso || "").slice(0, 7) === ym;
+  const isMonthPeriod = ym => String(ym).length === 7;
+  function finTrendHTML() {
+    const ym = S.finMonth, its = itemsOf("finanzas").filter(it => it.data.fecha && it.data.tipo !== "Transferencia");
+    let months = [];
+    if (ym === "all") {
+      const ks = [...new Set(its.map(it => String(it.data.fecha).slice(0, 7)))].sort();
+      if (ks.length) { let [y, m] = ks[0].split("-").map(Number); const [y2, m2] = ks[ks.length - 1].split("-").map(Number); while (y < y2 || (y === y2 && m <= m2)) { months.push(`${y}-${pad(m)}`); m++; if (m > 12) { m = 1; y++; } } }
+    } else months = Array.from({ length: 12 }, (_, i) => `${ym}-${pad(i + 1)}`);
+    const rows = months.map(k => { const t = finTotals(k); return { k, ...t }; });
+    const withData = rows.filter(r => r.n);
+    if (!withData.length) return "";
+    const max = Math.max(1, ...rows.map(r => Math.max(r.inc, r.out)));
+    const tot = finTotals(ym), avgOut = tot.out / withData.length, avgInc = tot.inc / withData.length;
+    const worst = withData.slice().sort((a, b) => b.out - a.out)[0], best = withData.slice().sort((a, b) => b.bal - a.bal)[0];
+    const topCat = Object.entries(tot.cats).sort((a, b) => b[1] - a[1])[0];
+    const short = k => { const [y, m] = k.split("-").map(Number); return new Date(y, m - 1, 1).toLocaleDateString("es-PE", ym === "all" ? { month: "short", year: "2-digit" } : { month: "short" }); };
+    return `<section class="panel lg"><div class="panel-head"><div><h3>Evolución mes a mes</h3><p>${escapeHtml(monthLabel(ym))} · ${withData.length} mes(es) con movimientos. Toca un mes para verlo.</p></div></div>
+      <div class="fin-stats">
+        <div><small>Gasto promedio / mes</small><b>${escapeHtml(money(avgOut))}</b><span>Ingreso promedio ${escapeHtml(money(avgInc))}</span></div>
+        <div><small>Mes con más gasto</small><b>${escapeHtml(money(worst.out))}</b><span>${escapeHtml(monthLabel(worst.k))}</span></div>
+        <div><small>Mejor balance</small><b class="${best.bal < 0 ? "neg-t" : ""}">${escapeHtml(money(best.bal))}</b><span>${escapeHtml(monthLabel(best.k))}</span></div>
+        ${topCat ? `<div><small>Categoría principal</small><b>${escapeHtml(topCat[0])}</b><span>${escapeHtml(money(topCat[1]))} · ${tot.out ? Math.round(topCat[1] / tot.out * 100) : 0}% del gasto</span></div>` : ""}
+        <div><small>Ahorro del periodo</small><b class="${tot.bal < 0 ? "neg-t" : ""}">${escapeHtml(money(tot.bal))}</b><span>${tot.inc ? `${Math.round(tot.bal / tot.inc * 100)}% de lo que entró` : "sin ingresos"}</span></div>
+      </div>
+      <div class="trend-legend"><span><i style="background:var(--ok, #3dffb0)"></i>Ingresos</span><span><i style="background:var(--acc)"></i>Gastos</span><span>Derecha: balance</span></div>
+      <div class="trend" role="list">${rows.map(r => `<div class="trend-row" role="listitem" title="${escapeAttr(`${monthLabel(r.k)}: ingresos ${money(r.inc)}, gastos ${money(r.out)}, balance ${money(r.bal)}`)}"><span><button type="button" data-act="fin-goto" data-val="${escapeAttr(r.k)}">${escapeHtml(short(r.k))}</button></span><div class="trend-bars"><i class="in" style="width:${r.inc ? Math.max(1, r.inc / max * 100) : 0}%"></i><i class="out" style="width:${r.out ? Math.max(1, r.out / max * 100) : 0}%"></i></div><span class="${r.bal < 0 ? "neg-t" : ""}">${r.n ? escapeHtml(money(r.bal)) : "—"}</span></div>`).join("")}</div></section>`;
+  }
 
   function render() {
     if (!S.key) return;
@@ -3246,7 +3448,7 @@
   function finTotals(ym) {
     let inc = 0, out = 0, n = 0; const cats = {};
     itemsOf("finanzas").forEach(it => {
-      if (!inMonth(it.data.fecha, ym)) return; n++;
+      if (!inMonth(it.data.fecha, ym) || it.data.tipo === "Transferencia") return; n++;
       const v = Number(it.data.monto) || 0;
       if (it.data.tipo === "Ingreso") inc += v; else { out += v; const c = it.data.categoria || "Otros"; cats[c] = (cats[c] || 0) + v; }
     });
@@ -3297,7 +3499,7 @@
     return out;
   }
   function catBarsHTML(ym) {
-    const t = finTotals(ym), B = budgetsOf();
+    const t = finTotals(ym), B = isMonthPeriod(ym) ? budgetsOf() : {};
     const cats = new Set([...Object.keys(t.cats), ...Object.keys(B).filter(c => Number(B[c]) > 0)]);
     const rows = [...cats].map(c => [c, t.cats[c] || 0]).sort((a, b) => b[1] - a[1]).slice(0, 9);
     if (!rows.length) return `<div class="empty">Sin gastos registrados en ${escapeHtml(monthLabel(ym))}.</div>`;
@@ -3316,7 +3518,7 @@
     if (v >= lim * 0.85) return `Vas en ${Math.round(v / lim * 100)}% de tu presupuesto de ${cat}.`;
     return "";
   }
-  function overBudgetCount(ym) { const t = finTotals(ym), B = budgetsOf(); return Object.keys(B).filter(c => Number(B[c]) > 0 && (t.cats[c] || 0) > Number(B[c])).length; }
+  function overBudgetCount(ym) { if (!isMonthPeriod(ym)) return 0; const t = finTotals(ym), B = budgetsOf(); return Object.keys(B).filter(c => Number(B[c]) > 0 && (t.cats[c] || 0) > Number(B[c])).length; }
 
   // ---------- Inicio ----------
   function homeHTML() {
@@ -3386,8 +3588,8 @@
     const view = (prefs.views || {})[m.id] || "cards";
     const chipF = m.fields.find(x => x.chip && x.type === "select" && !x.hidden);
     const hasDue = m.fields.some(x => x.due && !x.hidden);
-    const extra = m.id === "finanzas" ? `<div class="panel lg"><div class="panel-head"><div class="month-nav"><button type="button" class="btn btn-glass btn-icon" data-act="fin-prev" aria-label="Mes anterior"><svg class="i" style="transform:rotate(-90deg)"><use href="#i-up"/></svg></button><b>${escapeHtml(monthLabel(S.finMonth))}</b><button type="button" class="btn btn-glass btn-icon" data-act="fin-next" aria-label="Mes siguiente"><svg class="i" style="transform:rotate(90deg)"><use href="#i-up"/></svg></button></div><span class="row-tools"><span class="count">GASTO POR CATEGORÍA</span>${canTouch() ? `<button type="button" class="btn btn-glass btn-sm" data-act="budgets">Presupuestos</button>` : ""}</span></div>${catBarsHTML(S.finMonth)}</div>`
-      : m.id === "vault" ? auditHTML(m)
+    const extra = m.id === "finanzas" ? `<div class="panel lg"><div class="panel-head"><div class="fin-period"><div class="segmented" role="group" aria-label="Periodo">${[["m", "Mes"], ["y", "Año"], ["a", "Todo"]].map(([v, l]) => `<button type="button" class="chip ${(v === "m" ? isMonthPeriod(S.finMonth) : v === "y" ? String(S.finMonth).length === 4 : S.finMonth === "all") ? "active" : ""}" data-act="fin-period" data-val="${v}">${l}</button>`).join("")}</div><div class="month-nav" ${S.finMonth === "all" ? "hidden" : ""}><button type="button" class="btn btn-glass btn-icon" data-act="fin-prev" aria-label="Anterior"><svg class="i" style="transform:rotate(-90deg)"><use href="#i-up"/></svg></button><b>${escapeHtml(monthLabel(S.finMonth))}</b><button type="button" class="btn btn-glass btn-icon" data-act="fin-next" aria-label="Siguiente"><svg class="i" style="transform:rotate(90deg)"><use href="#i-up"/></svg></button></div></div><span class="row-tools"><span class="count">GASTO POR CATEGORÍA</span>${canTouch() ? `<button type="button" class="btn btn-glass btn-sm" data-act="budgets">Presupuestos</button>` : ""}</span></div>${catBarsHTML(S.finMonth)}</div>`
+      : m.id === "vault" ? ""
       : m.id === "coche" ? `<div class="panel lg"><div class="panel-head"><h3>Consultas rápidas (Perú)</h3><p>Se abren en una pestaña nueva</p></div><div class="links">
           <a href="https://www.sat.gob.pe/" target="_blank" rel="noopener noreferrer">Papeletas SAT Lima</a><a href="https://www.sutran.gob.pe/" target="_blank" rel="noopener noreferrer">SUTRAN</a>
           <a href="https://www.apeseg.org.pe/" target="_blank" rel="noopener noreferrer">Consulta SOAT (APESEG)</a><a href="https://www.gob.pe/mtc" target="_blank" rel="noopener noreferrer">Revisión técnica (MTC)</a><a href="https://www.sunarp.gob.pe/" target="_blank" rel="noopener noreferrer">SUNARP vehicular</a></div></div>` : "";
@@ -3406,13 +3608,16 @@
       </section>
       <section class="summary">${moduleSummary(m).join("")}</section>
       ${extra}
+      ${m.id === "finanzas" ? accountsHTML() : ""}
+      ${m.id === "finanzas" && !isMonthPeriod(S.finMonth) ? finTrendHTML() : ""}
       <section class="panel lg">
         <div class="toolbar mod-toolbar">
           <label class="search-wrap"><svg><use href="#i-search"/></svg><input type="search" data-input="mod-search" value="${escapeAttr(f.q)}" placeholder="Buscar en ${escapeAttr(m.name.toLowerCase())}…" autocomplete="off" aria-label="Buscar en ${escapeAttr(m.name)}" /></label>
         </div>
         ${chipF ? `<div class="segmented" style="align-self:flex-start;">${["ALL", ...(chipF.options || [])].map(o => `<button type="button" class="chip ${f.chip === o ? "active" : ""}" data-act="chip" data-mod="${escapeAttr(m.id)}" data-val="${escapeAttr(o)}">${o === "ALL" ? "Todo" : escapeHtml(o)}</button>`).join("")}</div>` : ""}
         <div id="modList">${listHTML(m)}</div>
-      </section>`;
+      </section>
+      ${m.id === "vault" ? auditHTML(m) : ""}`;
   }
   function auditHTML(m) {
     const items = itemsOf("vault"), counts = {}, yearAgo = Date.now() - 365 * 864e5;
@@ -3435,6 +3640,7 @@
     let list = itemsOf(m.id).filter(it => matchItem(m, it, f.q));
     if (chipF && f.chip !== "ALL") list = list.filter(it => it.data[chipF.key] === f.chip);
     if (m.id === "finanzas") list = list.filter(it => inMonth(it.data.fecha, S.finMonth));
+    if (m.id === "finanzas" && f.cuenta) list = list.filter(it => (it.data.cuenta || "Sin cuenta") === f.cuenta || it.data.cuenta_destino === f.cuenta);
     return sortItems(m, list);
   }
   function listHTML(m) {
@@ -3442,7 +3648,7 @@
     const view = (prefs.views || {})[m.id] || "cards";
     const q = (S.filters[m.id] || {}).q || "";
     const count = `<p class="count" style="margin-bottom:10px;">MOSTRANDO ${list.length} DE ${total}${m.id === "finanzas" ? ` · ${escapeHtml(monthLabel(S.finMonth).toUpperCase())}` : ""}</p>`;
-    if (!list.length) return count + `<div class="empty">${total ? "Nada coincide con el filtro." : canTouch() ? `Aún no hay registros. Pulsa <b>Nuevo</b> para crear el primero.` : "Aún no hay registros."}</div>`;
+    if (!list.length) return count + `<div class="empty">${m.id === "finanzas" && total && !((S.filters.finanzas || {}).q) && !((S.filters.finanzas || {}).cuenta) ? `${escapeHtml(monthLabel(S.finMonth))} todavía no tiene movimientos. Tus registros siguen guardados: <button type="button" class="btn btn-glass btn-sm" data-act="fin-prev">Ver mes anterior</button>` : total ? "Nada coincide con el filtro." : canTouch() ? `Aún no hay registros. Pulsa <b>Nuevo</b> para crear el primero.` : "Aún no hay registros."}</div>`;
     if (view === "table") {
       const cols = tableCols(m), ed = canTouch(), mid = escapeAttr(m.id);
       const th = (c, i) => `<th>${escapeHtml(c.label)}${ed ? `<span class="th-tools"><button type="button" data-act="col-left" data-mod="${mid}" data-key="${escapeAttr(c.key)}" title="Mover a la izquierda" ${i === 0 ? "disabled" : ""}>◀</button><button type="button" data-act="col-right" data-mod="${mid}" data-key="${escapeAttr(c.key)}" title="Mover a la derecha" ${i === cols.length - 1 ? "disabled" : ""}>▶</button><button type="button" data-act="col-del" data-mod="${mid}" data-key="${escapeAttr(c.key)}" title="Quitar columna">✕</button></span>` : ""}</th>`;
@@ -3670,7 +3876,7 @@
     const tags = visibleFields(m).filter(f => f.chip && d[f.key]).map(f => `<span class="tag ${DONE_VALUES.includes(d[f.key]) ? "ok" : (d[f.key] === "Alta" || d[f.key] === "Pendiente") ? "hot" : ""}">${escapeHtml(d[f.key])}</span>`);
     if (showModule) tags.unshift(`<span class="tag">${escapeHtml(m.name)}</span>`);
     let amt = "";
-    if (m.id === "finanzas" && d.monto !== undefined && d.monto !== "") amt = `<span class="big-amt ${d.tipo === "Ingreso" ? "in" : "out"}">${d.tipo === "Ingreso" ? "+" : "−"}${escapeHtml(money(d.monto))}</span>`;
+    if (m.id === "finanzas" && d.monto !== undefined && d.monto !== "") amt = `<span class="big-amt ${d.tipo === "Ingreso" ? "in" : d.tipo === "Transferencia" ? "tr" : "out"}">${d.tipo === "Ingreso" ? "+" : d.tipo === "Transferencia" ? "⇄ " : "−"}${escapeHtml(money(d.monto))}</span>`;
     const rows = [], notes = [];
     visibleFields(m).forEach(f => {
       if (f.title || f.chip) return;
@@ -3762,7 +3968,7 @@
       <section class="panel lg">
         <div class="panel-head"><h3>Módulos</h3>${dev ? `<button type="button" class="btn btn-acc btn-sm" data-act="new-module"><svg class="i"><use href="#i-plus"/></svg>Crear módulo</button>` : ""}</div>
         <div>${S.modules.map((m, i) => `<div class="mod-line" style="--mc:${escapeAttr(m.color || "")}"><div class="seal">${iconHTML(m.icon)}</div><div class="n">${escapeHtml(m.name)}<small>${itemsOf(m.id).length} registro(s) · ${m.fields.filter(f => !f.hidden).length} campos${m.enabled === false ? " · oculto" : ""}</small></div>
-          ${dev ? `<span class="fe-btns"><button type="button" class="v-btn" data-act="mod-up" data-i="${i}" title="Subir" ${i === 0 ? "disabled" : ""}><svg><use href="#i-up"/></svg></button><button type="button" class="v-btn" data-act="mod-down" data-i="${i}" title="Bajar" ${i === S.modules.length - 1 ? "disabled" : ""}><svg><use href="#i-down"/></svg></button><button type="button" class="v-btn" data-act="mod-toggle" data-i="${i}" title="${m.enabled === false ? "Mostrar" : "Ocultar"}"><svg><use href="#${m.enabled === false ? "i-eye-off" : "i-eye"}"/></svg></button><button type="button" class="v-btn" data-act="edit-module" data-mod="${escapeAttr(m.id)}" title="Personalizar"><svg><use href="#i-edit"/></svg></button></span>` : ""}</div>`).join("")}</div>
+          ${dev ? `<span class="fe-btns"><button type="button" class="v-btn" data-act="mod-up" data-i="${i}" title="Subir" ${i === 0 ? "disabled" : ""}><svg><use href="#i-up"/></svg></button><button type="button" class="v-btn" data-act="mod-down" data-i="${i}" title="Bajar" ${i === S.modules.length - 1 ? "disabled" : ""}><svg><use href="#i-down"/></svg></button><button type="button" class="v-btn" data-act="mod-toggle" data-i="${i}" title="${m.enabled === false ? "Mostrar" : "Ocultar"}"><svg><use href="#${m.enabled === false ? "i-eye-off" : "i-eye"}"/></svg></button><button type="button" class="v-btn" data-act="edit-module" data-mod="${escapeAttr(m.id)}" title="Personalizar"><svg><use href="#i-edit"/></svg></button><button type="button" class="v-btn" data-act="mod-delete" data-mod="${escapeAttr(m.id)}" title="Eliminar módulo"><svg><use href="#i-trash"/></svg></button></span>` : ""}</div>`).join("")}</div>
       </section>
       ${dev ? `<section class="panel lg">
         <div class="panel-head"><h3>Avisos por Telegram</h3><span class="count">GRATIS</span></div>
@@ -3790,6 +3996,8 @@
         <div class="set-row"><div class="t"><b>Respaldo cifrado</b><small>Archivo .json que solo se abre con tu frase maestra.</small></div><button type="button" class="btn btn-glass btn-sm" data-act="export"><svg class="i"><use href="#i-download"/></svg>Descargar</button></div>
         ${dev ? `<div class="set-row"><div class="t"><b>Restaurar respaldo</b><small>Une los registros del archivo con los actuales.</small></div><button type="button" class="btn btn-glass btn-sm" data-act="import"><svg class="i"><use href="#i-upload"/></svg>Restaurar</button></div>
         <div class="set-row"><div class="t"><b>Traer la bóveda anterior</b><small>Copia los accesos de la tabla antigua (texto plano) a la bóveda cifrada.</small></div><button type="button" class="btn btn-glass btn-sm" data-act="legacy">Importar</button></div>` : ""}
+        ${dev ? `<div class="set-row"><div class="t"><b>Historial de configuración</b><small>Copia diaria automática de tus módulos (campos, presupuestos, cuentas, orden). Restaura si algo se desconfiguró.</small></div><button type="button" class="btn btn-glass btn-sm" data-act="mhist">Ver copias</button></div>` : ""}
+        ${dev && S.removedMods && S.removedMods.size ? `<div class="set-row"><div class="t"><b>Módulos eliminados</b><small>${escapeHtml(DEFAULT_MODULES.filter(d => S.removedMods.has(d.id)).map(d => d.name).join(", "))}</small></div><button type="button" class="btn btn-glass btn-sm" data-act="mods-restore">Volver a traer</button></div>` : ""}
         <div class="set-row"><div class="t"><b>Calendario completo</b><small>Todas las fechas pendientes en un solo .ics.</small></div><button type="button" class="btn btn-glass btn-sm" data-act="ics-upcoming"><svg class="i"><use href="#i-calplus"/></svg>Exportar</button></div>
       </section>
       <section class="panel lg" style="grid-column:1 / -1;">
@@ -3937,7 +4145,7 @@
       <button type="button" class="btn btn-glass btn-sm" data-act="fe-add" style="margin-top:10px;"><svg class="i"><use href="#i-plus"/></svg>Agregar campo</button>
       <div id="feErr" class="error-msg" style="margin-top:8px;"></div>
       <div class="modal-actions">
-        ${!modalCtx.isNew && !d.builtin ? `<button type="button" class="btn btn-danger btn-sm" data-act="fe-delete-module">Eliminar módulo</button>` : ""}<span class="spacer"></span>
+        ${!modalCtx.isNew ? `<button type="button" class="btn btn-danger btn-sm" data-act="fe-delete-module">Eliminar módulo</button>` : ""}<span class="spacer"></span>
         <button type="button" class="btn btn-glass btn-sm" data-act="close-modal">Cancelar</button>
         <button type="button" class="btn btn-acc btn-sm" data-act="fe-save">${modalCtx.isNew ? "Crear módulo" : "Guardar"}</button>
       </div>`, "lgw");
@@ -4069,7 +4277,17 @@
       case "ics-upcoming": downloadICS(dueEntries(3650).map(x => eventFor(x.m, x.it, x.f)).filter(Boolean), "mdz-sanctuary-calendario"); break;
       case "view": prefs.views = { ...(prefs.views || {}), [modId]: el.dataset.view }; savePrefs(); render(); break;
       case "chip": (S.filters[modId] ||= { q: "", chip: "ALL" }).chip = el.dataset.val; el.parentElement.querySelectorAll(".chip").forEach(c => c.classList.toggle("active", c === el)); refreshList(); break;
-      case "fin-prev": case "fin-next": { const [y, mo] = S.finMonth.split("-").map(Number); const d = new Date(y, mo - 1 + (act === "fin-next" ? 1 : -1), 1); S.finMonth = `${d.getFullYear()}-${pad(d.getMonth() + 1)}`; render(); break; }
+      case "fin-period": {
+        const v = el.dataset.val, now = new Date(), cy = String(now.getFullYear()), cm = pad(now.getMonth() + 1);
+        const y = S.finMonth === "all" ? cy : String(S.finMonth).slice(0, 4);
+        S.finMonth = v === "a" ? "all" : v === "y" ? y : isMonthPeriod(S.finMonth) ? S.finMonth : (y === cy ? `${cy}-${cm}` : `${y}-12`);
+        render(); break;
+      }
+      case "fin-goto": S.finMonth = el.dataset.val; render(); window.scrollTo({ top: 0, behavior: "smooth" }); break;
+      case "fin-prev": case "fin-next": {
+        if (S.finMonth === "all") break;
+        if (String(S.finMonth).length === 4) { S.finMonth = String(Number(S.finMonth) + (act === "fin-next" ? 1 : -1)); render(); break; }
+        const [y, mo] = S.finMonth.split("-").map(Number); const d = new Date(y, mo - 1 + (act === "fin-next" ? 1 : -1), 1); S.finMonth = `${d.getFullYear()}-${pad(d.getMonth() + 1)}`; render(); break; }
       case "gen-pw": { const inp = document.getElementsByName(el.dataset.target)[0]; if (inp) { inp.value = generateStrongPass(18); inp.type = "text"; inp.dispatchEvent(new Event("input", { bubbles: true })); showToast("Contraseña de 18 caracteres generada."); } break; }
       case "edit-module": { const m = modById(modId); if (m && canTouch()) openModuleEditor(markBuiltinFields(clone(m)), false); break; }
       case "new-module": if (canTouch()) openNewModulePicker(); break;
@@ -4082,7 +4300,13 @@
       case "fe-del": { const i = Number(el.dataset.i), f = modalCtx.draft.fields[i]; if (f.builtinKey) f.hidden = !f.hidden; else modalCtx.draft.fields.splice(i, 1); renderModuleEditor(); break; }
       case "fe-up": case "fe-down": { const i = Number(el.dataset.i), j = act === "fe-up" ? i - 1 : i + 1, fs = modalCtx.draft.fields; if (j < 0 || j >= fs.length) break; [fs[i], fs[j]] = [fs[j], fs[i]]; renderModuleEditor(); break; }
       case "fe-save": saveModuleEditor(); break;
-      case "fe-delete-module": {
+      case "fe-delete-module": { await deleteModuleFully(modalCtx.draft.id); break; }
+      case "mod-delete": await deleteModuleFully(modId); break;
+      case "mods-restore": await restoreRemovedMods(); break;
+      case "mhist": await openModulesHistory(); break;
+      case "mhist-restore": await restoreModulesHistory(Number(el.dataset.i)); break;
+      case "fin-acc": { const f = (S.filters.finanzas ||= { q: "", chip: "ALL" }); f.cuenta = el.dataset.val || ""; render(); break; }
+      case "fe-delete-module-old": {
         const d = modalCtx.draft, n = itemsOf(d.id).length;
         if (!(await askConfirm(`¿Eliminar el módulo ${d.name}?`, n ? `También se borrarán sus ${n} registro(s).` : "No tiene registros."))) { closeModal(); break; }
         if (n) { const { error } = await sb.from("mdz_items").delete().eq("module", d.id); if (error) { showToast(`No se pudo borrar: ${error.message}`); break; } }
@@ -4259,6 +4483,218 @@
     else if (t.dataset && t.dataset.vimpCol !== undefined && modalCtx && modalCtx.an) { modalCtx.an.roles[Number(t.dataset.vimpCol)] = t.value; renderVaultImport(); }
     else if (t.dataset && t.dataset.vimpRow !== undefined && modalCtx && modalCtx.entries) { modalCtx.entries[Number(t.dataset.vimpRow)].on = t.checked; const n = modalCtx.entries.filter(x => x.on).length, b = $("vimpSave"); b.disabled = !n; b.textContent = n ? `Cifrar e importar ${n}` : "Importar"; }
   });
+
+  // =========================================================================
+  // ARAÑA 3D (login): Three.js con metal PBR, túnel de concreto, luz volumétrica y polvo.
+  // Se carga aparte desde jsDelivr; mientras carga (o si falla, o en modo ligero) se ve la araña 2D.
+  // =========================================================================
+  window.S3D = (() => {
+    const URL3 = "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.min.js";
+    let T = null, state = "idle", renderer, scene, camera, rig, body, legs = [], accentMats = [], glowSprites = [], dust, beams = [], cv3, W3 = 0, H3 = 0, introT = -1, lastT = 0;
+    const LEGS = [ // patas del lado derecho: base, rodilla, tobillo, punta (x, y, z)
+      [[0.12, 0.28, 0.02], [0.5, 0.86, 0.5], [0.8, 1.02, 0.28], [0.98, 1.24, -0.2]],
+      [[0.17, 0.2, 0.02], [0.78, 0.56, 0.55], [1.14, 0.56, 0.3], [1.42, 0.46, -0.2]],
+      [[0.17, 0.08, 0.02], [0.74, -0.06, 0.55], [1.06, -0.38, 0.3], [1.26, -0.62, -0.2]],
+      [[0.12, -0.02, 0.02], [0.56, -0.5, 0.5], [0.8, -1.0, 0.28], [0.9, -1.34, -0.2]]
+    ];
+    function texCanvas(w, h, fn) { const c = document.createElement("canvas"); c.width = w; c.height = h; fn(c.getContext("2d"), w, h); const t = new T.CanvasTexture(c); return t; }
+    const radialTex = () => texCanvas(64, 64, (c, w) => { const g = c.createRadialGradient(w / 2, w / 2, 0, w / 2, w / 2, w / 2); g.addColorStop(0, "rgba(255,255,255,1)"); g.addColorStop(0.3, "rgba(255,255,255,0.45)"); g.addColorStop(1, "rgba(255,255,255,0)"); c.fillStyle = g; c.fillRect(0, 0, w, w); });
+    function build(THREE) {
+      T = THREE;
+      cv3 = document.createElement("canvas"); cv3.id = "spider3d"; cv3.setAttribute("aria-hidden", "true");
+      cv3.style.cssText = "position:fixed;inset:0;width:100%;height:100%;z-index:0;pointer-events:none;opacity:0;transition:opacity .9s ease";
+      const base = document.getElementById("spiderCanvas"); base.after(cv3);
+      renderer = new T.WebGLRenderer({ canvas: cv3, antialias: true, powerPreference: "high-performance" });
+      renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.5));
+      renderer.toneMapping = T.ACESFilmicToneMapping; renderer.toneMappingExposure = 1.15;
+      scene = new T.Scene(); scene.background = new T.Color(0x040506); scene.fog = new T.FogExp2(0x06090d, 0.075);
+      camera = new T.PerspectiveCamera(32, 1, 0.1, 120);
+      // reflejos del metal: un "estudio" pequeño con paneles de luz
+      const pm = new T.PMREMGenerator(renderer), env = new T.Scene();
+      env.add(new T.Mesh(new T.BoxGeometry(10, 10, 10), new T.MeshBasicMaterial({ color: 0x050607, side: T.BackSide })));
+      const panel = (w, h, col, k, x, y, z, ry) => { const m = new T.Mesh(new T.PlaneGeometry(w, h), new T.MeshBasicMaterial({ color: new T.Color(col).multiplyScalar(k), side: T.DoubleSide })); m.position.set(x, y, z); m.lookAt(0, 0, 0); if (ry) m.rotation.z = ry; env.add(m); };
+      panel(7, 2.2, 0xdfe8f2, 9, -2.5, 4.6, 2); panel(3, 7, 0xb8c6d4, 4, -4.8, 0, 0.5); panel(8, 3, 0x6d7a88, 1.6, 0, 1, -4.8); panel(3, 4, 0x9fb0c2, 2.5, 4.5, 2, 3); panel(0.5, 5, 0xff4f12, 5, 4.6, -0.5, -1); panel(6, 0.4, 0xffffff, 3, 0, -4.8, 3);
+      scene.environment = pm.fromScene(env, 0.035).texture;
+      // materiales
+      const metal = new T.MeshStandardMaterial({ color: 0xc6ccd4, metalness: 1, roughness: 0.2 });
+      const metalF = new T.MeshStandardMaterial({ color: 0x8e96a0, metalness: 1, roughness: 0.3, flatShading: true });
+      const dark = new T.MeshStandardMaterial({ color: 0x2b3036, metalness: 0.95, roughness: 0.35, flatShading: true });
+      const acc = () => { const m = new T.MeshStandardMaterial({ color: 0xff3d00, emissive: 0xff3d00, emissiveIntensity: 1.2, roughness: 0.4, metalness: 0 }); accentMats.push(m); return m; };
+      const noise = texCanvas(256, 256, (c, w, h) => { const d = c.createImageData(w, h); for (let i = 0; i < d.data.length; i += 4) { const v = 110 + Math.random() * 90; d.data[i] = d.data[i + 1] = d.data[i + 2] = v; d.data[i + 3] = 255; } c.putImageData(d, 0, 0); for (let k = 0; k < 40; k++) { c.fillStyle = `rgba(0,0,0,${Math.random() * 0.25})`; c.fillRect(Math.random() * w, Math.random() * h, 2 + Math.random() * 60, 1 + Math.random() * 3); } });
+      noise.wrapS = noise.wrapT = T.RepeatWrapping; noise.repeat.set(2, 2);
+      const concrete = new T.MeshStandardMaterial({ color: 0x2f343b, roughness: 0.92, metalness: 0.12, map: noise, bumpMap: noise, bumpScale: 0.04 });
+      // ----- túnel hexagonal -----
+      const tun = new T.Group(); tun.position.set(0.7, 0.35, 0); scene.add(tun);
+      const R0 = 3.1, beamG = new T.BoxGeometry(1, 0.55, 0.7), railG = new T.BoxGeometry(0.28, 0.28, 1);
+      for (let k = 0; k < 11; k++) {
+        const z = -2.6 - k * 2.3, r = R0;
+        for (let i = 0; i < 6; i++) {
+          const a0 = i / 6 * Math.PI * 2 + Math.PI / 6, a1 = (i + 1) / 6 * Math.PI * 2 + Math.PI / 6;
+          const x0 = Math.cos(a0) * r, y0 = Math.sin(a0) * r, x1 = Math.cos(a1) * r, y1 = Math.sin(a1) * r;
+          const m = new T.Mesh(beamG, concrete); m.position.set((x0 + x1) / 2, (y0 + y1) / 2, z); m.scale.x = Math.hypot(x1 - x0, y1 - y0) + 0.5; m.rotation.z = Math.atan2(y1 - y0, x1 - x0); tun.add(m);
+          
+        }
+      }
+      // telarañas en las esquinas del túnel
+      const webPts = [];
+      for (let n = 0; n < 7; n++) { const a = n / 7 * 6.283 + 0.4, ax = Math.cos(a) * R0 * 0.92, ay = Math.sin(a) * R0 * 0.92, z = -1 - n * 2.6; for (let k = 0; k < 10; k++) { const b = a + Math.PI + (Math.random() - 0.5) * 1.8, l = 0.6 + Math.random() * 1.6; webPts.push(ax, ay, z, ax + Math.cos(b) * l, ay + Math.sin(b) * l, z + (Math.random() - 0.5) * 0.6); } }
+      const wg = new T.BufferGeometry(); wg.setAttribute("position", new T.Float32BufferAttribute(webPts, 3));
+      tun.add(new T.LineSegments(wg, new T.LineBasicMaterial({ color: 0xdfe6ee, transparent: true, opacity: 0.16 })));
+      // ----- araña -----
+      rig = new T.Group(); scene.add(rig); body = new T.Group(); rig.add(body);
+      const lathe = (pts, seg) => new T.LatheGeometry(pts.map(([r, y]) => new T.Vector2(r, y)), seg);
+      const abd = new T.Mesh(lathe([[0, -0.56], [0.17, -0.5], [0.3, -0.3], [0.34, -0.04], [0.3, 0.2], [0.18, 0.36], [0.02, 0.42]], 16), metal); abd.position.y = -0.46; abd.scale.z = 0.82; abd.rotation.y = Math.PI / 6; body.add(abd);
+      for (const sd of [-1, 1]) { const sp = new T.Mesh(new T.BoxGeometry(0.018, 0.34, 0.03), acc()); sp.position.set(sd * 0.07, -0.44, 0.27); sp.rotation.z = sd * 0.12; sp.rotation.y = sd * 0.25; body.add(sp); }
+      const vent = new T.Mesh(new T.BoxGeometry(0.2, 0.03, 0.03), acc()); vent.position.set(0, -0.82, 0.2); vent.rotation.x = -0.5; body.add(vent);
+            const ped = new T.Mesh(new T.CylinderGeometry(0.06, 0.08, 0.14, 6), dark); ped.position.y = 0.02; body.add(ped);
+      const ceph = new T.Mesh(lathe([[0, -0.2], [0.17, -0.16], [0.22, 0.0], [0.18, 0.15], [0.09, 0.24], [0.02, 0.26]], 14), metal); ceph.position.y = 0.24; ceph.scale.z = 0.72; ceph.rotation.y = Math.PI / 6; body.add(ceph);
+      
+      const eyeG = new T.SphereGeometry(1, 12, 8), glowT = radialTex();
+      for (const [x, y, z, r] of [[-0.04, 0.42, 0.11, 0.024], [0.04, 0.42, 0.11, 0.024], [-0.09, 0.39, 0.1, 0.016], [0.09, 0.39, 0.1, 0.016], [-0.05, 0.36, 0.14, 0.013], [0.05, 0.36, 0.14, 0.013]]) {
+        const e = new T.Mesh(eyeG, acc()); e.position.set(x, y, z); e.scale.setScalar(r); body.add(e);
+        const s = new T.Sprite(new T.SpriteMaterial({ map: glowT, color: 0xff5a1f, transparent: true, opacity: 0.85, blending: T.AdditiveBlending, depthWrite: false })); s.position.set(x, y, z + 0.02); s.scale.setScalar(r * 7); body.add(s); glowSprites.push(s);
+      }
+      for (const sd of [-1, 1]) { const f = new T.Mesh(new T.ConeGeometry(0.028, 0.14, 5), metal); f.position.set(sd * 0.045, 0.5, 0.06); f.rotation.z = -sd * 0.25; f.rotation.x = 0.35; body.add(f); }
+      { const s = new T.Sprite(new T.SpriteMaterial({ map: glowT, color: 0xff4f12, transparent: true, opacity: 0.5, blending: T.AdditiveBlending, depthWrite: false })); s.position.set(0, -0.46, 0.3); s.scale.set(0.35, 0.6, 1); body.add(s); glowSprites.push(s); }
+      // patas: 3 segmentos facetados + articulaciones + filo naranja
+      const segG = [new T.CylinderGeometry(0.026, 0.034, 1, 8), new T.CylinderGeometry(0.017, 0.025, 1, 8), new T.CylinderGeometry(0.003, 0.016, 1, 8)], trimG = new T.CylinderGeometry(0.007, 0.007, 1, 4), jointG = new T.IcosahedronGeometry(1, 0);
+      for (const side of [-1, 1]) LEGS.forEach((P, i) => {
+        const L = { side, i, P, segs: [], trims: [], joints: [] };
+        for (let k = 0; k < 3; k++) { const m = new T.Mesh(segG[k], metal); rig.add(m); L.segs.push(m); if (k < 2) { const tr = new T.Mesh(trimG, acc()); rig.add(tr); L.trims.push(tr); } }
+        for (let k = 0; k < 2; k++) { const j = new T.Mesh(jointG, dark); j.scale.setScalar(k ? 0.03 : 0.042); rig.add(j); L.joints.push(j); }
+        legs.push(L);
+      });
+      // hilo y telaraña detrás de la araña
+      const th = new T.BufferGeometry(); th.setAttribute("position", new T.Float32BufferAttribute([0, 0.5, 0, 0, 30, 0], 3));
+      rig.add(new T.Line(th, new T.LineBasicMaterial({ color: 0xe8edf2, transparent: true, opacity: 0.5 })));
+      const wp = [], cz = -0.22;
+      for (let k = 0; k < 14; k++) { const a = k / 14 * 6.283; wp.push(0, 0, cz, Math.cos(a) * 9, Math.sin(a) * 9, cz); }
+      for (let r = 0.5; r < 8; r *= 1.3) for (let k = 0; k < 14; k++) { const a0 = k / 14 * 6.283, a1 = (k + 1) / 14 * 6.283; wp.push(Math.cos(a0) * r, Math.sin(a0) * r, cz, Math.cos(a1) * r * 1.02, Math.sin(a1) * r * 1.02, cz); }
+      const wgeo = new T.BufferGeometry(); wgeo.setAttribute("position", new T.Float32BufferAttribute(wp, 3));
+      const web = new T.LineSegments(wgeo, new T.LineBasicMaterial({ color: 0xd8e0e8, transparent: true, opacity: 0.13 })); web.position.set(0, -0.1, 0); scene.add(web);
+      // luces
+      scene.add(new T.HemisphereLight(0x8ea2b6, 0x050505, 0.12));
+      const key = new T.SpotLight(0xe4edf6, 320, 40, 0.3, 0.8, 1.6); key.position.set(-5, 8, 7); key.target.position.set(0, 0, 0); scene.add(key, key.target);
+      const rim = new T.PointLight(0xff4f12, 10, 3.2, 1.8); rim.position.set(1.6, -0.3, -0.5); scene.add(rim);
+      const deep = new T.PointLight(0xa8bccf, 140, 30, 1.3); deep.position.set(0.7, 0.4, -20); scene.add(deep);
+      const fill = new T.PointLight(0xc0d0e0, 6, 10, 1.5); fill.position.set(-2, -1.5, 4); scene.add(fill);
+      // haces de luz volumétrica
+      const beamT = texCanvas(4, 128, (c, w, h) => { const g = c.createLinearGradient(0, 0, 0, h); g.addColorStop(0, "rgba(255,255,255,0)"); g.addColorStop(0.25, "rgba(255,255,255,0.9)"); g.addColorStop(1, "rgba(255,255,255,0)"); c.fillStyle = g; c.fillRect(0, 0, w, h); });
+      for (const [x, rz, w, o] of [[-1.6, -0.5, 1.8, 0.22], [-0.2, -0.42, 1.1, 0.16], [1.2, -0.36, 0.8, 0.1]]) {
+        const m = new T.Mesh(new T.CylinderGeometry(w * 0.25, w, 18, 20, 1, true), new T.MeshBasicMaterial({ color: 0xdfe9f4, alphaMap: beamT, transparent: true, opacity: o, blending: T.AdditiveBlending, depthWrite: false, side: T.DoubleSide, fog: false }));
+        m.position.set(x, 3, -1.5); m.rotation.z = rz; scene.add(m); beams.push([m, o]);
+      }
+      // polvo en suspensión
+      const N = 420, dp = new Float32Array(N * 3); for (let i = 0; i < N; i++) { dp[i * 3] = (Math.random() - 0.5) * 7; dp[i * 3 + 1] = (Math.random() - 0.5) * 6; dp[i * 3 + 2] = -6 + Math.random() * 8; }
+      const dg = new T.BufferGeometry(); dg.setAttribute("position", new T.BufferAttribute(dp, 3));
+      dust = new T.Points(dg, new T.PointsMaterial({ size: 0.025, map: glowT, color: 0xd6e0ea, transparent: true, opacity: 0.55, blending: T.AdditiveBlending, depthWrite: false }));
+      scene.add(dust);
+    }
+    const _a = () => new T.Vector3(), up = () => new T.Vector3(0, 1, 0), zA = () => new T.Vector3(0, 0, 1);
+    function place(m, a, b, extra) { // coloca un cilindro de altura 1 entre a y b
+      const d = _a().subVectors(b, a), len = d.length(); m.position.copy(a).addScaledVector(d, 0.5); if (extra) m.position.add(extra);
+      m.quaternion.setFromUnitVectors(up(), d.normalize()); m.scale.set(1, len, 1);
+    }
+    function legPose(t, alarm) {
+      for (const L of legs) {
+        const ph = L.i * 1.9 + (L.side > 0 ? 0 : 2.6), sw = Math.sin(t * 1.5 + ph) * 0.03 + (alarm ? Math.sin(t * 40 + ph) * 0.04 : 0);
+        const V = L.P.map(([x, y, z], k) => new T.Vector3(L.side * (x + (k ? sw * k * 0.5 : 0)), y + (k ? sw * k * 0.35 * (L.i < 2 ? 1 : -1) : 0), z + (k === 1 ? Math.sin(t * 1.5 + ph) * 0.04 : 0)));
+        for (let k = 0; k < 3; k++) {
+          place(L.segs[k], V[k], V[k + 1]);
+          if (k < 2) { const d = _a().subVectors(V[k + 1], V[k]).normalize(), perp = _a().crossVectors(d, zA()).normalize().multiplyScalar((k ? 0.02 : 0.028) * -L.side); place(L.trims[k], V[k].clone().addScaledVector(d, 0.08), V[k + 1].clone().addScaledVector(d, -0.08), perp.add(new T.Vector3(0, 0, 0.012))); }
+        }
+        L.joints[0].position.copy(V[1]); L.joints[1].position.copy(V[2]);
+      }
+    }
+    function frame(now, st) {
+      const W = st.W, H = st.H, t = now / 1000;
+      if (W !== W3 || H !== H3) { W3 = W; H3 = H; renderer.setSize(W, H, false); }
+      if (introT < 0) introT = t;
+      const intro = st.reduce ? 1 : Math.min(1, (t - introT) / 1.9), ease = 1 - Math.pow(1 - intro, 3);
+      const { S, sx, sy } = st.L, fov = 32;
+      const d = H / (2 * S * Math.tan(fov * Math.PI / 360));
+      scene.fog.density = 0.48 / d; camera.fov = fov; camera.aspect = W / H; camera.near = 0.1; camera.far = d + 60;
+      camera.position.set(st.look.x * 0.5, -st.look.y * 0.35, d); camera.lookAt(0, 0, 0);
+      camera.setViewOffset(W, H, W / 2 - sx, H / 2 - sy, W, H); camera.updateProjectionMatrix();
+      rig.rotation.y = 0.32 + st.look.x * 0.28; rig.rotation.x = -0.12 - st.look.y * 0.12;
+      let y = Math.sin(t * 0.8) * 0.025 + (1 - ease) * 5;
+      if (st.enterT) y += Math.pow(Math.min(1, (t - st.enterT) / 0.8), 2) * 6;
+      rig.position.set(st.alarm ? Math.sin(t * 55) * 0.02 : 0, y, 0);
+      body.scale.setScalar(1 + Math.sin(t * 1.4) * 0.008);
+      legPose(t, st.alarm);
+      const pulse = 0.6 + 0.4 * Math.sin(t * 2), col = st.alarm ? 0xff2a2a : 0xff3d00;
+      for (const m of accentMats) { m.emissive.setHex(col); m.color.setHex(col); m.emissiveIntensity = 0.9 + pulse * 0.8; }
+      for (const s of glowSprites) { s.material.color.setHex(col); s.material.opacity = 0.45 + pulse * 0.4; }
+      for (const [m, o] of beams) m.material.opacity = o * (0.75 + 0.25 * Math.sin(t * 0.7 + m.position.x));
+      dust.rotation.y = t * 0.02; dust.position.y = Math.sin(t * 0.15) * 0.2;
+      renderer.render(scene, camera);
+      if (cv3.style.opacity !== "1") cv3.style.opacity = "1";
+    }
+    return {
+      on(st) {
+        if (st.lite || st.mode !== "login" || state === "failed") { if (cv3) cv3.style.display = "none"; return false; }
+        if (state === "idle") { state = "loading"; import(URL3).then(m => { try { build(m); state = "ready"; st.onReady && st.onReady(); } catch (e) { state = "failed"; console.warn("3D no disponible", e); } }).catch(() => { state = "failed"; }); }
+        if (state !== "ready") return false;
+        cv3.style.display = ""; return true;
+      },
+      frame,
+      ready: () => state === "ready"
+    };
+  })();
+
+  // =========================================================================
+  // VITRINA DE MÓDULOS (estilo caja de juguete coleccionable): una figura por módulo.
+  // Solo en el Resumen. Tocar una caja abre ese módulo (usa la misma navegación del dock).
+  // =========================================================================
+  function toyFigure(color, icon, n) {
+    const id = "tf" + n, v = n % 3, c = /^#[0-9a-f]{3,8}$/i.test(color || "") ? color : "#ff4f12";
+    const ico = /^i-[a-z-]+$/.test(icon || "") ? `<svg x="40" y="62" width="20" height="20" viewBox="0 0 24 24" style="color:#0b0c0e"><use href="#${icon}"/></svg>` : "";
+    const extra = v === 0 ? `<rect x="48.5" y="4" width="3" height="10" rx="1.5" fill="#9aa1aa"/><circle cx="50" cy="4" r="3" fill="${c}"/>`
+      : v === 1 ? `<rect x="24" y="24" width="7" height="16" rx="3.5" fill="url(#${id}h)"/><rect x="69" y="24" width="7" height="16" rx="3.5" fill="url(#${id}h)"/>`
+      : `<path d="M34 16 Q50 6 66 16" stroke="${c}" stroke-width="3" fill="none" stroke-linecap="round"/>`;
+    return `<svg class="toy-fig" viewBox="0 0 100 132" aria-hidden="true">
+      <defs>
+        <linearGradient id="${id}h" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset=".55" stop-color="#c9ced5"/><stop offset="1" stop-color="#7d848e"/></linearGradient>
+        <linearGradient id="${id}s" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#eef0f3"/><stop offset="1" stop-color="#8e959e"/></linearGradient>
+        <linearGradient id="${id}v" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="${c}"/><stop offset="1" stop-color="#050505"/></linearGradient>
+        <linearGradient id="${id}d" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2a2e35"/><stop offset="1" stop-color="#0b0c0f"/></linearGradient>
+      </defs>
+      <ellipse cx="50" cy="126" rx="26" ry="4" fill="rgba(0,0,0,.45)"/>
+      <rect x="35" y="94" width="13" height="30" rx="5" fill="url(#${id}d)"/><rect x="52" y="94" width="13" height="30" rx="5" fill="url(#${id}d)"/>
+      <rect x="35" y="104" width="13" height="4" fill="${c}" opacity=".85"/><rect x="52" y="104" width="13" height="4" fill="${c}" opacity=".85"/>
+      <rect x="30" y="52" width="40" height="8" rx="4" fill="#3a3f47"/>
+      <path d="M32 56 Q32 52 36 52 H64 Q68 52 68 56 L71 94 Q71 98 67 98 H33 Q29 98 29 94 Z" fill="url(#${id}s)"/>
+      <rect x="22" y="56" width="11" height="32" rx="5.5" transform="rotate(8 27 56)" fill="url(#${id}s)"/><rect x="67" y="56" width="11" height="32" rx="5.5" transform="rotate(-8 73 56)" fill="url(#${id}s)"/>
+      <circle cx="24" cy="90" r="6" fill="#2a2e35"/><circle cx="76" cy="90" r="6" fill="#2a2e35"/>
+      <circle cx="50" cy="72" r="13" fill="${c}"/><circle cx="50" cy="72" r="13" fill="none" stroke="rgba(255,255,255,.5)" stroke-width="1"/>
+      ${ico}
+      ${extra}
+      <circle cx="50" cy="32" r="22" fill="url(#${id}h)"/>
+      <rect x="35" y="24" width="30" height="17" rx="8.5" fill="url(#${id}v)"/>
+      <path d="M39 28 Q44 26 50 27" stroke="rgba(255,255,255,.75)" stroke-width="2" fill="none" stroke-linecap="round"/>
+      <ellipse cx="42" cy="18" rx="7" ry="3.5" fill="rgba(255,255,255,.6)" transform="rotate(-20 42 18)"/>
+    </svg>`;
+  }
+  function shelfHTML() {
+    const mods = enabledModules();
+    if (!mods.length) return "";
+    const cards = mods.map((m, k) => {
+      const n = itemsOf(m.id).length, code = `MDZ-${String(k + 1).padStart(2, "0")}`;
+      return `<button type="button" class="toy" data-act="nav" data-route="${escapeAttr(m.id)}" style="--mc:${escapeAttr(m.color || "#ff4f12")}" aria-label="Abrir ${escapeAttr(m.name)}">
+        <span class="toy-hang" aria-hidden="true"></span>
+        <span class="toy-top"><b>${code}</b><span title="${n} ${n === 1 ? "registro" : "registros"}">◆ ${n}</span></span>
+        <span class="toy-blister">${toyFigure(m.color, m.icon, k)}</span>
+        <span class="toy-label"><b>${escapeHtml(m.name)}</b><small>Edición coleccionable · Sanctuary</small></span>
+      </button>`;
+    }).join("");
+    return `<div class="shelf-head"><div><span class="shelf-dot"></span>Tu colección</div><small>${mods.length} módulos · desliza →</small></div><div class="shelf-row">${cards}</div>`;
+  }
+  function renderShelf() {
+    const el = document.getElementById("toyShelf"); if (!el) return;
+    const show = S.key && S.route === "home" && !S.query;
+    el.hidden = !show; el.innerHTML = show ? shelfHTML() : "";
+  }
+  render = (orig => function () { const r = orig.apply(this, arguments); try { renderShelf(); } catch (e) { console.warn(e); } return r; })(render);
 
 </script>
 </body>
