@@ -377,6 +377,16 @@
     .fe-row .opts label { display: inline-flex; align-items: center; gap: 5px; cursor: pointer; }
     .fe-row input, .fe-row select { padding: 9px 10px; font-size: 0.82rem; }
     .fe-btns { display: inline-flex; gap: 4px; }
+    /* MDZ_PATCH_V59 tabla editable */
+    .tbl-tools { display: flex; flex-wrap: wrap; gap: 8px; margin: 10px 0 0; }
+    .th-tools { display: inline-flex; gap: 2px; margin-left: 6px; vertical-align: middle; }
+    .th-tools button, .td-tools button { width: 22px; height: 22px; display: inline-grid; place-items: center; border: 1px solid var(--line-2, rgba(255,255,255,.15)); background: #0b0b0b; color: var(--ink-2); font-size: 0.7rem; line-height: 1; padding: 0; cursor: pointer; }
+    .th-tools button:hover, .td-tools button:hover { color: var(--acc); border-color: var(--acc); }
+    .th-tools button:disabled, .td-tools button:disabled { opacity: .3; cursor: default; }
+    td.td-tools { white-space: nowrap; width: 1%; }
+    td.td-tools > span { display: inline-flex; gap: 4px; }
+    .td-tools button.del:hover { color: var(--bad, #ff5a5a); border-color: var(--bad, #ff5a5a); }
+    @media (max-width: 720px) { .th-tools button, .td-tools button { width: 30px; height: 30px; font-size: 0.85rem; } }
     .tpl-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 8px; margin-top: 14px; }
     .tpl { display: flex; flex-direction: column; gap: 4px; padding: 12px; border-radius: 14px; text-align: left; background: rgba(255, 255, 255, 0.05); border: 1px solid rgba(255, 255, 255, 0.1); }
     .tpl:hover { border-color: color-mix(in srgb, var(--acc) 60%, transparent); background: rgba(255, 255, 255, 0.09); }
@@ -726,6 +736,48 @@
     @media (max-height: 760px) and (min-width: 561px) {
       .login-title h1 { font-size: clamp(3rem, 9vw, 6.5rem); }
     }
+    /* v5.8 · modo ligero (tablets y celulares con poca memoria): sin desenfoques ni animaciones pesadas */
+    .beast-ctl > .beast-lite { font-size: 0.8rem; }
+    .beast-ctl > .beast-lite.on { color: #000; background: var(--brand); }
+    body.lite *, body.lite *::before, body.lite *::after { backdrop-filter: none !important; -webkit-backdrop-filter: none !important; }
+    body.lite::after, body.lite.in-app::before, body.lite .lg::after { display: none !important; }
+    body.lite .shell > *, body.lite .login-title, body.lite .login-title h1, body.lite #loginModalCard, body.lite .modal-card, body.lite .status-dot { animation: none !important; filter: none !important; }
+    body.lite .modal-backdrop { background: rgba(0, 0, 0, 0.88); }
+    body.lite .card, body.lite .panel, body.lite .dock, body.lite .topbar { box-shadow: none !important; }
+    body.lite #spiderCanvas { transition: none; }
+    /* v5.8 · tarjeta de acceso con esquinas cortadas y marcas de HUD */
+    #loginModalCard { position: relative; clip-path: polygon(0 0, calc(100% - 22px) 0, 100% 22px, 100% 100%, 22px 100%, 0 calc(100% - 22px)); border-color: rgba(255, 79, 18, 0.35); background: linear-gradient(180deg, rgba(14, 6, 2, 0.9), rgba(0, 0, 0, 0.92)); }
+    #loginModalCard::before { content: ""; position: absolute; inset: 0; pointer-events: none; background:
+      linear-gradient(var(--brand), var(--brand)) top left / 26px 2px no-repeat, linear-gradient(var(--brand), var(--brand)) top left / 2px 26px no-repeat,
+      linear-gradient(var(--brand), var(--brand)) bottom right / 26px 2px no-repeat, linear-gradient(var(--brand), var(--brand)) bottom right / 2px 26px no-repeat ; }
+    #loginModalCard::after { content: ""; position: absolute; left: 0; right: 0; top: 0; height: 1px; pointer-events: none; background: linear-gradient(90deg, transparent, var(--brand), transparent); opacity: 0.8; animation: cardScan 4.5s linear infinite; }
+    @keyframes cardScan { 0% { top: 0; opacity: 0; } 8% { opacity: 0.8; } 92% { opacity: 0.8; } 100% { top: 100%; opacity: 0; } }
+    body.lite #loginModalCard::after { display: none; }
+    /* v6 · login "liquid glass": vidrio translúcido, tipografía grande y limpia, sin glitch ni píxeles */
+    body:not(.in-app) .login-title h1 { animation: none !important; text-shadow: none !important; clip-path: none !important; transform: none; font-weight: 800; letter-spacing: -0.065em; color: #eef1f4; background: linear-gradient(180deg, #ffffff 0%, #dfe4e9 55%, #8f979f 100%); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; filter: drop-shadow(0 10px 40px rgba(0, 0, 0, 0.6)); }
+    body:not(.in-app) .login-title h1::after { content: "®"; font-size: 0.14em; vertical-align: top; letter-spacing: 0; margin-left: 0.15em; -webkit-text-fill-color: var(--brand); }
+    body.auth-alert-red:not(.in-app) .login-title h1 { background: linear-gradient(180deg, #ff9a9a, #ff3b3b); -webkit-background-clip: text; background-clip: text; }
+    .lt-kicker .px-mark { display: none; }
+    .lt-kicker::before { content: ""; display: inline-block; width: 7px; height: 7px; border-radius: 50%; background: var(--brand); box-shadow: 0 0 12px var(--brand); margin-right: 10px; vertical-align: middle; }
+    #totpModal #loginModalCard { clip-path: none; border-radius: 30px !important; border: 1px solid rgba(255, 255, 255, 0.16); background: linear-gradient(155deg, rgba(255, 255, 255, 0.12), rgba(255, 255, 255, 0.035) 38%, rgba(255, 255, 255, 0.06)); box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.28), inset 0 -1px 0 rgba(255, 255, 255, 0.06), 0 40px 90px rgba(0, 0, 0, 0.6); backdrop-filter: blur(24px) saturate(170%); -webkit-backdrop-filter: blur(24px) saturate(170%); }
+    #totpModal #loginModalCard::before { z-index: 0; inset: 0; width: auto; height: auto; border: 0; border-radius: inherit !important; background: radial-gradient(120% 60% at 0% 0%, rgba(255, 255, 255, 0.14), transparent 55%), radial-gradient(80% 50% at 100% 100%, rgba(255, 92, 26, 0.10), transparent 60%); }
+    #totpModal #loginModalCard::after { display: none; }
+    #totpModal #loginModalCard > * { position: relative; z-index: 1; }
+    #totpModal .login-head p::before, #totpModal .field > label::before { content: none; }
+    #totpModal .status-pill, #totpModal .beast-ctl { border-radius: 999px !important; }
+    #totpModal input, #totpModal .input-wrap, #totpModal .totp-input { border-radius: 16px !important; }
+    #totpModal input, #totpModal .totp-input { background: rgba(255, 255, 255, 0.05) !important; border-color: rgba(255, 255, 255, 0.13) !important; }
+    #totpModal input:focus, #totpModal .totp-input:focus { border-color: rgba(255, 92, 26, 0.8) !important; box-shadow: 0 0 0 4px rgba(255, 92, 26, 0.16) !important; }
+    #totpModal .totp-box { border-radius: 20px !important; background: rgba(255, 255, 255, 0.035); border-color: rgba(255, 255, 255, 0.1); }
+    #totpModal .timer-bar, #totpModal .timer-fill { border-radius: 99px !important; }
+    #totpModal .btn-login { border-radius: 999px !important; background: linear-gradient(180deg, #ff7a3d, #ff4f12 55%, #e03d00); box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.45), 0 12px 34px rgba(255, 79, 18, 0.35); color: #fff; }
+    #totpModal .btn-login:hover { filter: brightness(1.08); }
+    .beast-ctl { border-radius: 999px; background: rgba(255, 255, 255, 0.07); border-color: rgba(255, 255, 255, 0.14); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); }
+    .beast-ctl > [data-beast], .beast-ctl .beast-dots, .beast-ctl .beast-name { display: none; }
+    .beast-ctl > .beast-lite { display: inline-flex; align-items: center; height: 28px; border-radius: 999px; width: auto; padding: 0 12px; gap: 6px; font-size: 0.68rem; letter-spacing: 0.12em; }
+    .beast-ctl > .beast-lite::after { content: "LIGERO"; }
+    body.lite #totpModal #loginModalCard { background: rgba(22, 24, 28, 0.94); }
+    body.lite .beast-ctl { background: rgba(20, 22, 26, 0.94); }
   </style>
 </head>
 <body class="locked-screen">
@@ -763,6 +815,7 @@
     <symbol id="i-paw" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8"><ellipse cx="7" cy="9" rx="1.8" ry="2.3"/><ellipse cx="17" cy="9" rx="1.8" ry="2.3"/><ellipse cx="10.2" cy="5.5" rx="1.7" ry="2.2"/><ellipse cx="13.8" cy="5.5" rx="1.7" ry="2.2"/><path d="M12 12c-3 0-5.5 3.4-5.5 5.5 0 2 2 2.5 3 2 1.2-.5 1.7-.8 2.5-.8s1.3.3 2.5.8c1 .5 3 0 3-2C17.5 15.4 15 12 12 12Z"/></g></symbol>
     <symbol id="i-book" viewBox="0 0 24 24"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v15H6.5A2.5 2.5 0 0 0 4 20.5v-15ZM4 20.5A2.5 2.5 0 0 0 6.5 23H20v-5M8 7.5h8" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"/></symbol>
     <symbol id="i-repeat" viewBox="0 0 24 24"><path d="M17 3l3 3-3 3M4 11V9a3 3 0 0 1 3-3h13M7 21l-3-3 3-3M20 13v2a3 3 0 0 1-3 3H4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-fuel" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 21V5a2 2 0 0 1 2-2h6a2 2 0 0 1 2 2v16"/><path d="M3 21h12"/><path d="M6.5 7h5v4h-5z"/><path d="M14 9h2a2 2 0 0 1 2 2v5a1.5 1.5 0 0 0 3 0V8l-3-3"/></g></symbol>
     <symbol id="i-bolt" viewBox="0 0 24 24"><path d="M13 2.5L4.5 13.5H11l-1 8 8.5-11H12l1-8Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></symbol>
     <symbol id="i-pin" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M12 21s-6.5-5.6-6.5-11a6.5 6.5 0 0 1 13 0c0 5.4-6.5 11-6.5 11z"/><circle cx="12" cy="10" r="2.4"/></g></symbol>
     <symbol id="i-target" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="4.5"/><circle cx="12" cy="12" r="1.2" fill="currentColor"/></g></symbol>
@@ -832,7 +885,7 @@
       <div id="totpErrorMsg" class="error-msg" role="alert"></div>
       <button type="submit" class="btn btn-solid btn-login" id="btnLogin">Entrar <span aria-hidden="true">→</span></button>
     </form>
-    <div class="login-foot"><span>Cifrado AES-256 en tu dispositivo</span><span>2FA · v5.7</span></div>
+    <div class="login-foot"><span>Cifrado AES-256 en tu dispositivo</span><span>2FA · v6.0</span></div>
   </div>
 </div>
 <div class="beast-ctl" id="beastCtl" role="group" aria-label="Criatura del login">
@@ -841,8 +894,9 @@
   <button type="button" data-beast="next" aria-label="Criatura siguiente">▶</button>
   <span class="beast-dots" id="beastDots"></span>
   <button type="button" data-beast="auto" id="beastAuto" aria-label="Fijar esta criatura">❚❚</button>
+  <button type="button" id="beastLite" class="beast-lite" aria-pressed="false" aria-label="Modo ligero" title="Activar modo ligero">⚡</button>
 </div>
-<div class="corner-tag ct-l" aria-hidden="true">MDZ™ // LIMA</div><div class="corner-tag ct-r" aria-hidden="true">v5.7 · AES-256</div>
+<div class="corner-tag ct-l" aria-hidden="true">MDZ™ // LIMA</div><div class="corner-tag ct-r" aria-hidden="true">v6.0 · AES-256</div>
 
 <div id="modal" class="modal-backdrop" role="dialog" aria-modal="true"><div class="modal-card lg" id="modalCard"></div></div>
 <div id="toast" class="toast lg" role="status"></div>
@@ -1060,7 +1114,7 @@
   //   lienzo aparte = ojos y detalles naranjas
   // =========================================================================
   const BEASTS = [
-    { id: "arana",     name: "Araña",     guard: "La araña vigila la puerta.",      body: " .:-=coO0#@", leg: " .:/>>o", bg: " ..-" },
+    { id: "arana",     name: "Araña",     guard: "La araña vigila la puerta.",      body: " .:-=coO0#@", leg: " .:/>>o", bg: " ..-", real: "solid" },
     { id: "medusa",    name: "Medusa",    guard: "La medusa vigila la puerta.",     body: " .:~=oO0@@", leg: " .:;|!i", bg: " .°o", real: "glass" },
     { id: "pulpo",     name: "Pulpo",     guard: "El pulpo vigila la puerta.",      body: " .:-=oO0#@", leg: " .:~=oO", bg: " .°o", real: "solid" },
     { id: "tiburon",   name: "Tiburón",   guard: "El tiburón vigila la puerta.",    body: " .:-=+*#%@", leg: " .:/<<#", bg: " .~-", real: "solid" },
@@ -1077,15 +1131,16 @@
     const DENSE = " .:;+*oxO0#%@";
     const ROTATE_MS = 5000, FADE_S = 0.9;
     let W = 0, H = 0, dpr = 1, cw = 9, ch = 14, cols = 0, rows = 0, fs = 15, bg = null, dither = null, grain = null;
+    let lite = false, slowF = 0, costEma = 0, gapEma = 0;
     let mode = "login", alarm = 0, enterT = 0, running = false, last = 0, raf = 0;
     let ptr = { x: -1, y: -1, t: 0 }, look = { x: 0, y: 0 }, flick = 0;
     const startIdx = Math.max(0, BEASTS.findIndex(b => b.id === prefs.beast));
-    let cur = prefs.beast === "auto" || startIdx < 0 ? 0 : startIdx, prev = cur, fadeT = -99, lastSwap = performance.now();
+    let cur = 0, prev = cur, fadeT = -99, lastSwap = performance.now();
 
     function resize() {
-      dpr = Math.min(2, window.devicePixelRatio || 1);
+      dpr = lite ? 1 : Math.min(2, window.devicePixelRatio || 1);
       W = Math.min(window.innerWidth, document.documentElement.clientWidth || window.innerWidth); H = window.innerHeight; // en iPhone, el ancho real de la pantalla
-      cw = W < 560 ? 6 : 7; // celdas pequeñas: más detalle en las criaturas
+      cw = lite ? (W < 560 ? 7 : 9) : W < 560 ? 6 : 7; // celdas pequeñas: más detalle; en modo ligero, menos celdas
       fs = Math.round(cw / 0.6); ch = Math.round(fs * 0.98);
       cols = Math.ceil(W / cw); rows = Math.ceil(H / ch);
       cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr);
@@ -1200,23 +1255,66 @@
     }
     const DRAW = {
       arana(b, a, t, R) {
-        b.strokeStyle = RR(150); b.lineWidth = cw * 0.7; b.beginPath(); b.moveTo(0, -H * 2); b.lineTo(0, -R * 0.2); b.stroke(); // hilo
-        b.strokeStyle = RR(255); b.fillStyle = RR(255);
-        const bases = [-1.05, -0.45, 0.15, 0.7], lens = [1.55, 1.25, 1.2, 1.5];
-        for (const side of [-1, 1]) for (let i = 0; i < 4; i++) leg(b, side * R * 0.14, -R * 0.18 + i * R * 0.07, side, bases[i], R * lens[i], t, i * 1.3 + (side > 0 ? 0 : 2.1), R * 0.075);
-        b.lineWidth = R * 0.045;
-        for (const side of [-1, 1]) { b.beginPath(); b.moveTo(side * R * 0.08, -R * 0.32); b.quadraticCurveTo(side * R * 0.2, -R * 0.5, side * R * 0.12, -R * 0.6); b.stroke(); }
-        const br = 1 + Math.sin(t * 1.6) * 0.015;
-        b.fillStyle = grad(b, -R * 0.14, R * 0.18, R * 0.04, 0, R * 0.45, R * 0.55, 255, 55); ell(b, 0, R * 0.46, R * 0.38 * br, R * 0.5 * br);
-        b.fillStyle = grad(b, -R * 0.06, -R * 0.24, R * 0.02, 0, -R * 0.12, R * 0.3, 230, 70); ell(b, 0, -R * 0.13, R * 0.22, R * 0.25);
-        b.fillStyle = G(90); ell(b, 0, R * 0.07, R * 0.08, R * 0.07);
-        b.fillStyle = G(120); for (const s of [-1, 1]) ell(b, s * R * 0.06, -R * 0.38, R * 0.05, R * 0.075);
+        // tarántula vista desde arriba: patas segmentadas con anillos, caparazón con surcos, abdomen con folio y "circuitos" naranjas
+        b.strokeStyle = G(70); b.lineWidth = cw * 0.6; b.beginPath(); b.moveTo(0, -H * 2); b.lineTo(0, -R * 0.5); b.stroke(); // hilo
+        const SEG = [0.09, 0.33, 0.11, 0.24, 0.2, 0.13];
+        const LEGS = [[-0.3, 0.17, -0.72, -0.6, 1.3], [-0.19, 0.22, -0.28, -0.42, 1.2], [-0.06, 0.23, 0.3, 0.45, 1.12], [0.06, 0.2, 0.8, 0.72, 1.36]];
+        const tips = [];
+        for (const side of [-1, 1]) LEGS.forEach(([ly, lx, a0, bend, len], i) => {
+          const ph = i * 1.7 + (side > 0 ? 0 : 3.1), gait = Math.sin(t * 2.3 + ph) * 0.07 + (alarm ? Math.sin(t * 38 + ph) * 0.06 : 0);
+          let x = lx * R, y = ly * R, ang = a0 + gait - bend * 0.18, w = R * 0.07;
+          const sxp = v => v * side;
+          for (let k = 0; k < SEG.length; k++) {
+            if (k >= 2) ang += bend * [0, 0, 0.5, 0.18, 0.12, 0.1][k] + gait * 0.4;
+            const L = SEG[k] * len * R, x2 = x + Math.cos(ang) * L, y2 = y + Math.sin(ang) * L;
+            const w2 = w * (k === 0 ? 1 : k === 1 ? 0.86 : 0.8);
+            const nx = -Math.sin(ang), ny = Math.cos(ang);
+            b.fillStyle = G(k === 1 ? 118 : 96);
+            b.beginPath(); b.moveTo(sxp(x + nx * w), y + ny * w); b.lineTo(sxp(x2 + nx * w2), y2 + ny * w2); b.lineTo(sxp(x2 - nx * w2), y2 - ny * w2); b.lineTo(sxp(x - nx * w), y - ny * w); b.closePath(); b.fill();
+            if (k === 1) { const ha = Math.atan2(ny * 0.8 + Math.sin(ang) * 0.6, (nx * 0.8 + Math.cos(ang) * 0.6) * side); for (let h = 0.25; h < 1; h += 0.25) tooth(b, sxp(x + (x2 - x) * h + nx * w2 * 0.9), y + (y2 - y) * h + ny * w2 * 0.9, R * 0.012, R * 0.05, ha, G(105)); }
+            b.fillStyle = G(175); ell(b, sxp(x2), y2, w2 * 1.05, w2 * 1.05); // anillo claro en cada articulación
+            x = x2; y = y2; w = w2;
+          }
+          tips.push([sxp(x), y]);
+        });
+        // pedipalpos
+        for (const side of [-1, 1]) {
+          let x = side * R * 0.1, y = -R * 0.42, ang = -1.75 + side * 0.55 + Math.sin(t * 3 + side) * 0.08, w = R * 0.05;
+          for (const [L, d] of [[0.16, 0], [0.12, -side * 0.35], [0.1, -side * 0.3]]) {
+            ang += d; const x2 = x + Math.cos(ang) * L * R, y2 = y + Math.sin(ang) * L * R;
+            b.strokeStyle = G(140); b.lineWidth = w * 2; b.lineCap = "round"; b.beginPath(); b.moveTo(x, y); b.lineTo(x2, y2); b.stroke();
+            b.fillStyle = G(200); ell(b, x2, y2, w, w); x = x2; y = y2; w *= 0.85;
+          }
+        }
+        // abdomen
+        const br = 1 + Math.sin(t * 1.6) * 0.018;
+        b.fillStyle = G(165);
+        fillS(b, [[0, 0.12], [0.24, 0.18], [0.36 * br, 0.42], [0.35 * br, 0.7], [0.22, 0.93], [0, 1.0], [-0.22, 0.93], [-0.35 * br, 0.7], [-0.36 * br, 0.42], [-0.24, 0.18]], R, G(140));
+        b.fillStyle = G(48); // folio: marcas oscuras en V a lo largo de la línea media
+        for (let k = 0; k < 6; k++) { const y = 0.36 + k * 0.1, wv = 0.2 - k * 0.025; b.beginPath(); b.moveTo(-wv * R, y * R); b.lineTo(0, (y + 0.07) * R); b.lineTo(wv * R, y * R); b.lineTo(wv * R * 0.8, (y + 0.035) * R); b.lineTo(0, (y + 0.1) * R); b.lineTo(-wv * R * 0.8, (y + 0.035) * R); b.closePath(); b.fill(); }
+        b.fillStyle = G(70); ell(b, 0, R * 0.26, R * 0.035, R * 0.09);
+        b.fillStyle = G(120); ell(b, -R * 0.03, R * 1.0, R * 0.025, R * 0.05); ell(b, R * 0.03, R * 1.0, R * 0.025, R * 0.05); // hileras
+        b.fillStyle = G(110); ell(b, 0, R * 0.14, R * 0.08, R * 0.06); // pedicelo
+        // caparazón
+        fillS(b, [[0, -0.47], [0.13, -0.44], [0.24, -0.3], [0.27, -0.1], [0.22, 0.07], [0.1, 0.14], [0, 0.15], [-0.1, 0.14], [-0.22, 0.07], [-0.27, -0.1], [-0.24, -0.3], [-0.13, -0.44]], R, G(170));
+        b.strokeStyle = G(105); b.lineWidth = R * 0.016;
+        for (let k = 0; k < 8; k++) { const an = -2.6 + k * 0.74; b.beginPath(); b.moveTo(0, -R * 0.06); b.lineTo(Math.cos(an) * R * 0.21, -R * 0.08 + Math.sin(an) * R * 0.19); b.stroke(); }
+        b.fillStyle = G(60); ell(b, 0, -R * 0.06, R * 0.03, R * 0.022); // fóvea
+        b.fillStyle = G(150); ell(b, 0, -R * 0.36, R * 0.1, R * 0.06); // montículo ocular
+        // quelíceros y colmillos
+        b.fillStyle = G(150); ell(b, -R * 0.06, -R * 0.52, R * 0.06, R * 0.075); ell(b, R * 0.06, -R * 0.52, R * 0.06, R * 0.075);
+        for (const s of [-1, 1]) tooth(b, s * R * 0.055, -R * 0.58, R * 0.02, R * 0.08, -Math.PI / 2 - s * 0.9 + Math.sin(t * 4) * 0.1, FLAT(220));
+        // acentos naranjas: ocho ojos y "circuito" que late a lo largo del abdomen
         a.fillStyle = "#fff";
-        const ex = look.x * R * 0.025, ey = look.y * R * 0.02, blink = (t % 5.5) < 0.12 ? 0.25 : 1;
-        for (const [x, y, r] of [[-0.07, -0.3, 0.038], [0.07, -0.3, 0.038], [-0.15, -0.27, 0.026], [0.15, -0.27, 0.026], [-0.035, -0.24, 0.022], [0.035, -0.24, 0.022], [-0.11, -0.22, 0.02], [0.11, -0.22, 0.02]])
-          ell(a, x * R + ex, y * R + ey, Math.max(cw * 0.55, r * R), Math.max(ch * 0.4, r * R * blink));
-        a.globalAlpha = 0.9; a.beginPath();
-        a.moveTo(-R * 0.1, R * 0.3); a.lineTo(R * 0.1, R * 0.3); a.lineTo(R * 0.022, R * 0.47); a.lineTo(R * 0.1, R * 0.64); a.lineTo(-R * 0.1, R * 0.64); a.lineTo(-R * 0.022, R * 0.47); a.closePath(); a.fill(); a.globalAlpha = 1;
+        const ex = look.x * R * 0.012, ey = look.y * R * 0.01, blink = (t % 5.5) < 0.12 ? 0.2 : 1;
+        for (const [x, y, r] of [[-0.035, -0.395, 0.03], [0.035, -0.395, 0.03], [-0.085, -0.38, 0.02], [0.085, -0.38, 0.02], [-0.05, -0.335, 0.017], [0.05, -0.335, 0.017], [-0.1, -0.33, 0.019], [0.1, -0.33, 0.019]])
+          ell(a, x * R + ex, y * R + ey, Math.max(cw * 0.6, r * R * 1.35), Math.max(ch * 0.42, r * R * 1.35 * blink));
+        const pulse = (t * 0.55) % 1;
+        a.strokeStyle = "rgba(255,255,255,0.55)"; a.lineWidth = Math.max(cw * 1.1, R * 0.016);
+        a.beginPath(); a.moveTo(0, R * 0.3); a.lineTo(0, R * 0.92); a.stroke();
+        for (let k = 0; k < 4; k++) { const y = (0.42 + k * 0.13) * R, s = k % 2 ? 1 : -1, wv = (0.2 - k * 0.03) * R; a.beginPath(); a.moveTo(0, y); a.lineTo(s * wv * 0.6, y + wv * 0.35); a.lineTo(s * wv, y + wv * 0.35); a.stroke(); ell(a, s * wv, y + wv * 0.35, cw * 0.8, ch * 0.45); }
+        a.fillStyle = "#fff"; ell(a, 0, R * (0.3 + pulse * 0.62), Math.max(cw * 1.2, R * 0.03), Math.max(ch * 0.6, R * 0.03));
+        void tips;
       },
       medusa(b, a, t, R) {
         // ortiga de mar: campana translúcida con franjas, brazos orales ondulados y tentáculos larguísimos
@@ -1402,7 +1500,7 @@
     const LONG = { tiburon: 0.92, cocodrilo: 0.95 };
 
     // tamaño de cada criatura en unidades de R: [arriba, abajo, medio ancho]
-    const EXT = { arana: [-0.7, 1.3, 1.6], medusa: [-0.72, 1.25, 1.0], pulpo: [-1.12, 1.2, 1.55], tiburon: [-0.95, 0.75, 1.62], cocodrilo: [-0.62, 0.85, 1.72] };
+    const EXT = { arana: [-1.15, 1.38, 1.48], medusa: [-0.72, 1.25, 1.0], pulpo: [-1.12, 1.2, 1.55], tiburon: [-0.95, 0.75, 1.62], cocodrilo: [-0.62, 0.85, 1.72] };
     let zone = null, zoneT = 0;
     function mobileZone(now) { // franja libre: debajo de los controles y hasta el título SANCTUARY (respeta la muesca del iPhone)
       if (zone && now - zoneT < 500) return zone;
@@ -1414,10 +1512,12 @@
       zone = [top, Math.max(top + 120, bot)];
       return zone;
     }
+    let hudPos = null;
     function scene(t, idx, b, a) {
       const beast = BEASTS[idx], small = mode === "app", wide = W >= 980, long = LONG[beast.id];
       let R = small ? Math.min(W, H) * 0.2 : wide ? Math.min(W * 0.25, H * 0.32) : Math.min(W * 0.32, H * 0.14);
       if (long) R *= small ? 0.85 : wide ? long : long * 0.92;
+      if (beast.id === "arana" && wide && !small) R *= 0.82;
       let sx = small ? W - R * (long ? 1.5 : 1.25) : wide ? W * 0.31 : W * 0.5, sy = small ? H - R * 1.35 : wide ? H * 0.57 : H * 0.13;
       if (!wide && !small && long) sx = W * 0.5 - R * 0.05;
       if (long && wide && !small) sx = W * 0.31 - R * 0.05;
@@ -1445,6 +1545,7 @@
       if (beast.real) b.globalCompositeOperation = "source-over";
       DRAW[beast.id](b, a, t, R);
       b.globalCompositeOperation = "source-over";
+      if (b === bctx) hudPos = { sx, sy, R: R * sc, id: beast.id };
       return R * sc;
     }
 
@@ -1483,6 +1584,7 @@
     const EDGE = { v: "|", h: "-", d1: "/", d2: "\\" }, NOISE = "░▒▓█<>/\\";
     function draw(now) {
       if (!W) return;
+      if (BEASTS[cur].id === "arana") { drawSmooth(now); return; }
       const t = now / 1000, beast = BEASTS[cur], p = Math.min(1, (t - fadeT) / FADE_S);
       const tq = reduce.matches ? t : Math.floor(t * 12) / 12; // la criatura se mueve a saltos; el glitch sí va a velocidad completa
       const Rc = scene(tq, cur, bctx, actx);
@@ -1520,7 +1622,9 @@
       ctx.fillStyle = "#000"; ctx.fillRect(0, 0, W, H);
       ctx.font = `500 ${fs}px "JetBrains Mono", ui-monospace, Menlo, Consolas, monospace`;
       ctx.textBaseline = "top";
-      const groups = GREYS.map(() => []), hot = [], crt = [];
+      const groups = GREYS.map(() => []), hot = [], crt = [], scan = [];
+      const hudOn = beast.id === "arana" && mode === "login" && p >= 1 && hudPos && hudPos.id === "arana";
+      const scanRow = hudOn ? Math.round((hudPos.sy + (EXT.arana[0] + ((t * 0.32) % 1) * (EXT.arana[1] - EXT.arana[0])) * hudPos.R) / ch) : -9;
       flick = (flick + 1) % 997;
       for (let i = 0; i < n; i++) {
         const useOld = src[i] === 1, P = useOld ? qx : px, A = useOld ? qa : pa, B = useOld ? old : beast;
@@ -1557,12 +1661,13 @@
         if (!c2 || c2 === " ") continue;
         if (!isC && ((i * 13 + flick * 3) % 389) === 0) c2 = "/";
         if (isC && glitchy && burst && Math.random() < (B.real ? 0.025 : 0.07)) c2 = NOISE[(Math.random() * NOISE.length) | 0];
+        if (isC && Math.abs(((i / cols) | 0) - scanRow) <= 1) { scan.push(i, c2); continue; }
         if (isC && glitchy) crt.push(i, c2);
         groups[Math.min(B.real ? 9 : 7, lvl)].push(i, c2);
       }
       const X = i => (i % cols) * cw + (glitchy ? rowShift[(i / cols) | 0] * cw : 0), Y = i => ((i / cols) | 0) * ch;
       // separación de color (cian / magenta desfasados), como un fotograma mal sincronizado
-      if (glitchy && crt.length) {
+      if (glitchy && crt.length && (!lite || burst)) {
         // canales cian y magenta bien separados; en la ráfaga se abren mucho más y se desalinean en vertical
         const off = cw * (burst ? 2.2 + Math.random() * 3.2 : 0.95 + Math.sin(t * 5.3) * 0.35), dy = burst ? (Math.random() < 0.5 ? -1 : 1) * ch * 0.25 : 0;
         ctx.globalCompositeOperation = "lighter";
@@ -1583,13 +1688,15 @@
         ctx.fillStyle = `rgba(${eyeCol},${(0.35 + v * 0.65).toFixed(2)})`;
         ctx.fillText(RAMP_ACC[Math.min(RAMP_ACC.length - 1, 1 + (v * (RAMP_ACC.length - 1)) | 0)], X(i), Y(i));
       }
+      if (scan.length) { ctx.fillStyle = "rgba(255,190,150,0.95)"; for (let j = 0; j < scan.length; j += 2) ctx.fillText(scan[j + 1], X(scan[j]), Y(scan[j])); }
+      if (hudOn) hud(t, burst);
       // franja teñida: una banda de la criatura se imprime entera en cian o magenta
       if (glitchy && tintA >= 0) {
         ctx.fillStyle = `rgba(${tintC},0.95)`;
         for (let j = 0; j < crt.length; j += 2) { const y = (crt[j] / cols) | 0; if (y >= tintA && y < tintB) ctx.fillText(crt[j + 1], X(crt[j]), Y(crt[j])); }
       }
       // en plena ráfaga: franjas desplazadas que "saltan" un fotograma
-      if (glitchy && burst) {
+      if (glitchy && burst && !lite) {
         const nStrips = 1 + ((Math.random() * 3) | 0);
         for (let k = 0; k < nStrips; k++) {
           const y0 = ((Math.random() * rows) | 0) * ch, hh = ch * (1 + ((Math.random() * 4) | 0));
@@ -1598,8 +1705,207 @@
       }
     }
 
+    // ---------- ARAÑA MECÁNICA (v6): metal facetado, patas finas con filos naranjas, túnel oscuro con haces de luz ----------
+    // Sin letras ni píxeles: todo es vectorial con degradados. El túnel se dibuja una vez y se guarda en caché.
+    let sBg = null, sBgKey = "", motes = null, introT = -1;
+    const SL = [ // patas del lado derecho en unidades de S: base, rodilla, tobillo, punta
+      [[0.12, -0.3], [0.5, -0.86], [0.8, -1.02], [0.98, -1.24]],
+      [[0.17, -0.22], [0.78, -0.56], [1.14, -0.56], [1.42, -0.46]],
+      [[0.17, -0.1], [0.74, 0.04], [1.06, 0.36], [1.26, 0.6]],
+      [[0.12, 0.0], [0.56, 0.48], [0.8, 0.98], [0.9, 1.32]]
+    ];
+    const SEXT = [-1.3, 1.36, 1.46]; // arriba, abajo, medio ancho (en S)
+    const ORG = "255,92,26";
+    function smoothLayout() {
+      const small = mode === "app", wide = W >= 980;
+      let S, sx, sy;
+      if (small) { S = Math.min(W, H) * 0.13; sx = W - S * 1.6; sy = H - S * 1.5; }
+      else if (wide) { S = Math.min(W * 0.17, H * 0.27); sx = W * 0.31; sy = H * 0.56; }
+      else { const [z0, z1] = mobileZone(performance.now()), zh = z1 - z0; S = Math.min(W * 0.92 / (2 * SEXT[2]), zh / (SEXT[1] - SEXT[0])); sx = W * 0.5; sy = z0 + (zh - (SEXT[1] - SEXT[0]) * S) / 2 - SEXT[0] * S; }
+      return { S, sx, sy, small };
+    }
+    function smoothBg(L) { // túnel hexagonal que se aleja, haces de luz y telarañas finas
+      const pad = 40, key = [W, H, dpr, Math.round(L.sx), Math.round(L.sy), Math.round(L.S), mode].join(",");
+      if (sBg && sBgKey === key) return sBg;
+      sBgKey = key; sBg = sBg || document.createElement("canvas");
+      sBg.width = Math.round((W + pad * 2) * dpr); sBg.height = Math.round((H + pad * 2) * dpr);
+      const c = sBg.getContext("2d"); c.setTransform(dpr, 0, 0, dpr, pad * dpr, pad * dpr);
+      c.fillStyle = "#050607"; c.fillRect(-pad, -pad, W + pad * 2, H + pad * 2);
+      const { S, sx, sy } = L, vx = sx + S * 0.25, vy = sy - S * 0.35, big = Math.hypot(W, H) * 0.75;
+      const hex = (r, rot) => { c.beginPath(); for (let k = 0; k < 6; k++) { const a = k / 6 * 6.2832 + rot; const x = vx + Math.cos(a) * r * 1.12, y = vy + Math.sin(a) * r; k ? c.lineTo(x, y) : c.moveTo(x, y); } c.closePath(); };
+      // fondo del túnel: luz fría al final
+      let g = c.createRadialGradient(vx, vy, 0, vx, vy, S * 1.6); g.addColorStop(0, "rgba(170,190,210,0.30)"); g.addColorStop(1, "rgba(170,190,210,0)");
+      c.fillStyle = g; c.fillRect(-pad, -pad, W + pad * 2, H + pad * 2);
+      // marcos del túnel (del fondo hacia delante): bandas de metal iluminadas desde la izquierda
+      for (let k = 7; k >= 0; k--) {
+        const r = S * 0.9 * Math.pow(1.42, k), rot = 0.52 + k * 0.035, wd = r * 0.13, depth = k / 7;
+        const lg = c.createLinearGradient(vx - r, vy - r, vx + r, vy + r);
+        const li = 30, al = (0.35 + depth * 0.4).toFixed(2);
+        lg.addColorStop(0, `rgba(${110 - k * 7},${118 - k * 7},${128 - k * 7},${al})`); lg.addColorStop(0.45, `rgba(${li},${li + 4},${li + 9},${al})`); lg.addColorStop(1, `rgba(10,11,13,${al})`);
+        c.lineWidth = wd; c.strokeStyle = lg; hex(r, rot); c.stroke();
+        c.lineWidth = 1; c.strokeStyle = `rgba(255,255,255,${(0.05 + (1 - depth) * 0.12).toFixed(3)})`; hex(r - wd / 2, rot); c.stroke();
+        c.strokeStyle = "rgba(0,0,0,0.6)"; hex(r + wd / 2, rot); c.stroke();
+      }
+      // oscuridad entre marcos y viñeta
+      const v = c.createRadialGradient(vx, vy, S * 0.8, vx, vy, big); v.addColorStop(0, "rgba(0,0,0,0)"); v.addColorStop(0.55, "rgba(0,0,0,0.35)"); v.addColorStop(1, "rgba(0,0,0,0.92)");
+      c.fillStyle = v; c.fillRect(-pad, -pad, W + pad * 2, H + pad * 2);
+      // brillo cálido de acento al costado (como una luz de emergencia)
+      g = c.createRadialGradient(vx + S * 1.3, vy + S * 0.4, 0, vx + S * 1.3, vy + S * 0.4, S * 1.4); g.addColorStop(0, `rgba(${ORG},0.22)`); g.addColorStop(1, `rgba(${ORG},0)`);
+      c.fillStyle = g; c.fillRect(-pad, -pad, W + pad * 2, H + pad * 2);
+      // telarañas finas en las esquinas de los marcos
+      c.lineWidth = 0.6;
+      for (let n = 0; n < 5; n++) {
+        const a = 0.52 + n * 1.25, r = S * (1.3 + n * 0.55), ax = vx + Math.cos(a) * r * 1.12, ay = vy + Math.sin(a) * r;
+        for (let k = 0; k < 9; k++) { const b = a + 2.4 + (rnd(n * 9 + k) - 0.5) * 1.6, l = S * (0.4 + rnd(n * 7 + k) * 1.2); c.strokeStyle = `rgba(230,235,240,${(0.06 + rnd(k + n) * 0.1).toFixed(3)})`; c.beginPath(); c.moveTo(ax, ay); c.quadraticCurveTo(ax + Math.cos(b) * l * 0.5 + 6, ay + Math.sin(b) * l * 0.5 + 8, ax + Math.cos(b) * l, ay + Math.sin(b) * l); c.stroke(); }
+        for (let k = 1; k < 4; k++) { c.strokeStyle = "rgba(230,235,240,0.05)"; c.beginPath(); c.arc(ax, ay, S * 0.18 * k, a + 1.8, a + 3.2); c.stroke(); }
+      }
+      return sBg;
+    }
+    function plate(c, pts, S, a, b, ang) { // faceta plana de metal con degradado
+      const x0 = pts.reduce((s, p) => s + p[0], 0) / pts.length * S, y0 = pts.reduce((s, p) => s + p[1], 0) / pts.length * S, r = S * 0.3;
+      const g = c.createLinearGradient(x0 - Math.cos(ang) * r, y0 - Math.sin(ang) * r, x0 + Math.cos(ang) * r, y0 + Math.sin(ang) * r);
+      g.addColorStop(0, a); g.addColorStop(1, b); c.fillStyle = g;
+      c.beginPath(); pts.forEach(([x, y], k) => k ? c.lineTo(x * S, y * S) : c.moveTo(x * S, y * S)); c.closePath(); c.fill();
+    }
+    function seg(c, p, q, w0, w1, trim, glow) { // segmento de pata: prisma fino con canto claro, canto oscuro y filo naranja
+      const dx = q[0] - p[0], dy = q[1] - p[1], l = Math.hypot(dx, dy) || 1, nx = -dy / l, ny = dx / l;
+      const g = c.createLinearGradient(p[0] + nx * w0, p[1] + ny * w0, p[0] - nx * w0, p[1] - ny * w0);
+      g.addColorStop(0, "#0e1013"); g.addColorStop(0.45, "#4f565f"); g.addColorStop(0.62, "#c3cad2"); g.addColorStop(1, "#22262b");
+      c.fillStyle = g; c.beginPath(); c.moveTo(p[0] + nx * w0, p[1] + ny * w0); c.lineTo(q[0] + nx * w1, q[1] + ny * w1); c.lineTo(q[0] - nx * w1, q[1] - ny * w1); c.lineTo(p[0] - nx * w0, p[1] - ny * w0); c.closePath(); c.fill();
+      if (trim) {
+        c.save(); if (glow) { c.shadowColor = `rgb(${ORG})`; c.shadowBlur = 6; }
+        c.strokeStyle = `rgba(${ORG},${trim})`; c.lineWidth = Math.max(1, w0 * 0.45); c.lineCap = "butt";
+        c.beginPath(); c.moveTo(p[0] + nx * w0 * 0.85 + dx * 0.08, p[1] + ny * w0 * 0.85 + dy * 0.08); c.lineTo(q[0] + nx * w1 * 0.85 - dx * 0.08, q[1] + ny * w1 * 0.85 - dy * 0.08); c.stroke(); c.restore();
+      }
+    }
+    function joint(c, p, r) { // articulación en rombo metálico
+      const g = c.createLinearGradient(p[0] - r, p[1] - r, p[0] + r, p[1] + r); g.addColorStop(0, "#e2e6ea"); g.addColorStop(0.5, "#5d636b"); g.addColorStop(1, "#111316");
+      c.fillStyle = g; c.beginPath(); c.moveTo(p[0], p[1] - r * 1.2); c.lineTo(p[0] + r, p[1]); c.lineTo(p[0], p[1] + r * 1.2); c.lineTo(p[0] - r, p[1]); c.closePath(); c.fill();
+    }
+    function drawSmooth(now) {
+      const t = now / 1000, L = smoothLayout(), c = ctx, glow = !lite;
+      let { S, sx, sy } = L;
+      if (introT < 0) introT = t;
+      const intro = reduce.matches || L.small ? 1 : Math.min(1, (t - introT) / 1.8), ease = 1 - Math.pow(1 - intro, 3);
+      const tx = ptr.t ? Math.max(-1, Math.min(1, (ptr.x - sx) / (W * 0.5))) : Math.sin(t * 0.3) * 0.4;
+      const ty = ptr.t ? Math.max(-1, Math.min(1, (ptr.y - sy) / (H * 0.5))) : Math.cos(t * 0.23) * 0.3;
+      look.x += (tx - look.x) * 0.04; look.y += (ty - look.y) * 0.04;
+      // cámara: el túnel se desplaza un poco con el puntero (paralaje)
+      c.setTransform(1, 0, 0, 1, 0, 0); c.drawImage(smoothBg(L), Math.round((-40 - look.x * 14) * dpr), Math.round((-40 - look.y * 10) * dpr));
+      c.setTransform(dpr, 0, 0, dpr, 0, 0);
+      // haces de luz volumétrica que entran desde arriba a la izquierda
+      const beams = lite ? 2 : 3;
+      for (let k = 0; k < beams; k++) {
+        const bx = sx - S * (1.6 - k * 0.9) + Math.sin(t * 0.2 + k) * S * 0.1, al = 0.09 + 0.04 * Math.sin(t * 0.6 + k * 2);
+        const g = c.createLinearGradient(bx, 0, bx + S * 1.2, H); g.addColorStop(0, `rgba(210,225,240,${al.toFixed(3)})`); g.addColorStop(1, "rgba(210,225,240,0)");
+        c.fillStyle = g; c.beginPath(); c.moveTo(bx - S * 0.25, -10); c.lineTo(bx + S * (0.25 + k * 0.1), -10); c.lineTo(bx + S * (1.9 + k * 0.3), H); c.lineTo(bx + S * (0.9 + k * 0.2), H); c.closePath(); c.fill();
+      }
+      // polvo flotando en la luz
+      if (!motes) motes = Array.from({ length: 50 }, (_, i) => [rnd(i), rnd(i + 50), 0.4 + rnd(i + 90) * 1.3, rnd(i + 130) * 6.28]);
+      for (let i = 0, n = lite ? 16 : motes.length; i < n; i++) { const m = motes[i], x = ((m[0] + t * 0.003 * m[2]) % 1) * W, y = (((m[1] + t * 0.005 * m[2]) % 1) + 1) % 1 * H, al = 0.1 + 0.25 * (0.5 + 0.5 * Math.sin(t * 1.1 + m[3])); c.fillStyle = `rgba(225,232,240,${al.toFixed(3)})`; c.beginPath(); c.arc(x, y, m[2], 0, 6.2832); c.fill(); }
+      // movimiento de la araña: baja por el hilo, respira, mira al puntero
+      sy += Math.sin(t * 0.8) * S * 0.025 - (1 - ease) * (sy + S * 2);
+      if (enterT) sy -= Math.pow(Math.min(1, (t - enterT) / 0.8), 2) * (sy + S * 2.6);
+      if (alarm) sx += Math.sin(t * 55) * S * 0.02;
+      const rot = look.x * 0.09;
+      const tg = c.createLinearGradient(0, 0, 0, sy); tg.addColorStop(0, "rgba(230,236,242,0)"); tg.addColorStop(1, "rgba(230,236,242,0.55)");
+      c.strokeStyle = tg; c.lineWidth = 1; c.beginPath(); c.moveTo(sx, -10); c.lineTo(sx, sy - S * 0.44); c.stroke();
+      c.save(); c.translate(sx, sy); c.rotate(rot);
+      // sombra suave detrás del cuerpo
+      const sh = c.createRadialGradient(S * 0.08, S * 0.3, 0, S * 0.08, S * 0.3, S * 1.1); sh.addColorStop(0, "rgba(0,0,0,0.55)"); sh.addColorStop(1, "rgba(0,0,0,0)");
+      c.fillStyle = sh; c.beginPath(); c.arc(S * 0.08, S * 0.3, S * 1.1, 0, 6.2832); c.fill();
+      // patas finas y angulosas
+      const AC = alarm ? "255,45,45" : ORG;
+      for (const side of [-1, 1]) for (let i = 3; i >= 0; i--) {
+        const ph = i * 1.9 + (side > 0 ? 0 : 2.6), sw = Math.sin(t * 1.5 + ph) * 0.03 + (alarm ? Math.sin(t * 40 + ph) * 0.04 : 0);
+        const P = SL[i].map(([x, y], k) => [side * (x + (k ? sw * k * 0.6 : 0)) * S, (y + (k ? sw * k * 0.4 * (i < 2 ? -1 : 1) : 0)) * S]);
+        const tr = (0.55 + 0.45 * Math.max(0, Math.sin(t * 1.8 + ph))).toFixed(2);
+        seg(c, P[0], P[1], S * 0.034, S * 0.026, tr, glow);
+        seg(c, P[1], P[2], S * 0.024, S * 0.017, tr, glow);
+        seg(c, P[2], P[3], S * 0.015, S * 0.004, 0, false);
+        joint(c, P[1], S * 0.03); joint(c, P[2], S * 0.022);
+      }
+      // abdomen facetado (luz fría desde arriba a la izquierda)
+      const br = 1 + Math.sin(t * 1.4) * 0.01;
+      c.save(); c.scale(br, br);
+      const AB = [[-0.15, 0.08], [0.15, 0.08], [0.3, 0.3], [0.33, 0.62], [0.21, 0.9], [0, 0.99], [-0.21, 0.9], [-0.33, 0.62], [-0.3, 0.3]];
+      plate(c, AB, S, "#20242a", "#060708", 0.8);
+      plate(c, [[-0.15, 0.08], [-0.09, 0.12], [-0.12, 0.36], [-0.11, 0.76], [0, 0.9], [-0.21, 0.9], [-0.33, 0.62], [-0.3, 0.3]], S, "#b8c0c9", "#2b3036", 0.9);
+      plate(c, [[0.15, 0.08], [0.09, 0.12], [0.12, 0.36], [0.11, 0.76], [0, 0.9], [0.21, 0.9], [0.33, 0.62], [0.3, 0.3]], S, "#2c3137", "#050607", 0.6);
+      plate(c, [[-0.09, 0.12], [0.09, 0.12], [0.12, 0.36], [0.11, 0.76], [0, 0.9], [-0.11, 0.76], [-0.12, 0.36]], S, "#7f8791", "#1c2024", 1.1);
+      plate(c, [[-0.09, 0.12], [0.09, 0.12], [0.12, 0.36], [-0.12, 0.36]], S, "#e9edf1", "#5d646d", 1.4);
+      c.strokeStyle = "rgba(0,0,0,0.55)"; c.lineWidth = 1; c.beginPath(); c.moveTo(-0.12 * S, 0.36 * S); c.lineTo(0.12 * S, 0.36 * S); c.moveTo(-0.11 * S, 0.76 * S); c.lineTo(0, 0.9 * S); c.lineTo(0.11 * S, 0.76 * S); c.stroke();
+      // ranuras de luz naranja: costura central y "respiradero" trasero
+      const pulse = 0.55 + 0.45 * Math.sin(t * 2);
+      c.save(); if (glow) { c.shadowColor = `rgb(${AC})`; c.shadowBlur = S * 0.1 * pulse; }
+      c.strokeStyle = `rgba(${AC},${(0.7 + 0.3 * pulse).toFixed(2)})`; c.lineWidth = Math.max(1.4, S * 0.012);
+      c.beginPath(); c.moveTo(0, 0.4 * S); c.lineTo(0, 0.7 * S); c.stroke();
+      c.lineWidth = Math.max(2, S * 0.02); c.beginPath(); c.moveTo(-0.1 * S, 0.8 * S); c.lineTo(0.1 * S, 0.8 * S); c.stroke();
+      c.lineWidth = Math.max(1, S * 0.008); c.strokeStyle = `rgba(${AC},0.8)`; c.beginPath(); c.moveTo(0.3 * S, 0.3 * S); c.lineTo(0.33 * S, 0.62 * S); c.lineTo(0.21 * S, 0.9 * S); c.stroke();
+      c.restore(); c.restore();
+      // pedicelo y cefalotórax facetado
+      plate(c, [[-0.06, -0.02], [0.06, -0.02], [0.08, 0.1], [-0.08, 0.1]], S, "#7d848e", "#121417", 0.9);
+      const CT = [[-0.1, -0.43], [0.1, -0.43], [0.2, -0.31], [0.22, -0.09], [0.14, 0.03], [-0.14, 0.03], [-0.22, -0.09], [-0.2, -0.31]];
+      plate(c, CT, S, "#2a2e34", "#07080a", 0.8);
+      plate(c, [[-0.1, -0.43], [-0.07, -0.38], [-0.1, -0.05], [-0.14, 0.03], [-0.22, -0.09], [-0.2, -0.31]], S, "#b3bac3", "#2a2f35", 0.7);
+      plate(c, [[0.1, -0.43], [0.07, -0.38], [0.1, -0.05], [0.14, 0.03], [0.22, -0.09], [0.2, -0.31]], S, "#2a2f35", "#050607", 0.5);
+      plate(c, [[-0.07, -0.38], [0.07, -0.38], [0.1, -0.05], [-0.1, -0.05]], S, "#8a929c", "#22272c", 1.2);
+      // colmillos
+      for (const s2 of [-1, 1]) plate(c, [[s2 * 0.025, -0.43], [s2 * 0.065, -0.43], [s2 * 0.035, -0.5]], S, "#9aa2ab", "#202428", 1.3);
+      // ojos: dos ranuras grandes y cuatro puntos
+      c.save(); if (glow) { c.shadowColor = `rgb(${AC})`; c.shadowBlur = S * 0.06; }
+      const blink = (t % 6.5) < 0.1 ? 0.2 : 1;
+      c.fillStyle = alarm ? "#ff6b6b" : "#ffb27a";
+      for (const s2 of [-1, 1]) { c.beginPath(); c.moveTo(s2 * 0.02 * S, -0.39 * S); c.lineTo(s2 * 0.065 * S, -0.37 * S * (1 + 0 * blink)); c.lineTo(s2 * 0.06 * S, (-0.37 + 0.022 * blink) * S); c.lineTo(s2 * 0.02 * S, (-0.385 + 0.012 * blink) * S); c.closePath(); c.fill(); }
+      c.fillStyle = `rgb(${AC})`;
+      for (const [x, y] of [[-0.085, -0.34], [0.085, -0.34], [-0.04, -0.32], [0.04, -0.32]]) { c.beginPath(); c.arc(x * S, y * S, Math.max(1.1, S * 0.011 * blink), 0, 6.2832); c.fill(); }
+      c.restore();
+      c.restore();
+      // un haz delante de la araña, para dar profundidad
+      const fb = c.createLinearGradient(sx - S * 0.6, 0, sx + S * 0.4, H); fb.addColorStop(0, "rgba(220,232,245,0.06)"); fb.addColorStop(1, "rgba(220,232,245,0)");
+      c.fillStyle = fb; c.beginPath(); c.moveTo(sx - S * 0.9, -10); c.lineTo(sx - S * 0.55, -10); c.lineTo(sx + S * 0.7, H); c.lineTo(sx + S * 0.1, H); c.closePath(); c.fill();
+    }
+
+    // ---------- HUD futurista alrededor de la araña (líneas finas naranjas, etiquetas de telemetría) ----------
+    function hud(t, burst) {
+      const { sx, sy, R } = hudPos, e = EXT.arana, phone = W < 560;
+      const x0 = sx - e[2] * R * 0.96, x1 = sx + e[2] * R * 0.96, y0 = sy + e[0] * R, y1 = sy + e[1] * R;
+      const O = alarm ? "255,42,42" : "255,79,18", L = Math.max(14, Math.min(42, R * 0.22));
+      ctx.save(); ctx.setTransform(dpr, 0, 0, dpr, 0, 0); ctx.globalCompositeOperation = "source-over";
+      // esquinas de encuadre
+      ctx.strokeStyle = `rgba(${O},0.9)`; ctx.lineWidth = 1.5; ctx.beginPath();
+      for (const [x, y, dx, dy] of [[x0, y0, 1, 1], [x1, y0, -1, 1], [x0, y1, 1, -1], [x1, y1, -1, -1]]) { ctx.moveTo(x, y + dy * L); ctx.lineTo(x, y); ctx.lineTo(x + dx * L, y); }
+      ctx.stroke();
+      // anillos de radar que giran
+      const cx = sx, cy = sy + R * 0.12, r1 = R * 1.18;
+      ctx.lineWidth = 1; ctx.strokeStyle = `rgba(${O},0.28)`; ctx.setLineDash([2, 9]); ctx.lineDashOffset = -t * 14;
+      ctx.beginPath(); ctx.arc(cx, cy, r1, 0, 6.2832); ctx.stroke();
+      ctx.setLineDash([R * 0.5, R * 0.32]); ctx.lineDashOffset = t * R * 0.12; ctx.strokeStyle = `rgba(${O},0.55)`;
+      ctx.beginPath(); ctx.arc(cx, cy, r1 * 1.06, 0, 6.2832); ctx.stroke(); ctx.setLineDash([]);
+      ctx.strokeStyle = `rgba(${O},0.4)`; ctx.beginPath();
+      for (let k = 0; k < 72; k++) { const an = k / 72 * 6.2832 + t * 0.05, r2 = r1 * (k % 6 ? 1.11 : 1.14); ctx.moveTo(cx + Math.cos(an) * r1 * 1.09, cy + Math.sin(an) * r1 * 1.09); ctx.lineTo(cx + Math.cos(an) * r2, cy + Math.sin(an) * r2); }
+      ctx.stroke();
+      // haz de escaneo
+      const yy = y0 + ((t * 0.32) % 1) * (y1 - y0), gr = ctx.createLinearGradient(0, yy - ch * 3, 0, yy + ch);
+      gr.addColorStop(0, `rgba(${O},0)`); gr.addColorStop(1, `rgba(${O},0.16)`);
+      ctx.fillStyle = gr; ctx.fillRect(x0, yy - ch * 3, x1 - x0, ch * 4);
+      ctx.strokeStyle = `rgba(${O},0.85)`; ctx.beginPath(); ctx.moveTo(x0 - 6, yy); ctx.lineTo(x1 + 6, yy); ctx.stroke();
+      // etiquetas
+      const f = phone ? 9 : 11; ctx.font = `500 ${f}px "JetBrains Mono", ui-monospace, monospace`; ctx.textBaseline = "alphabetic";
+      if (phone) { ctx.restore(); return; } // en el celular solo encuadre, radar y escaneo (no hay espacio para textos)
+      ctx.fillStyle = `rgba(${O},0.95)`; ctx.fillText("ESPÉCIMEN 01 // ARACHNE", x0, Math.max(f + 4, y0 - 7));
+      ctx.fillStyle = "rgba(200,200,200,0.75)";
+      const lvl = alarm ? 5 : 3 + (Math.sin(t * 0.7) > 0.6 ? 1 : 0), bars = "▮".repeat(lvl) + "▯".repeat(5 - lvl);
+      const right = [`AMENAZA ${bars}`, alarm ? "ESTADO: ALERTA" : "ESTADO: VIGILANDO"];
+      right.push(`X ${(sx + Math.sin(t) * 3).toFixed(1).padStart(6, "0")}  Y ${(sy + Math.cos(t * 1.3) * 3).toFixed(1).padStart(6, "0")}`, `SEÑAL ${(97 + Math.sin(t * 2.1) * 2).toFixed(1)}%`);
+      const by = Math.min(y1 + f * 1.6, H - 40 - (right.length - 1) * f * 1.45);
+      ctx.textAlign = "right"; right.forEach((s2, k) => ctx.fillText(s2, x1, by + k * f * 1.45)); ctx.textAlign = "left";
+      const hex = ((t * 977) | 0).toString(16).toUpperCase().padStart(6, "0"); ctx.fillText(`ID 0x${hex}`, x0 + 12, by); ctx.fillText(burst ? "INTERFERENCIA DETECTADA" : "ENLACE ESTABLE", x0 + 12, by + f * 1.45);
+      ctx.restore();
+    }
+
     // ---------- rotación y controles ----------
-    const auto = () => prefs.beast === "auto" || !BEASTS.some(b => b.id === prefs.beast);
+    const auto = () => false; // por ahora solo la araña (las demás criaturas se rediseñan después)
     function show(idx, manual) {
       idx = (idx + BEASTS.length) % BEASTS.length;
       if (idx !== cur) { prev = cur; cur = idx; fadeT = performance.now() / 1000; }
@@ -1609,7 +1915,8 @@
       if (reduce.matches || !running) draw(performance.now());
     }
     function syncUI() {
-      const b = BEASTS[cur], n = $("beastName"), d = $("beastDots"), au = $("beastAuto");
+      const b = BEASTS[cur], n = $("beastName"), d = $("beastDots"), au = $("beastAuto"), lb = $("beastLite");
+      if (lb) { lb.classList.toggle("on", lite); lb.setAttribute("aria-pressed", lite ? "true" : "false"); lb.title = lite ? "Modo ligero activo (toca para efectos completos)" : "Activar modo ligero"; }
       if (n) n.textContent = b.name.toUpperCase();
       if (d) d.innerHTML = BEASTS.map((x, i) => `<button type="button" class="${i === cur ? "on" : ""}" data-beast="${i}" aria-label="${x.name}" title="${x.name}"></button>`).join("");
       if (au) { au.textContent = auto() ? "❚❚" : "▶"; au.title = auto() ? "Fijar esta criatura" : "Rotar cada 5 segundos"; au.setAttribute("aria-label", au.title); }
@@ -1627,14 +1934,34 @@
     function loop(now) {
       raf = 0; if (!running) return;
       if (auto() && now - lastSwap >= ROTATE_MS) show(cur + 1, false);
-      const fps = mode === "app" ? 12 : 24;
-      if (now - last >= 1000 / fps) { last = now; draw(now); }
+      if (lite && mode === "app") { draw(now); running = false; return; } // en equipos modestos el fondo de la app queda quieto
+      if (mode === "app") { draw(now); running = false; return; } // dentro de la app el fondo queda quieto
+      const fps = lite ? 30 : 60;
+      if (now - last >= 1000 / fps) {
+        last = now; const c0 = performance.now(); draw(now); const dt = performance.now() - c0;
+        costEma = costEma ? costEma * 0.9 + dt * 0.1 : dt;
+        const gap = Math.min(200, now - (loop._prev || now)); loop._prev = now; gapEma = gapEma ? gapEma * 0.95 + gap * 0.05 : gap;
+        if (!lite && prefs.perf !== "full" && ++slowF > 90 && (costEma > 30 || gapEma > 50)) setLite(true, true); // el equipo no da abasto: se aligera solo
+      }
       raf = requestAnimationFrame(loop);
     }
     function start() { if (running) return; running = true; if (reduce.matches) { draw(performance.now()); running = false; reduceTimer(); return; } raf = requestAnimationFrame(loop); }
     function reduceTimer() { clearInterval(reduceTimer._i); reduceTimer._i = setInterval(() => { if (auto() && !document.hidden) show(cur + 1, false); }, ROTATE_MS); }
     function stop() { running = false; if (raf) cancelAnimationFrame(raf); raf = 0; }
 
+    function detectLite() {
+      if (prefs.perf === "lite") return true; if (prefs.perf === "full") return false;
+      const n = navigator, mem = n.deviceMemory || 8, cores = n.hardwareConcurrency || 8;
+      return mem <= 2 || (mem <= 4 && cores <= 4) || !!(n.connection && n.connection.saveData);
+    }
+    function setLite(on, auto) {
+      lite = !!on; document.body.classList.toggle("lite", lite); slowF = 0; costEma = 0; gapEma = 0; loop._prev = 0;
+      if (auto) { prefs.perf = "auto-lite"; savePrefs(); }
+      const btn = $("beastLite"); if (btn) { btn.classList.toggle("on", lite); btn.title = lite ? "Modo ligero activo (toca para efectos completos)" : "Activar modo ligero"; btn.setAttribute("aria-pressed", lite ? "true" : "false"); }
+      resize(); if (!running && Spider.wanted()) start();
+    }
+    document.addEventListener("click", e => { if (!e.target.closest("#beastLite")) return; prefs.perf = lite ? "full" : "lite"; savePrefs(); setLite(prefs.perf === "lite"); });
+    lite = detectLite() || prefs.perf === "auto-lite"; document.body.classList.toggle("lite", lite);
     window.addEventListener("resize", () => { clearTimeout(resize._t); resize._t = setTimeout(resize, 120); });
     window.addEventListener("pointermove", e => { ptr = { x: e.clientX, y: e.clientY, t: 1 }; }, { passive: true });
     document.addEventListener("visibilitychange", () => { if (document.hidden) stop(); else if (Spider.wanted()) start(); });
@@ -1646,12 +1973,15 @@
       setMode(m) { mode = m; enterT = 0; syncUI(); if (this.wanted()) { start(); draw(performance.now()); } else stop(); },
       alarm(on) { alarm = on ? 1 : 0; if (reduce.matches) draw(performance.now()); },
       enter() { enterT = performance.now() / 1000; },
+      replayIntro() { introT = -1; },
       redraw() { draw(performance.now()); },
       _drawAt(ms) { stop(); fadeT = -99; draw(ms); }, // solo para pruebas
       _buf: () => buf.toDataURL(),
-      applyPref() { const i = BEASTS.findIndex(b => b.id === prefs.beast); if (i >= 0) show(i, false); else { lastSwap = performance.now(); syncUI(); } },
+      applyPref() { syncUI(); },
       guard: () => BEASTS[cur].guard,
-      show
+      show,
+      lite: () => lite,
+      setLite
     };
   })();
 
@@ -1971,6 +2301,7 @@
     if (!canEdit()) { showToast("Tu usuario es de solo lectura."); return false; }
     if (S.editOn) S.editUntil = Date.now() + EDIT_MS;
     id = id || uuid();
+    if (modId === "combustible") data = fuelFill(data);
     const payload = await encryptJSON(data, `${modId}:${id}`);
     const updated_at = new Date().toISOString();
     const { error } = await sb.from("mdz_items").upsert({ id, module: modId, payload, updated_at }, { onConflict: "id" });
@@ -1978,8 +2309,50 @@
     const ex = S.items.find(i => i.id === id);
     if (ex) { ex.data = data; ex.updated_at = updated_at; } else S.items.push({ id, module: modId, data, updated_at });
     syncReminders(id).catch(e => console.warn("avisos:", e));
+    if (modId === "combustible") await syncFuelExpense(id, data).catch(e => console.warn("combustible:", e));
     return id;
   }
+  // ---------- Combustible: con 2 de 3 (importe, galones, precio por galón) se calcula el tercero ----------
+  function fuelFill(d) {
+    const x = { ...d }, imp = Number(x.importe) || 0, gal = Number(x.galones) || 0, pr = Number(x.precio) || 0;
+    if (!imp && gal && pr) x.importe = +(gal * pr).toFixed(2);
+    if (!gal && imp && pr) x.galones = +(imp / pr).toFixed(3);
+    if (!pr && imp && gal) x.precio = +(imp / gal).toFixed(3);
+    return x;
+  }
+  async function syncFuelExpense(id, d) {
+    const fin = S.items.find(x => x.module === "finanzas" && x.data.origen === id);
+    if (!d.enfinanzas || !(Number(d.importe) > 0) || !modById("finanzas")) return;
+    const want = { concepto: `${d.tipo || "Combustible"}${d.grifo ? ` · ${d.grifo}` : ""}`, tipo: "Gasto", monto: Number(d.importe), categoria: "Coche", fecha: d.fecha || todayISO(), origen: id,
+      notas: `Carga de combustible${d.galones ? ` · ${d.galones} gal` : ""}${d.km ? ` · ${Number(d.km).toLocaleString("es-PE")} km` : ""}` };
+    if (d.metodo) want.metodo = d.metodo;
+    if (fin && ["concepto", "monto", "fecha", "metodo"].every(k => fin.data[k] === want[k])) return;
+    await saveItem("finanzas", fin ? fin.id : null, { ...(fin ? fin.data : {}), ...want });
+  }
+  function fuelStats() {
+    const fill = itemsOf("combustible").map(it => ({ it, km: Number(it.data.km) || 0, gal: Number(it.data.galones) || 0, imp: Number(it.data.importe) || 0, pr: Number(it.data.precio) || 0, fecha: String(it.data.fecha || ""), placa: fold(it.data.placa || "") }));
+    const by = new Map(), withKm = fill.filter(f => f.km > 0).sort((a, b) => a.placa.localeCompare(b.placa) || a.km - b.km || a.fecha.localeCompare(b.fecha));
+    const noKm = fill.filter(f => !f.km && f.gal);
+    for (let i = 1; i < withKm.length; i++) {
+      const p = withKm[i - 1], c = withKm[i], dist = c.km - p.km;
+      if (p.placa !== c.placa || dist <= 0 || dist > 3000 || !c.gal) continue; // lo cargado hoy repone lo gastado desde la carga anterior
+      const mid = noKm.filter(f => f.placa === c.placa && f.fecha > p.fecha && f.fecha <= c.fecha); // cargas sin km entre medio
+      const gal = c.gal + mid.reduce((a, f) => a + f.gal, 0), imp = c.imp + mid.reduce((a, f) => a + f.imp, 0);
+      by.set(c.it.id, { dist, gal, imp, kmgal: dist / gal, costkm: imp ? imp / dist : 0, from: p.km });
+    }
+    const seg = [...by.values()], tDist = seg.reduce((a, x) => a + x.dist, 0), tGal = seg.reduce((a, x) => a + x.gal, 0);
+    const segI = seg.filter(x => x.imp), costkm = segI.length ? segI.reduce((a, x) => a + x.imp, 0) / segI.reduce((a, x) => a + x.dist, 0) : 0;
+    const d = new Date(), ym = `${d.getFullYear()}-${pad(d.getMonth() + 1)}`, month = fill.filter(f => f.fecha.startsWith(ym));
+    const recent = [...fill].sort((a, b) => b.fecha.localeCompare(a.fecha) || b.km - a.km), last = recent[0] || null;
+    const lastTipo = last ? last.it.data.tipo : "", since = todayISOFrom(new Date(Date.now() - 120 * 864e5));
+    const priced = fill.filter(f => f.gal && f.imp && f.fecha >= since && (!lastTipo || f.it.data.tipo === lastTipo));
+    const priceAvg = priced.length ? priced.reduce((a, f) => a + f.imp, 0) / priced.reduce((a, f) => a + f.gal, 0) : 0;
+    const grifos = new Map();
+    priced.forEach(f => { const k = String(f.it.data.grifo || "").trim(); if (!k) return; const g = grifos.get(fold(k)) || { name: k, imp: 0, gal: 0 }; g.imp += f.imp; g.gal += f.gal; grifos.set(fold(k), g); });
+    const best = grifos.size > 1 ? [...grifos.values()].map(g => ({ name: g.name, p: g.imp / g.gal })).sort((a, b) => a.p - b.p)[0] : null;
+    return { by, tDist, kmgal: tGal ? tDist / tGal : 0, costkm, ym, monthImp: month.reduce((a, f) => a + f.imp, 0), monthGal: month.reduce((a, f) => a + f.gal, 0), monthN: month.length, last, lastKm: Math.max(0, ...fill.map(f => f.km)), priceAvg, lastTipo, best };
+  }
+  const nf = (n, dec = 1) => Number(n).toLocaleString("es-PE", { minimumFractionDigits: dec, maximumFractionDigits: dec });
   async function saveItemsBulk(rows) { // rows: [{id, module, data}]
     const packed = [];
     for (const r of rows) packed.push({ id: r.id, module: r.module, payload: await encryptJSON(r.data, `${r.module}:${r.id}`), updated_at: new Date().toISOString() });
@@ -1994,6 +2367,7 @@
     const gone = S.items.find(i => i.id === id);
     S.items = S.items.filter(i => i.id !== id); S.revealed.delete(id);
     if (gone) removeItemFiles(gone).catch(() => {});
+    if (gone && gone.module === "combustible") { const fx = S.items.find(x => x.module === "finanzas" && x.data.origen === id); if (fx) await deleteItemRow(fx.id); }
     if (S.tg && S.tg.enabled) sb.from("mdz_reminders").delete().eq("item_id", id).then(() => {}, () => {});
     queueAgenda();
     return true;
@@ -2012,15 +2386,128 @@
     if (!ok) throw new Error("La frase actual no es correcta.");
     await loadAll();
     const { cfg, raw, key } = await makeCryptoConfig(newPhrase);
+    // archivos adjuntos: se descifran con la llave actual y se suben de nuevo cifrados con la nueva (ruta nueva)
+    const newData = new Map(), oldPaths = [], fileFails = [];
+    for (const it of S.items) {
+      const metas = Object.entries(it.data || {}).filter(([, v]) => v && typeof v === "object" && typeof v.path === "string");
+      if (!metas.length) continue;
+      const d = clone(it.data);
+      for (const [k, meta] of metas) {
+        try {
+          const { data: blob, error } = await sb.storage.from(FILE_BUCKET).download(meta.path);
+          if (error) throw error;
+          const plain = await decryptBytes(await blob.arrayBuffer(), `file:${meta.path}`);
+          const np = `${it.id}/${uuid()}.bin`;
+          const up = await sb.storage.from(FILE_BUCKET).upload(np, new Blob([await encryptBytes(plain, `file:${np}`, key)], { type: "application/octet-stream" }), { contentType: "application/octet-stream", upsert: false });
+          if (up.error) throw up.error;
+          d[k] = { ...meta, path: np }; oldPaths.push(meta.path);
+        } catch (ex) { console.warn("archivo:", meta.path, ex); fileFails.push(meta.name || meta.path); }
+      }
+      newData.set(it.id, d);
+    }
+    if (fileFails.length) throw new Error(`No se pudieron re-cifrar ${fileFails.length} archivo(s) (${fileFails.slice(0, 3).join(", ")}). No se cambió nada; revisa tu conexión e intenta otra vez.`);
     const packed = [];
-    for (const it of S.items) packed.push({ id: it.id, module: it.module, payload: await encryptJSON(it.data, `${it.module}:${it.id}`, key), updated_at: new Date().toISOString() });
+    for (const it of S.items) packed.push({ id: it.id, module: it.module, payload: await encryptJSON(newData.get(it.id) || it.data, `${it.module}:${it.id}`, key), updated_at: new Date().toISOString() });
     for (let i = 0; i < packed.length; i += 200) { const { error } = await sb.from("mdz_items").upsert(packed.slice(i, i + 200), { onConflict: "id" }); if (error) throw error; }
     const modEnc = await encryptJSON(S.modules, "config:modules_v1", key);
     let r = await sb.from("mdz_config").upsert({ key: "modules_v1", value: { enc: modEnc } }, { onConflict: "key" }); if (r.error) throw r.error;
     r = await sb.from("mdz_config").upsert({ key: "crypto_v1", value: cfg }, { onConflict: "key" }); if (r.error) throw r.error;
     if (S.raw) S.raw.fill(0);
     S.crypto = cfg; S.raw = raw; S.key = key;
+    for (const it of S.items) if (newData.has(it.id)) it.data = newData.get(it.id);
+    if (oldPaths.length) sb.storage.from(FILE_BUCKET).remove(oldPaths).then(() => {}, () => {});
     pkPut(S.email, null);
+  }
+
+  // ---------- Cambiar contraseña de la cuenta (Supabase Auth) ----------
+  async function changeAccountPassword(oldPass, newPass) {
+    // 1) comprobar la contraseña actual con un cliente aparte (no toca la sesión abierta)
+    const tmp = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY, { auth: { persistSession: false, autoRefreshToken: false, detectSessionInUrl: false, storageKey: "mdz-pwcheck" } });
+    const { error: e1 } = await tmp.auth.signInWithPassword({ email: S.email, password: oldPass });
+    tmp.auth.signOut({ scope: "local" }).catch(() => {});
+    if (e1) throw new Error(/invalid/i.test(e1.message || "") ? "La contraseña actual no es correcta." : e1.message);
+    // 2) cambiarla con la sesión verificada con 2FA
+    const { error } = await sb.auth.updateUser({ password: newPass });
+    if (error) {
+      if (/reauth|nonce/i.test(error.message || "")) throw new Error("Supabase pide confirmar por correo. En Supabase → Authentication → Sign In / Providers → Email, apaga “Secure password change” y vuelve a intentar.");
+      if (/same|different/i.test(error.message || "")) throw new Error("La nueva contraseña debe ser distinta de la actual.");
+      if (/weak|short|characters/i.test(error.message || "")) throw new Error(`Supabase la rechazó por débil: ${error.message}`);
+      throw new Error(error.message);
+    }
+    await logAccess(S.session, "cambio de contraseña").catch(() => {});
+  }
+  function openChangePassword() {
+    modalCtx = { type: "password" };
+    openModal(`<h3>Cambiar contraseña de acceso</h3><p>Es la contraseña con la que entras (usuario ${escapeHtml(S.username || "")}). No cambia la frase maestra ni tu 2FA. En otros dispositivos tendrás que entrar con la nueva.</p>
+      <form id="passForm" class="form-grid" autocomplete="off">
+        <div class="field span2"><label>Contraseña actual</label><input type="password" name="old" required autocomplete="current-password" /></div>
+        <div class="field"><label>Nueva (mín. 10)</label><input type="password" name="n1" required minlength="10" autocomplete="new-password" /></div>
+        <div class="field"><label>Repite la nueva</label><input type="password" name="n2" required autocomplete="new-password" /></div>
+        <div id="passErr" class="error-msg span2" role="alert"></div>
+      </form>
+      <div class="modal-actions"><button type="button" class="btn btn-glass btn-sm" data-act="close-modal">Cancelar</button><button type="submit" form="passForm" class="btn btn-acc btn-sm">Cambiar contraseña</button></div>`, "sm");
+  }
+
+  // ---------- Orden manual de registros y tabla editable ----------
+  async function moveItem(id, dir) {
+    const it = S.items.find(i => i.id === id); if (!it || !canTouch()) return;
+    const m = modById(it.module);
+    const vis = filteredItems(m).map(x => x.id), i = vis.indexOf(id), j = i + dir;
+    if (i < 0 || j < 0 || j >= vis.length) return;
+    const all = sortItems(m, itemsOf(m.id).slice()).map(x => x.id);
+    const a = all.indexOf(id), b = all.indexOf(vis[j]);
+    [all[a], all[b]] = [all[b], all[a]];
+    const prev = { order: m.order, manual: m.manual };
+    m.order = all; m.manual = true;
+    if (!(await saveModules())) { m.order = prev.order; m.manual = prev.manual; }
+    if (S.editOn) S.editUntil = Date.now() + EDIT_MS;
+    refreshList();
+  }
+  function tableCols(m) { return visibleFields(m).filter(f => !["textarea", "file", "habit", "geo"].includes(f.type)); }
+  async function moveColumn(modId, key, dir) {
+    const m = modById(modId); if (!m || !canTouch()) return;
+    const cols = tableCols(m), i = cols.findIndex(f => f.key === key), j = i + dir;
+    if (i < 0 || j < 0 || j >= cols.length) return;
+    const a = m.fields.indexOf(cols[i]), b = m.fields.indexOf(cols[j]);
+    [m.fields[a], m.fields[b]] = [m.fields[b], m.fields[a]];
+    if (S.editOn) S.editUntil = Date.now() + EDIT_MS;
+    await saveModules(); refreshList();
+  }
+  async function removeColumn(modId, key) {
+    const m = modById(modId); if (!m || !canTouch()) return;
+    const f = m.fields.find(x => x.key === key); if (!f) return;
+    if (visibleFields(m).length <= 1) { showToast("Deja al menos una columna."); return; }
+    const builtin = (DEFAULT_MODULES.find(x => x.id === m.id)?.fields || []).some(df => df.key === key);
+    const ok = await askConfirm(`¿Quitar la columna “${f.label}”?`, builtin ? "Se oculta. Los datos guardados no se borran; puedes volver a mostrarla en Personalizar." : "Se quita del módulo. Los datos guardados no se borran: si vuelves a crear una columna con el mismo nombre, reaparecen.", "Quitar");
+    closeModal(); if (!ok) return;
+    if (builtin) f.hidden = true; else m.fields.splice(m.fields.indexOf(f), 1);
+    if (!m.fields.some(x => x.title && !x.hidden)) { m.fields.forEach(x => x.title = false); (m.fields.find(x => !x.hidden) || m.fields[0]).title = true; }
+    if (await saveModules()) { render(); showToast("Columna quitada."); }
+  }
+  function openAddColumn(modId) {
+    const m = modById(modId); if (!m || !canTouch()) return;
+    modalCtx = { type: "addcol", modId };
+    openModal(`<h3>Nueva columna · ${escapeHtml(m.name)}</h3><p>Se agrega al final. Luego puedes moverla con las flechas de la cabecera.</p>
+      <form id="addColForm" class="form-grid" autocomplete="off">
+        <div class="field span2"><label>Nombre de la columna</label><input type="text" name="label" required maxlength="40" placeholder="Ej.: Kilometraje" /></div>
+        <div class="field span2"><label>Tipo</label><select name="type">${FIELD_TYPES.map(([v, l]) => `<option value="${v}">${l}</option>`).join("")}</select></div>
+        <div class="field span2"><label>Opciones (solo para “Lista de opciones”, separadas por comas)</label><input type="text" name="options" placeholder="Alta, Media, Baja" /></div>
+        <div id="addColErr" class="error-msg span2" role="alert"></div>
+      </form>
+      <div class="modal-actions"><button type="button" class="btn btn-glass btn-sm" data-act="close-modal">Cancelar</button><button type="submit" form="addColForm" class="btn btn-acc btn-sm">Agregar columna</button></div>`, "sm");
+  }
+  async function submitAddColumn(f) {
+    const m = modById(modalCtx.modId), err = $("addColErr");
+    const label = f.elements.label.value.trim(), type = f.elements.type.value;
+    if (!label) { err.textContent = "Ponle un nombre."; return; }
+    const hidden = m.fields.find(x => x.hidden && fold(x.label) === fold(label));
+    if (hidden) hidden.hidden = false;
+    else {
+      const field = { key: slugKey(label, new Set(m.fields.map(x => x.key))), label, type, card: true };
+      if (type === "select") field.options = f.elements.options.value.split(",").map(s => s.trim()).filter(Boolean);
+      m.fields.push(field);
+    }
+    if (await saveModules()) { closeModal(); render(); showToast(hidden ? "Columna mostrada de nuevo." : "Columna agregada."); }
   }
 
   // ---------- Respaldo cifrado ----------
@@ -2122,9 +2609,9 @@
   // =========================================================================
   const FILE_BUCKET = "mdz-docs";
   const FILE_MAX = 10 * 1024 * 1024;
-  async function encryptBytes(bytes, aad) {
+  async function encryptBytes(bytes, aad, key = S.key) {
     const iv = rnd(12);
-    const ct = new Uint8Array(await crypto.subtle.encrypt({ name: "AES-GCM", iv, additionalData: enc.encode(aad) }, S.key, bytes));
+    const ct = new Uint8Array(await crypto.subtle.encrypt({ name: "AES-GCM", iv, additionalData: enc.encode(aad) }, key, bytes));
     const out = new Uint8Array(12 + ct.length); out.set(iv, 0); out.set(ct, 12); return out;
   }
   async function decryptBytes(buf, aad) {
@@ -2217,7 +2704,17 @@
       }
     });
     const canDone = !!doneData(m, it.data);
-    return rows.filter(r => r.at.getTime() > now).map(r => ({ id: uuid(), item_id: it.id, send_at: r.at.toISOString(), text: r.text.slice(0, 500), can_done: canDone }));
+    // Alarma (día y hora): si es "insistente" se repite cada 5 min hasta pulsar ✓ Ejecutado en Telegram
+    const alF = m.fields.find(f => f.key === "alarma" && f.type === "datetime" && !f.hidden), alD = alF && parseDateVal("datetime", it.data[alF.key]);
+    let insistRow = null;
+    if (alD) {
+      const txt = `${generic ? "🚨 IMPORTANTE: tienes algo por hacer" : `🚨 IMPORTANTE: ${titleOf(m, it)}`}\n${fmtDT(alD)}`;
+      if (it.data.insistir && canDone) insistRow = { id: uuid(), item_id: it.id, send_at: new Date(Math.max(alD.getTime(), now + 30e3)).toISOString(), text: txt.slice(0, 500), can_done: true, insist: true };
+      else rows.push({ at: alD, text: txt.replace("🚨 IMPORTANTE: ", "⏰ ") });
+    }
+    const out = rows.filter(r => r.at.getTime() > now).map(r => ({ id: uuid(), item_id: it.id, send_at: r.at.toISOString(), text: r.text.slice(0, 500), can_done: canDone, insist: false }));
+    if (insistRow) out.push(insistRow);
+    return out;
   }
   // ¿Se puede marcar como hecho desde Telegram? (nunca "Cancelada": eso no es terminar)
   function doneData(m, data) {
@@ -2229,8 +2726,9 @@
   }
   async function insertReminders(rows) {
     for (let i = 0; i < rows.length; i += 200) {
-      let { error } = await sb.from("mdz_reminders").insert(rows.slice(i, i + 200));
-      if (error && /can_done/.test(error.message)) ({ error } = await sb.from("mdz_reminders").insert(rows.slice(i, i + 200).map(({ can_done, ...r }) => r))); // SQL v4.1 sin la columna nueva
+      let part = rows.slice(i, i + 200), { error } = await sb.from("mdz_reminders").insert(part);
+      if (error && /insist/.test(error.message)) { part = part.filter(r => !r.insist).map(({ insist, ...r }) => r); ({ error } = await sb.from("mdz_reminders").insert(part)); } // falta el SQL v5.8
+      if (error && /can_done/.test(error.message)) ({ error } = await sb.from("mdz_reminders").insert(part.map(({ can_done, insist, ...r }) => r))); // SQL v4.1 sin la columna nueva
       if (error) throw new Error(error.message);
     }
   }
@@ -2284,6 +2782,10 @@
     if (pm && pm.enabled !== false) itemsOf("pendientes").filter(i => !isDone(pm, i)).slice(0, 60).forEach(it => {
       rows.push({ kind: "task", item_id: it.id, day: it.data.fecha || null, starts_at: null, text: generic ? `Tarea${it.data.prioridad ? ` · prioridad ${String(it.data.prioridad).toLowerCase()}` : ""}` : `${titleOf(pm, it)}${it.data.prioridad === "Alta" ? " ‼️" : ""}` });
     });
+    if (pm && pm.enabled !== false) itemsOf("pendientes").filter(i => !isDone(pm, i) && i.data.alarma).forEach(it => {
+      const d = parseDateVal("datetime", it.data.alarma); if (!d || d.getTime() > Date.now() + 31 * 864e5) return;
+      rows.push({ kind: "due", item_id: it.id, day: limaDay(d), starts_at: d.toISOString(), text: generic ? "🚨 Algo importante" : `🚨 ${titleOf(pm, it)}` });
+    });
     if (S.tg.bot === "saldo" && modById("finanzas")) {
       const d = new Date(), ym = `${d.getFullYear()}-${pad(d.getMonth() + 1)}`, t = finTotals(ym), over = overBudgetCount(ym);
       rows.push({ kind: "saldo", item_id: null, day: todayISO(), starts_at: null, text: `Balance de ${monthLabel(ym)}: ${money(t.bal)}\nIngresos ${money(t.inc)} · Gastos ${money(t.out)}${over ? `\n⚠️ ${over} presupuesto(s) excedido(s)` : ""}` });
@@ -2299,6 +2801,19 @@
     if (!botWants()) return;
     const rows = agendaRows();
     for (let i = 0; i < rows.length; i += 200) { const { error } = await sb.from("mdz_agenda").insert(rows.slice(i, i + 200)); if (error) throw new Error(error.message); }
+    const fr = fuelAgendaRow();
+    if (fr) await sb.from("mdz_agenda").insert(fr); // si falta el SQL v5.8 simplemente no se guarda
+  }
+  function fuelAgendaRow() {
+    const fm = modById("combustible"); if (!fm || fm.enabled === false || !itemsOf("combustible").length) return null;
+    const st = fuelStats(), l = st.last, L = [];
+    L.push(st.kmgal ? `Rendimiento promedio: ${nf(st.kmgal)} km por galón` : "Rendimiento: anota el kilometraje en cada carga para calcularlo");
+    if (st.costkm) L.push(`Costo por km: ${money(st.costkm)}`);
+    if (st.priceAvg) L.push(`Precio promedio ${st.lastTipo || ""}: ${money(st.priceAvg)} por galón`.replace("  ", " "));
+    if (st.best) L.push(`Grifo más barato: ${st.best.name} (${money(st.best.p)})`);
+    L.push(`En ${monthLabel(st.ym)}: ${money(st.monthImp)} en ${st.monthN} carga(s)`);
+    if (l) L.push(`Última carga: ${l.fecha.split("-").reverse().join("/")} · ${l.it.data.grifo || ""}${l.km ? ` · ${l.km.toLocaleString("es-PE")} km` : ""}`);
+    return { id: uuid(), kind: "fuel", item_id: null, day: todayISO(), starts_at: null, text: L.join("\n").slice(0, 300), meta: { km: st.lastKm || null, fecha: l ? l.fecha : null } };
   }
 
   // ---------- Bandeja de Telegram: lo que escribes al bot entra aquí y se cifra al abrir ----------
@@ -2309,8 +2824,11 @@
     if (!canEdit() || inboxBusy) return 0;
     inboxBusy = true; let n = 0;
     try {
-      const { data, error } = await sb.from("mdz_inbox").select("id, kind, amount, text, category, item_id, created_at");
+      let { data, error } = await sb.from("mdz_inbox").select("id, kind, amount, text, category, item_id, created_at, starts_at, meta");
+      if (error) ({ data, error } = await sb.from("mdz_inbox").select("id, kind, amount, text, category, item_id, created_at")); // aún sin el SQL v5.8
       if (error || !data || !data.length) return 0;
+      const doneIds = new Set(data.filter(r => r.kind === "hecho").map(r => r.item_id));
+      const localDT = ts => { const d = new Date(ts); return `${todayISOFrom(d)}T${pad(d.getHours())}:${pad(d.getMinutes())}`; };
       for (const r of data.sort((a, b) => String(a.created_at).localeCompare(String(b.created_at)))) {
         const fecha = r.created_at ? todayISOFrom(new Date(r.created_at)) : todayISO();
         const txt = String(r.text || "").trim();
@@ -2322,6 +2840,16 @@
           ok = !!(await saveItem("pendientes", null, { tarea: txt || "Tarea", prioridad: "Media", notas: "Registrada desde Telegram" }));
         } else if (r.kind === "nota") {
           ok = !!(await saveItem("notas", null, { titulo: txt.split("\n")[0].slice(0, 70) || "Nota", etiqueta: "Idea", contenido: txt }));
+        } else if (r.kind === "evento") { // mismo id que en Telegram: así su aviso no se duplica
+          const x = r.meta || {};
+          ok = !!(await saveItem("agenda", r.id, { titulo: txt || "Evento", inicio: r.starts_at ? localDT(r.starts_at) : nowLocalISO(), ...(x.lugar ? { lugar: String(x.lugar).slice(0, 90) } : {}), tipo: "Personal", recordatorio: "30 min antes", notas: "Creado desde Telegram" }));
+        } else if (r.kind === "alarma") {
+          ok = !!(await saveItem("pendientes", r.id, { tarea: txt || "Alarma", prioridad: "Alta", ...(r.starts_at ? { alarma: localDT(r.starts_at), fecha: todayISOFrom(new Date(r.starts_at)) } : {}), insistir: true, ...(doneIds.has(r.id) ? { hecho: true } : {}), notas: "Alarma creada desde Telegram" }));
+        } else if (r.kind === "combustible") {
+          const x = r.meta || {}, num = v => (Number(v) > 0 ? Number(v) : undefined);
+          const d = { grifo: String(x.grifo || txt || "Grifo").slice(0, 60), tipo: x.tipo || r.category || "GLP", fecha, precio: num(x.precio), galones: num(x.galones), importe: num(r.amount) ?? num(x.importe), km: num(x.km), enfinanzas: true, notas: "Registrado desde Telegram" };
+          Object.keys(d).forEach(k => d[k] === undefined && delete d[k]);
+          ok = !!(await saveItem("combustible", r.id, d));
         } else if (r.kind === "hecho") {
           const it = S.items.find(i => i.id === r.item_id), m = it && modById(it.module), nd = m && doneData(m, it.data);
           if (nd && !isDone(m, it)) ok = !!(await saveItem(it.module, it.id, nd));
@@ -2343,7 +2871,7 @@
   //        copy, meter, hidden, default ("today" | "now" | valor)
   // =========================================================================
   const FIELD_TYPES = [["text", "Texto"], ["textarea", "Texto largo"], ["number", "Número"], ["money", "Monto (S/)"], ["date", "Fecha"], ["datetime", "Fecha y hora"], ["select", "Lista de opciones"], ["checkbox", "Casilla sí / no"], ["url", "Enlace"], ["password", "Contraseña"], ["email", "Correo"], ["phone", "Teléfono"], ["file", "Archivo cifrado (PDF o foto)"], ["habit", "Registro diario (hábito)"], ["geo", "Ubicación GPS del celular"]];
-  const ICON_CHOICES = ["i-grid", "i-key", "i-wallet", "i-cart", "i-calendar", "i-car", "i-battery", "i-check", "i-note", "i-heart", "i-plane", "i-paw", "i-book", "i-repeat", "i-bolt", "i-shield", "i-target", "i-doc", "i-pin"];
+  const ICON_CHOICES = ["i-grid", "i-key", "i-wallet", "i-cart", "i-calendar", "i-car", "i-fuel", "i-battery", "i-check", "i-note", "i-heart", "i-plane", "i-paw", "i-book", "i-repeat", "i-bolt", "i-shield", "i-target", "i-doc", "i-pin"];
   const DONE_VALUES = ["Comprado", "Pagado / Hecho", "Pagado", "Hecho", "Completado", "Listo", "Resuelto", "Cancelada", "Leído", "Lograda"];
   const PRIORIDAD = ["Alta", "Media", "Baja"];
 
@@ -2392,6 +2920,18 @@
       { key: "km", label: "Kilometraje", type: "number", card: true },
       { key: "proximo_km", label: "Próximo cambio (km)", type: "number", card: true },
       { key: "notas", label: "Notas", type: "textarea", card: true }] },
+    { id: "combustible", name: "Combustible", icon: "i-fuel", color: "#ffb347", desc: "Cargas de GLP o gasolina: precio por galón, grifo, importe y kilometraje. Calcula cuánto te rinde (km/galón) y cuánto te cuesta cada km.", builtin: true, enabled: true, fields: [
+      { key: "grifo", label: "Grifo", type: "text", title: true, required: true },
+      { key: "tipo", label: "Combustible", type: "select", options: ["GLP", "Gasolina", "Gasolina 90", "Gasolina 95", "Gasolina 97", "Diésel", "GNV"], chip: true, default: "GLP" },
+      { key: "fecha", label: "Fecha", type: "date", card: true, required: true, default: "today" },
+      { key: "precio", label: "Precio por galón", type: "money", card: true },
+      { key: "galones", label: "Galones", type: "number", card: true },
+      { key: "importe", label: "Importe pagado", type: "money", card: true },
+      { key: "km", label: "Kilometraje actual", type: "number", card: true },
+      { key: "placa", label: "Placa", type: "text", card: true },
+      { key: "metodo", label: "Método de pago", type: "select", options: ["Efectivo", "Tarjeta", "Yape / Plin", "Transferencia"], card: true },
+      { key: "enfinanzas", label: "Registrar el gasto en Finanzas", type: "checkbox", default: true },
+      { key: "notas", label: "Notas", type: "textarea" }] },
     { id: "baterias", name: "Baterías", icon: "i-battery", color: "#a6ff4d", desc: "Salud de baterías de celulares y equipos.", builtin: true, enabled: true, fields: [
       { key: "dispositivo", label: "Dispositivo", type: "text", title: true, required: true },
       { key: "tipo", label: "Tipo", type: "select", options: ["Celular", "Laptop", "Tablet", "Reloj", "Audífonos", "Otro"], chip: true },
@@ -2406,6 +2946,8 @@
       { key: "prioridad", label: "Prioridad", type: "select", options: PRIORIDAD, chip: true, default: "Media" },
       { key: "area", label: "Área", type: "select", options: ["Personal", "Trabajo", "Clientes", "TSP / Tesis", "Casa", "Salud", "Trámites"], chip: true },
       { key: "fecha", label: "Fecha límite", type: "date", card: true, due: true },
+      { key: "alarma", label: "Alarma (día y hora)", type: "datetime", card: true },
+      { key: "insistir", label: "Alarma insistente: repetir cada 5 min por Telegram hasta marcarla ejecutada", type: "checkbox" },
       { key: "notas", label: "Notas", type: "textarea", card: true }] },
     { id: "suscripciones", name: "Suscripciones", icon: "i-repeat", color: "#4fe8ff", desc: "Lo que te cobran cada mes o año. La fecha avanza sola y puede registrar el gasto.", builtin: true, enabled: true, fields: [
       { key: "servicio", label: "Servicio", type: "text", title: true, required: true },
@@ -2561,6 +3103,7 @@
     if (m.id === "vault") return list.sort((a, b) => titleOf(m, a).localeCompare(titleOf(m, b), "es"));
     const geoF = m.fields.find(f => f.type === "geo");
     if (geoF && S.here && S.nearSort) { const k = it => { const g = it.data[geoF.key]; return g && isFinite(g.lat) ? geoDist(S.here, g) : 1e9; }; return list.sort((a, b) => k(a) - k(b)); }
+    if (m.manual && Array.isArray(m.order)) { const pos = new Map(m.order.map((id, i) => [id, i])), k = it => pos.has(it.id) ? pos.get(it.id) : 1e9; return list.sort((a, b) => k(a) - k(b) || String(a.updated_at).localeCompare(String(b.updated_at))); }
     if (due) {
       const now = Date.now();
       const key = it => { const d = parseDateVal(due.type, it.data[due.key]); if (isDone(m, it)) return 4e15 + (d ? -d.getTime() : 0); if (!d) return 3e15; const t = d.getTime(); return (due.type === "datetime" && t < now) ? 2e15 - t : t; };
@@ -2721,6 +3264,13 @@
       const withG = items.filter(i => geoVal(i.data.ubicacion));
       const near = S.here && withG.length ? withG.map(i => [i, geoDist(S.here, i.data.ubicacion)]).sort((x, y) => x[1] - y[1])[0] : null;
       return [K("Lugares", String(items.length), "guardados y cifrados"), K("Con GPS", String(withG.length), "listos para el mapa"), K("Más cercano", near ? titleOf(m, near[0]) : "—", near ? `a ${fmtDist(near[1])}` : "pulsa “Cerca de mí”")];
+    }
+    if (m.id === "combustible") {
+      const st = fuelStats();
+      return [K("Rendimiento", st.kmgal ? `${nf(st.kmgal)} km/gal` : "—", st.kmgal ? `promedio en ${nf(st.tDist, 0)} km` : "anota el km en cada carga"),
+        K("Costo por km", st.costkm ? money(st.costkm) : "—", "lo que te cuesta cada km"),
+        K(`Gastado en ${monthLabel(st.ym).split(" ")[0]}`, money(st.monthImp), `${st.monthN} carga(s) · ${nf(st.monthGal, 2)} gal`),
+        K("Precio promedio", st.priceAvg ? `${money(st.priceAvg)}/gal` : "—", st.best ? `más barato: ${st.best.name} (${money(st.best.p)})` : (st.lastTipo || "por galón"))];
     }
     if (m.id === "vault") { const v = vaultStats(); return [K("Accesos", String(v.total), "cifrados"), K("Débiles", String(v.weak), "conviene cambiarlas", v.weak ? "neg" : "pos"), K("Repetidas", String(v.reused), "misma contraseña en varios sitios", v.reused ? "neg" : "pos")]; }
     if (m.id === "finanzas") { const t = finTotals(S.finMonth); return [K("Ingresos", money(t.inc), monthLabel(S.finMonth), "pos"), K("Gastos", money(t.out), `${t.n} movimiento(s)`), K("Balance", money(t.bal), t.bal >= 0 ? "a favor" : "en contra", t.bal >= 0 ? "pos" : "neg")]; }
@@ -2894,10 +3444,13 @@
     const count = `<p class="count" style="margin-bottom:10px;">MOSTRANDO ${list.length} DE ${total}${m.id === "finanzas" ? ` · ${escapeHtml(monthLabel(S.finMonth).toUpperCase())}` : ""}</p>`;
     if (!list.length) return count + `<div class="empty">${total ? "Nada coincide con el filtro." : canTouch() ? `Aún no hay registros. Pulsa <b>Nuevo</b> para crear el primero.` : "Aún no hay registros."}</div>`;
     if (view === "table") {
-      const cols = visibleFields(m).filter(f => f.type !== "textarea").slice(0, 8);
-      return count + `<div class="table-wrap"><table><thead><tr>${cols.map(c => `<th>${escapeHtml(c.label)}</th>`).join("")}</tr></thead><tbody>${list.map(it => `<tr data-act="edit" data-id="${escapeAttr(it.id)}">${cols.map(c => `<td>${plainValue(c, it.data[c.key], q)}</td>`).join("")}</tr>`).join("")}</tbody></table></div>`;
+      const cols = tableCols(m), ed = canTouch(), mid = escapeAttr(m.id);
+      const th = (c, i) => `<th>${escapeHtml(c.label)}${ed ? `<span class="th-tools"><button type="button" data-act="col-left" data-mod="${mid}" data-key="${escapeAttr(c.key)}" title="Mover a la izquierda" ${i === 0 ? "disabled" : ""}>◀</button><button type="button" data-act="col-right" data-mod="${mid}" data-key="${escapeAttr(c.key)}" title="Mover a la derecha" ${i === cols.length - 1 ? "disabled" : ""}>▶</button><button type="button" data-act="col-del" data-mod="${mid}" data-key="${escapeAttr(c.key)}" title="Quitar columna">✕</button></span>` : ""}</th>`;
+      const tools = (it, n) => `<td class="td-tools"><span><button type="button" data-act="item-up" data-id="${escapeAttr(it.id)}" title="Subir" ${n === 0 ? "disabled" : ""}>▲</button><button type="button" data-act="item-down" data-id="${escapeAttr(it.id)}" title="Bajar" ${n === list.length - 1 ? "disabled" : ""}>▼</button><button type="button" class="del" data-act="delete" data-id="${escapeAttr(it.id)}" title="Eliminar fila">✕</button></span></td>`;
+      return count + `<div class="table-wrap"><table><thead><tr>${ed ? "<th>Orden</th>" : ""}${cols.map(th).join("")}</tr></thead><tbody>${list.map((it, n) => `<tr data-act="edit" data-id="${escapeAttr(it.id)}">${ed ? tools(it, n) : ""}${cols.map(c => `<td>${plainValue(c, it.data[c.key], q)}</td>`).join("")}</tr>`).join("")}</tbody></table></div>`
+        + (ed ? `<div class="tbl-tools"><button type="button" class="btn btn-acc btn-sm" data-act="new" data-mod="${mid}"><svg class="i"><use href="#i-plus"/></svg>Fila</button><button type="button" class="btn btn-glass btn-sm" data-act="col-add" data-mod="${mid}"><svg class="i"><use href="#i-plus"/></svg>Columna</button>${m.manual ? `<button type="button" class="btn btn-glass btn-sm" data-act="order-auto" data-mod="${mid}">Volver a orden automático</button>` : ""}</div>` : "");
     }
-    return count + `<div class="cards">${list.map((it, n) => cardHTML(m, it, q, false, n)).join("")}</div>`;
+    return count + `<div class="cards">${list.map((it, n) => cardHTML(m, it, q, false, n)).join("")}</div>` + (canTouch() && m.manual ? `<div class="tbl-tools"><button type="button" class="btn btn-glass btn-sm" data-act="order-auto" data-mod="${escapeAttr(m.id)}">Volver a orden automático</button></div>` : "");
   }
 
   // ---------- GPS (módulo Lugares) — la ubicación se guarda cifrada como cualquier otro dato ----------
@@ -3164,6 +3717,12 @@
       const tap = f.copy || f.type === "email" || f.type === "phone" ? ` tap-copy" data-act="copy" data-id="${escapeAttr(it.id)}" data-key="${escapeAttr(f.key)}" title="Toca para copiar` : "";
       rows.push(`<div class="v-row"><span>${escapeHtml(f.label)}</span><span class="v-val${mono ? " mono" : ""}${tap}">${val}</span><span class="v-actions">${act}</span></div>`);
     });
+    if (m.id === "combustible") {
+      const st = fuelStats().by.get(it.id);
+      if (st) rows.push(`<div class="v-row"><span>Rendimiento</span><span class="v-val"><b>${escapeHtml(nf(st.kmgal))} km/gal</b><span class="rel">${escapeHtml(nf(st.dist, 0))} km desde la carga anterior</span></span><span class="v-actions"></span></div>`,
+        st.costkm ? `<div class="v-row"><span>Costo por km</span><span class="v-val">${escapeHtml(money(st.costkm))}</span><span class="v-actions"></span></div>` : "");
+      else if (d.km) rows.push(`<div class="v-row"><span>Rendimiento</span><span class="v-val"><span class="hint-text">Se calcula con la próxima carga (anota su km).</span></span><span class="v-actions"></span></div>`);
+    }
     const hasDates = itemEvents(m, it).length > 0;
     const upd = it.updated_at ? new Date(it.updated_at) : null;
     return `<article class="card lg${done ? " done" : ""}" style="--mc:${escapeAttr(m.color || "")}; animation-delay:${Math.min(n, 12) * 0.03}s">
@@ -3175,6 +3734,7 @@
           ${m.id === "compras" && edit && !done ? `<button type="button" class="v-btn" data-act="buy" data-id="${escapeAttr(it.id)}" title="Marcar comprado y registrar el gasto"><svg><use href="#i-cart-ok"/></svg></button>` : ""}
           ${hasDates && !done ? `<button type="button" class="v-btn" data-act="ics" data-id="${escapeAttr(it.id)}" title="Añadir al calendario del celular"><svg><use href="#i-calplus"/></svg></button>` : ""}
           <button type="button" class="v-btn" data-act="edit" data-id="${escapeAttr(it.id)}" title="${edit ? "Editar" : "Ver detalle"}"><svg><use href="#${edit ? "i-edit" : "i-eye"}"/></svg></button>
+          ${edit && !showModule ? `<button type="button" class="v-btn" data-act="item-up" data-id="${escapeAttr(it.id)}" title="Subir">▲</button><button type="button" class="v-btn" data-act="item-down" data-id="${escapeAttr(it.id)}" title="Bajar">▼</button>` : ""}
           ${edit ? `<button type="button" class="v-btn" data-act="delete" data-id="${escapeAttr(it.id)}" title="Eliminar"><svg><use href="#i-trash"/></svg></button>` : ""}
         </span></footer>
     </article>`;
@@ -3193,6 +3753,7 @@
             <button type="button" class="btn btn-acc btn-sm" data-act="pk-register" ${okCtx ? "" : "disabled"}><svg class="i"><use href="#i-face"/></svg>Registrar</button></div>
           ${rec ? rec.creds.map(c => `<div class="set-row"><div class="t"><b>${escapeHtml(c.label)}</b><small>Desde ${escapeHtml(new Date(c.created).toLocaleDateString("es-PE"))}</small></div><button type="button" class="btn btn-danger btn-sm" data-act="pk-remove" data-id="${escapeAttr(c.id)}">Quitar</button></div>`).join("") : ""}
           <div class="set-row"><div class="t"><b>Bloqueo automático</b><small>Cierra la bóveda tras un tiempo sin actividad.</small></div>${sel("autolock", [[1, "1 minuto"], [3, "3 minutos"], [5, "5 minutos"], [10, "10 minutos"], [15, "15 minutos"], [30, "30 minutos"], [0, "Nunca"]])}</div>
+          <div class="set-row"><div class="t"><b>Contraseña de acceso</b><small>La que usas con tu usuario para entrar. Te pedirá la actual.</small></div><button type="button" class="btn btn-glass btn-sm" data-act="change-pass">Cambiar</button></div>
           <div class="set-row"><div class="t"><b>Limpiar portapapeles</b><small>Borra la contraseña copiada pasado este tiempo.</small></div>${sel("clip", [[15, "15 s"], [30, "30 s"], [60, "60 s"], [0, "No borrar"]])}</div>
           ${dev ? `<div class="set-row"><div class="t"><b>Frase maestra</b><small>Cambiarla vuelve a cifrar todo y pide registrar Face ID otra vez.</small></div><button type="button" class="btn btn-glass btn-sm" data-act="change-phrase">Cambiar</button></div>
           <div class="set-row"><div class="t"><b>Autenticación 2FA (Supabase)</b><small id="mfaStatus">Consultando…</small></div><div id="mfaArea"></div></div>` : ""}
@@ -3214,7 +3775,7 @@
         <div class="set-row"><div class="t"><b>Conectar el bot</b><small>Una sola vez, después de publicar la función <code>mdz-telegram</code> (ver la guía). Activa el menú de comandos y los botones.</small></div><button type="button" class="btn btn-glass btn-sm" data-act="tg-connect" ${S.tg?.enabled ? "" : "disabled"}><svg class="i"><use href="#i-bolt"/></svg>Conectar</button></div>
         <div class="set-row"><div class="t"><b>Probar conexión</b><small>Manda un mensaje de prueba a tu Telegram ahora.</small></div><button type="button" class="btn btn-glass btn-sm" data-act="tg-test"><svg class="i"><use href="#i-send"/></svg>Probar</button></div>
         <div class="set-row"><div class="t"><b>Volver a programar todo</b><small>Útil si cambiaste muchas fechas en otro dispositivo.</small></div><button type="button" class="btn btn-glass btn-sm" data-act="tg-resync" ${S.tg?.enabled ? "" : "disabled"}>Reprogramar</button></div>
-        <div class="tg-cmds"><code><b>/hoy</b> lo de hoy</code><code><b>/semana</b> 7 días</code><code><b>/pendientes</b> tareas</code><code><b>/saldo</b> balance</code><code><b>/gasto</b> 25 almuerzo</code><code><b>/ingreso</b> 500 cliente</code><code><b>/tarea</b> llamar al notario</code><code><b>/nota</b> idea de post</code></div>
+        <div class="tg-cmds"><code><b>/hoy</b> lo de hoy</code><code><b>/semana</b> 7 días</code><code><b>/pendientes</b> tareas</code><code><b>/saldo</b> balance</code><code><b>/gasto</b> 25 almuerzo</code><code><b>/ingreso</b> 500 cliente</code><code><b>/tarea</b> llamar al notario</code><code><b>/nota</b> idea de post</code><code><b>/evento</b> mañana 15:00 Reunión @ lugar</code><code><b>/alarma</b> 16:00 presentar escrito</code><code><b>/glp</b> 60 6.5gal 45230km Primax</code><code><b>/rendimiento</b> combustible</code></div>
         <p class="hint-text">Los avisos, la agenda del bot y el saldo (si lo activas) se guardan como textos cortos sin cifrar en Supabase para que el bot pueda leerlos. Elige “Genérico” si no quieres que se vean los títulos. La Bóveda nunca sale.</p>
       </section>` : ""}
       <section class="panel lg">
@@ -3410,7 +3971,7 @@
   // ---------- Cambiar frase, restaurar, passkeys ----------
   function openChangePhrase() {
     modalCtx = { type: "phrase" };
-    openModal(`<h3>Cambiar frase maestra</h3><p>Se descifra todo con la frase actual y se vuelve a cifrar con la nueva. En otros dispositivos tendrás que entrar con la frase nueva.</p>
+    openModal(`<h3>Cambiar frase maestra</h3><p>Se descifra todo con la frase actual y se vuelve a cifrar con la nueva, incluidos los archivos adjuntos. Antes descarga un respaldo cifrado (Ajustes → Datos). En otros dispositivos tendrás que entrar con la frase nueva.</p>
       <form id="phraseForm" class="form-grid" autocomplete="off">
         <div class="field span2"><label>Frase actual</label><input type="password" name="old" required autocomplete="off" /></div>
         <div class="field"><label>Nueva frase (mín. 12)</label><input type="password" name="n1" required minlength="12" autocomplete="new-password" /></div>
@@ -3534,6 +4095,12 @@
       case "pk-register": try { await registerPasskey(deviceLabel()); showToast("Listo. La próxima vez abre la bóveda con Face ID o huella."); render(); } catch (ex) { console.warn(ex); showToast(passkeyErrorText(ex), 5200); } break;
       case "pk-remove": { const rec = pkFor(S.email); if (!rec) break; rec.creds = rec.creds.filter(c => c.id !== id); pkPut(S.email, rec); render(); showToast("Passkey quitada de este dispositivo."); break; }
       case "change-phrase": openChangePhrase(); break;
+      case "change-pass": openChangePassword(); break;
+      case "item-up": case "item-down": e.stopPropagation(); await moveItem(id, act === "item-up" ? -1 : 1); break;
+      case "col-left": case "col-right": await moveColumn(modId, el.dataset.key, act === "col-left" ? -1 : 1); break;
+      case "col-del": await removeColumn(modId, el.dataset.key); break;
+      case "col-add": openAddColumn(modId); break;
+      case "order-auto": { const m = modById(modId); if (!m || !canTouch()) break; m.manual = false; delete m.order; await saveModules(); refreshList(); showToast("Orden automático."); break; }
       case "export": exportBackup(); break;
       case "import": openImport(); break;
       case "legacy": {
@@ -3583,6 +4150,16 @@
       e.preventDefault(); const fin = modById("finanzas"), B = {};
       [...f.elements].forEach(el => { if (el.name && Number(el.value) > 0) B[el.name] = Number(el.value); });
       fin.budgets = B; if (await saveModules()) { closeModal(); render(); showToast("Presupuestos guardados."); }
+      return;
+    }
+    if (f.id === "addColForm") { e.preventDefault(); return submitAddColumn(f); }
+    if (f.id === "passForm") {
+      e.preventDefault(); const err = $("passErr"), n1 = f.elements.n1.value, n2 = f.elements.n2.value;
+      if (n1.length < 10) { err.textContent = "La nueva contraseña necesita 10 caracteres o más."; return; }
+      if (n1 !== n2) { err.textContent = "Las contraseñas nuevas no coinciden."; return; }
+      if (n1 === f.elements.old.value) { err.textContent = "La nueva debe ser distinta de la actual."; return; }
+      err.textContent = "Cambiando…";
+      try { await changeAccountPassword(f.elements.old.value, n1); closeModal(); showToast("Contraseña cambiada. Úsala la próxima vez que entres.", 4200); } catch (ex) { err.textContent = ex.message || "No se pudo cambiar."; }
       return;
     }
     if (f.id === "phraseForm") {
