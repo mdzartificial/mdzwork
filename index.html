@@ -1269,6 +1269,37 @@
     .r9-2 { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 8px; }
     .r9-pre { white-space: pre-wrap; font: 500 0.82rem/1.45 'Sora', system-ui, sans-serif; margin: 8px 0 0; padding: 10px 12px; border-radius: 12px; background: rgba(5,6,40,.4); border: 1px solid var(--g-edge); }
     .r9-otp { letter-spacing: .08em !important; font-size: 1.25rem !important; }
+
+    /* ===================== MDZ_V94 · cursor ===================== */
+    .mz-cur, .mz-ring { position: fixed; left: 0; top: 0; z-index: 9999; pointer-events: none; border-radius: 50%; opacity: 0; will-change: transform; }
+    :root { --cur: #dfe3ff; --cur-glow: rgba(170,180,255,.85); --cur-blend: normal; }
+    :root[data-cur="invertido"] { --cur: #ffffff; --cur-glow: transparent; --cur-blend: difference; }
+    :root[data-cur="lima"] { --cur: #d4ff3f; --cur-glow: rgba(212,255,63,.7); }
+    :root[data-cur="coral"] { --cur: #ff7a66; --cur-glow: rgba(255,122,102,.7); }
+    :root[data-cur="menta"] { --cur: #5ef2c2; --cur-glow: rgba(94,242,194,.7); }
+    :root[data-cur="oro"] { --cur: #ffc857; --cur-glow: rgba(255,200,87,.7); }
+    :root[data-cur="cielo"] { --cur: #6fd3ff; --cur-glow: rgba(111,211,255,.7); }
+    .mz-cur, .mz-ring { mix-blend-mode: var(--cur-blend); }
+    .mz-cur { width: 8px; height: 8px; margin: -4px 0 0 -4px; background: var(--cur); box-shadow: 0 0 10px var(--cur-glow); transition: opacity .2s, width .2s, height .2s, margin .2s; }
+    .mz-ring { width: 38px; height: 38px; margin: -19px 0 0 -19px; border: 1.5px solid color-mix(in srgb, var(--cur) 80%, transparent); background: color-mix(in srgb, var(--cur) 5%, transparent);
+      backdrop-filter: saturate(160%) brightness(1.08); -webkit-backdrop-filter: saturate(160%) brightness(1.08);
+      transition: opacity .25s, width .28s cubic-bezier(.2,.8,.2,1), height .28s cubic-bezier(.2,.8,.2,1), margin .28s cubic-bezier(.2,.8,.2,1), background .25s, border-color .25s; }
+    html.mz-cursor-on .mz-cur, html.mz-cursor-on .mz-ring { opacity: 1; }
+    html.mz-cursor-on.mz-out .mz-cur, html.mz-cursor-on.mz-out .mz-ring, html.mz-cursor-on.mz-text .mz-cur, html.mz-cursor-on.mz-text .mz-ring { opacity: 0; }
+    html.mz-cursor-on.mz-hover .mz-ring { width: 64px; height: 64px; margin: -32px 0 0 -32px; background: color-mix(in srgb, var(--cur) 18%, transparent); border-color: var(--cur); }
+    html.mz-cursor-on.mz-hover .mz-cur { width: 4px; height: 4px; margin: -2px 0 0 -2px; }
+    html.mz-cursor-on.mz-card .mz-ring { width: 84px; height: 84px; margin: -42px 0 0 -42px; background: color-mix(in srgb, var(--cur) 12%, transparent); }
+    :root[data-cur="invertido"] .mz-ring { backdrop-filter: none; -webkit-backdrop-filter: none; }
+    html[data-cur="invertido"].mz-cursor-on.mz-hover .mz-ring, html[data-cur="invertido"].mz-cursor-on.mz-card .mz-ring { background: #fff; }
+    .cur-sw { display: flex; flex-wrap: wrap; gap: 8px; }
+    .cur-sw button { width: 34px; height: 34px; border-radius: 50% !important; border: 2px solid rgba(255,255,255,.25); background: var(--sw); cursor: pointer; }
+    .cur-sw button.active { border-color: #fff; box-shadow: 0 0 0 3px rgba(255,255,255,.25); }
+    .cur-sw button[data-cur="invertido"] { background: linear-gradient(135deg, #fff 50%, #05061a 50%); }
+    .cur-sw button[data-cur="off"] { background: transparent; position: relative; } .cur-sw button[data-cur="off"]::after { content: ""; position: absolute; left: 6px; right: 6px; top: 50%; height: 2px; background: #fff; transform: rotate(-45deg); }
+    html.mz-cursor-on.mz-down .mz-ring { width: 30px; height: 30px; margin: -15px 0 0 -15px; background: color-mix(in srgb, var(--cur) 32%, transparent); }
+    html.mz-cursor-on, html.mz-cursor-on body, html.mz-cursor-on a, html.mz-cursor-on button, html.mz-cursor-on [role="button"], html.mz-cursor-on label, html.mz-cursor-on select, html.mz-cursor-on .chip, html.mz-cursor-on .toy { cursor: none !important; }
+    html.mz-cursor-on input, html.mz-cursor-on textarea, html.mz-cursor-on [contenteditable="true"] { cursor: text !important; }
+    html.mz-cursor-on input[type="checkbox"], html.mz-cursor-on input[type="radio"], html.mz-cursor-on input[type="range"], html.mz-cursor-on input[type="color"], html.mz-cursor-on input[type="file"] { cursor: none !important; }
   </style>
 </head>
 <body class="locked-screen">
@@ -1321,7 +1352,7 @@
   </defs>
 </svg>
 
-<div class="big-type" id="bigType" aria-hidden="true"><span class="bt-kicker"><svg class="mz-mark mz-kick" viewBox="0 0 64 64" aria-hidden="true"><use href="#i-mdz"/></svg>MDZ™ · Bóveda personal</span><b class="l1">Sanctuary</b><span class="bt-sub">Tu bóveda personal. Todo se cifra en tu dispositivo antes de salir.</span><span class="bt-ver"><i></i>MDZ™ v9.3 · liquid glass</span></div>
+<div class="big-type" id="bigType" aria-hidden="true"><span class="bt-kicker"><svg class="mz-mark mz-kick" viewBox="0 0 64 64" aria-hidden="true"><use href="#i-mdz"/></svg>MDZ™ · Bóveda personal</span><b class="l1">Sanctuary</b><span class="bt-sub">Tu bóveda personal. Todo se cifra en tu dispositivo antes de salir.</span><span class="bt-ver"><i></i>MDZ™ v9.4 · liquid glass</span></div>
 <img class="creature-poster" id="creaturePoster" alt="" aria-hidden="true" />
 <canvas id="spiderCanvas" aria-hidden="true"></canvas>
 <div class="spider-veil" aria-hidden="true"></div>
@@ -1382,7 +1413,7 @@
       <div id="totpErrorMsg" class="error-msg" role="alert"></div>
       <button type="submit" class="btn btn-solid btn-login" id="btnLogin">Entrar <span aria-hidden="true">→</span></button>
     </form>
-    <div class="login-foot"><span>Cifrado AES-256 en tu dispositivo</span><span>2FA · v9.3</span></div>
+    <div class="login-foot"><span>Cifrado AES-256 en tu dispositivo</span><span>2FA · v9.4</span></div>
   </div>
 </div>
 <div class="beast-ctl" id="beastCtl" role="group" aria-label="Criatura del login">
@@ -1393,10 +1424,11 @@
   <button type="button" data-beast="auto" id="beastAuto" aria-label="Fijar esta criatura">❚❚</button>
   <button type="button" id="beastLite" class="beast-lite" aria-pressed="false" aria-label="Modo ligero" title="Activar modo ligero">⚡</button>
 </div>
-<div class="corner-tag ct-l" aria-hidden="true">MDZ™ // LIMA</div><div class="corner-tag ct-r" aria-hidden="true">v9.3 · AES-256</div>
+<div class="corner-tag ct-l" aria-hidden="true">MDZ™ // LIMA</div><div class="corner-tag ct-r" aria-hidden="true">v9.4 · AES-256</div>
 
 <div id="modal" class="modal-backdrop" role="dialog" aria-modal="true"><div class="modal-card lg" id="modalCard"></div></div>
 <div id="toast" class="toast lg" role="status"></div>
+<div class="mz-ring" aria-hidden="true"></div><div class="mz-cur" aria-hidden="true"></div>
 <!-- MDZ_V91 · asistente MDZ: trabaja solo con la bóveda ya descifrada en este dispositivo -->
 <button type="button" class="r9-fab" id="r9Fab" aria-controls="r9Panel" title="Asistente MDZ (Ctrl+K)"><svg class="mz-mark r9-orb" viewBox="0 0 64 64" aria-hidden="true"><use href="#i-mdz"/></svg><span>Pregúntale a MDZ</span></button>
 <section class="r9-panel" id="r9Panel" role="dialog" aria-label="Asistente MDZ">
@@ -4545,8 +4577,7 @@
       <section class="panel lg">
         <div class="panel-head"><h3>Apariencia</h3><span class="count">Solo este dispositivo</span></div>
         <div class="set-row"><div class="t"><b>Color de acento</b></div><div class="swatches">${Object.entries(THEMES).map(([k, [n, c]]) => `<button type="button" class="swatch ${prefs.theme === k ? "active" : ""}" style="--sw:${c}" data-act="theme" data-val="${k}" title="${n}" aria-label="${n}"></button>`).join("")}</div></div>
-        <div class="set-row"><div class="t"><b>Criatura del login</b><small>Rota cada 5 segundos o fija tu favorita. También puedes cambiarla con las flechas del login.</small></div>${sel("beast", [["auto", "Rotar cada 5 s"], ["arana", "Araña"], ["medusa", "Medusa"], ["pulpo", "Pulpo"], ["tiburon", "Tiburón"], ["cocodrilo", "Cocodrilo"]])}</div>
-        <div class="set-row"><div class="t"><b>Criatura de fondo dentro de la app</b></div>${sel("wall", [["tenue", "Tenue"], ["visible", "Visible"], ["oculto", "Oculto"]])}</div>
+        <div class="set-row"><div class="t"><b>Cursor</b><small>Punto y aro que siguen al mouse (solo en computadora). Elige su color o apágalo.</small></div><div class="cur-sw">${[["lavanda", "#dfe3ff", "Lavanda"], ["invertido", "#fff", "Invertido (blanco que invierte colores)"], ["lima", "#d4ff3f", "Lima"], ["coral", "#ff7a66", "Coral"], ["menta", "#5ef2c2", "Menta"], ["oro", "#ffc857", "Oro"], ["cielo", "#6fd3ff", "Cielo"], ["off", "transparent", "Apagado"]].map(([k, c, n]) => `<button type="button" data-cur="${k}" style="--sw:${c}" class="${(prefs.cursor || "lavanda") === k ? "active" : ""}" title="${n}" aria-label="Cursor ${n}"></button>`).join("")}</div></div>
         <div class="set-row"><div class="t"><b>Instalar como app</b><small>${/iPhone|iPad/.test(navigator.userAgent) ? "En Safari: botón Compartir → “Agregar a inicio”." : "En Chrome: menú ⋮ → “Instalar app” o “Agregar a la pantalla principal”."}</small></div>${window.matchMedia("(display-mode: standalone)").matches ? `<span class="tag ok">Instalada</span>` : (installPrompt ? `<button type="button" class="btn btn-glass btn-sm" data-act="install">Instalar</button>` : "")}</div>
       </section>
       <section class="panel lg">
@@ -5108,6 +5139,51 @@
     el.hidden = !show; el.innerHTML = show ? shelfHTML() : "";
   }
   render = (orig => function () { const r = orig.apply(this, arguments); try { renderShelf(); } catch (e) { console.warn(e); } return r; })(render);
+
+  // =========================================================================
+  // MDZ_V94 · CURSOR: punto + aro de vidrio con retraso suave. Solo con mouse; nunca en táctil,
+  // modo ligero ni "reducir movimiento". Un único requestAnimationFrame que se duerme si no te mueves.
+  // =========================================================================
+  (() => {
+    const root = document.documentElement, dot = document.querySelector(".mz-cur"), ring = document.querySelector(".mz-ring");
+    if (!dot || !ring) return;
+    const fine = matchMedia("(hover: hover) and (pointer: fine)"), still = matchMedia("(prefers-reduced-motion: reduce)");
+    const HOVER = "a, button, [role='button'], label, select, summary, .chip, .r9-chip, .dock-btn, [data-act], [data-r9-act], [data-r9-svc]";
+    const CARD = ".kpi, .card, .toy, .acc-card, .tl-row, .r9-cred";
+    const TEXT = "input:not([type=checkbox]):not([type=radio]):not([type=range]):not([type=color]):not([type=file]), textarea, [contenteditable='true']";
+    let on = false, x = innerWidth / 2, y = innerHeight / 2, rx = x, ry = y, raf = 0, mag = null;
+    const PAL = ["lavanda", "invertido", "lima", "coral", "menta", "oro", "cielo"];
+    const applyPal = () => { const v = prefs.cursor || "lavanda"; if (v === "lavanda" || v === "off") root.removeAttribute("data-cur"); else root.setAttribute("data-cur", v); };
+    applyPal();
+    const allowed = () => fine.matches && !still.matches && !document.body.classList.contains("lite") && prefs.cursor !== "off";
+    document.addEventListener("click", ev => { const b = ev.target.closest("[data-cur]"); if (!b || !b.closest(".cur-sw")) return; prefs.cursor = b.dataset.cur; savePrefs(); applyPal(); b.parentElement.querySelectorAll("button").forEach(x => x.classList.toggle("active", x === b)); if (prefs.cursor === "off") setOn(false); });
+    function setOn(v) { if (v === on) return; on = v; root.classList.toggle("mz-cursor-on", on); if (!on) { cancelAnimationFrame(raf); raf = 0; } }
+    function loop() {
+      let tx = x, ty = y;
+      if (mag) { const r = mag.getBoundingClientRect(); tx = x + (r.left + r.width / 2 - x) * 0.18; ty = y + (r.top + r.height / 2 - y) * 0.18; }
+      rx += (tx - rx) * 0.18; ry += (ty - ry) * 0.18;
+      dot.style.transform = `translate3d(${x}px,${y}px,0)`; ring.style.transform = `translate3d(${rx}px,${ry}px,0)`;
+      raf = Math.abs(tx - rx) + Math.abs(ty - ry) > 0.3 ? requestAnimationFrame(loop) : 0;
+    }
+    addEventListener("pointermove", e => {
+      if (e.pointerType !== "mouse") { setOn(false); return; }
+      setOn(allowed()); if (!on) return;
+      x = e.clientX; y = e.clientY; root.classList.remove("mz-out");
+      const t = e.target instanceof Element ? e.target : null;
+      const txt = !!(t && t.closest(TEXT)), card = !txt && t && t.closest(CARD), hov = !txt && !card && t && t.closest(HOVER);
+      root.classList.toggle("mz-text", txt); root.classList.toggle("mz-hover", !!hov); root.classList.toggle("mz-card", !!card);
+      mag = card && card.getBoundingClientRect().width < 420 ? card : null;
+      if (!raf) raf = requestAnimationFrame(loop);
+    }, { passive: true });
+    addEventListener("pointerdown", e => { if (on && e.pointerType === "mouse") root.classList.add("mz-down"); }, { passive: true });
+    addEventListener("pointerup", () => root.classList.remove("mz-down"), { passive: true });
+    document.addEventListener("mouseleave", () => root.classList.add("mz-out"));
+    document.addEventListener("mouseenter", () => root.classList.remove("mz-out"));
+    addEventListener("blur", () => root.classList.add("mz-out"));
+    const recheck = () => { if (on && !allowed()) setOn(false); };
+    fine.addEventListener && fine.addEventListener("change", recheck); still.addEventListener && still.addEventListener("change", recheck);
+    new MutationObserver(recheck).observe(document.body, { attributes: true, attributeFilter: ["class"] });
+  })();
 
   // =========================================================================
   // MDZ_V93 · RESUMEN SEMANAL POR TELEGRAM
