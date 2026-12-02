@@ -1170,7 +1170,7 @@
     }
     body.in-app .big-type { display: none !important; }
 
-    /* MDZ_V90 · asistente Rafi */
+    /* MDZ_V90 · asistente */ /* MDZ_V91 */
     .r9-fab { position: fixed; z-index: 40; right: max(20px, env(safe-area-inset-right, 0px)); bottom: max(22px, calc(env(safe-area-inset-bottom, 0px) + 16px)); display: none; align-items: center; gap: 10px;
       padding: 8px 18px 8px 8px; border-radius: 999px; color: #fff; font: 600 0.95rem 'Sora', system-ui, sans-serif; background: var(--g-bg); border: 1px solid var(--g-edge); box-shadow: var(--g-shadow);
       backdrop-filter: var(--g-blur); -webkit-backdrop-filter: var(--g-blur); cursor: pointer; }
@@ -1220,6 +1220,42 @@
       .r9-panel { right: 10px; left: 10px; width: auto; top: max(10px, env(safe-area-inset-top, 0px)); bottom: max(10px, env(safe-area-inset-bottom, 0px)); height: auto; }
     }
     body.lite .r9-panel, body.lite .r9-fab { backdrop-filter: none; -webkit-backdrop-filter: none; background: rgba(28,32,110,.96); }
+
+    /* ===================== MDZ_V91 · más sobrio y abstracto ===================== */
+    html { font-size: 15px; }
+    #toyShelf, .toy-shelf { display: none !important; }
+    html body .shell, html body .shell *, html body .modal-card, html body .modal-card * { --mc: #c3c9ff !important; --ac: rgba(255,255,255,.55) !important; }
+    .dock-btn::after { display: none !important; }
+    .dock-brand { display: grid; place-items: center; padding: 6px 0 10px; }
+    @media (max-width: 820px) { .dock-brand { display: none !important; } }
+    .v9-mark { display: block; width: 34px; height: 34px; border-radius: 50%; background: radial-gradient(circle at 30% 30%, #fff, #8fa2ff 32%, #7a4dff 75%); box-shadow: 0 0 18px rgba(140,110,255,.6); }
+    body.in-app .top-title h2 { font-size: clamp(1.6rem, 2.8vw, 2.25rem) !important; }
+    body.in-app .hero h3 { font-size: clamp(1.45rem, 2.4vw, 2rem) !important; }
+    body.in-app .kpi b { font-size: clamp(1.1rem, 1.5vw, 1.45rem) !important; }
+    body.in-app .acc-bal { font-size: clamp(1.1rem, 1.6vw, 1.4rem) !important; }
+    body.in-app .mod-head h3, body.in-app .panel-head h3 { font-size: 1.1rem !important; }
+    body.in-app .card h4, body.in-app .card-head b, body.in-app .card-title { font-size: 1rem !important; }
+    body.in-app .hero-clock b { font-size: clamp(1.4rem, 2.2vw, 1.9rem) !important; color: var(--b-ink) !important; }
+    body.in-app .hero .pill { background: rgba(255,255,255,.08) !important; }
+    body.in-app .kpi-top svg, body.in-app .mod-ico svg, body.in-app .seal, body.in-app .seal svg, body.in-app .dock-btn svg { color: #dfe3ff !important; }
+    html body.in-app .acc-card { box-shadow: var(--g-shadow) !important; }
+    html body .shell .v9-mark { border-radius: 50% !important; }
+    html body.in-app .tl-date { background: rgba(255,255,255,.1) !important; border: 1px solid var(--g-edge) !important; border-radius: 14px !important; color: #fff !important; }
+    html body.in-app .bar-fill { background: linear-gradient(90deg, #8fa2ff, #c3a8ff) !important; background-image: linear-gradient(90deg, #8fa2ff, #c3a8ff) !important; border-radius: 99px !important; }
+    .r9-new { flex: none; width: 46px; border-radius: 16px; display: grid; place-items: center; color: #fff; background: rgba(255,255,255,.1); border: 1px solid var(--g-edge); cursor: pointer; }
+    .r9-new:hover { background: rgba(255,255,255,.2); }
+    .r9-ghost { background: transparent !important; }
+    .r9-form { display: grid; gap: 10px; margin-top: 10px; padding: 14px; border-radius: 16px; background: rgba(5,6,40,.4); border: 1px solid var(--g-edge); }
+    .r9-form label { display: grid; gap: 5px; font-size: 0.8rem; font-weight: 600; color: var(--b-ink2); }
+    html body .r9-form input, html body .r9-form select, html body .r9-form textarea { font: 500 0.95rem 'Sora', system-ui, sans-serif; color: #fff; background: rgba(255,255,255,.1); border: 1px solid var(--g-edge); border-radius: 12px !important; padding: 10px 12px; outline: none; width: 100%; min-width: 0; }
+    .r9-form input:focus, .r9-form select:focus, .r9-form textarea:focus { border-color: #9fb0ff; box-shadow: 0 0 0 3px rgba(120,140,255,.25); }
+    .r9-form select option { background: #141866; }
+    .r9-pass { display: flex; gap: 6px; } .r9-pass input { flex: 1; }
+    .r9-form .r9-send { min-height: 42px; padding: 0 18px; }
+    .r9-tabs { display: flex; gap: 6px; flex-wrap: wrap; }
+    .r9-tab { font: 600 0.82rem 'Sora', system-ui, sans-serif; color: var(--b-ink2); background: transparent; border: 1px solid var(--g-edge); border-radius: 999px; padding: 6px 12px; cursor: pointer; }
+    .r9-tab.on { color: #fff; background: rgba(255,255,255,.2); }
+    .r9-msg { font-size: 0.95rem; }
   </style>
 </head>
 <body class="locked-screen">
@@ -1271,7 +1307,7 @@
   </defs>
 </svg>
 
-<div class="big-type" id="bigType" aria-hidden="true"><span class="bt-kicker">MDZ™ · Bóveda personal</span><b class="l1">Sanctuary</b><span class="bt-sub">Tu bóveda personal. Todo se cifra en tu dispositivo antes de salir.</span><span class="bt-ver"><i></i>MDZ™ v9.0 · liquid glass</span></div>
+<div class="big-type" id="bigType" aria-hidden="true"><span class="bt-kicker">MDZ™ · Bóveda personal</span><b class="l1">Sanctuary</b><span class="bt-sub">Tu bóveda personal. Todo se cifra en tu dispositivo antes de salir.</span><span class="bt-ver"><i></i>MDZ™ v9.1 · liquid glass</span></div>
 <img class="creature-poster" id="creaturePoster" alt="" aria-hidden="true" />
 <canvas id="spiderCanvas" aria-hidden="true"></canvas>
 <div class="spider-veil" aria-hidden="true"></div>
@@ -1332,7 +1368,7 @@
       <div id="totpErrorMsg" class="error-msg" role="alert"></div>
       <button type="submit" class="btn btn-solid btn-login" id="btnLogin">Entrar <span aria-hidden="true">→</span></button>
     </form>
-    <div class="login-foot"><span>Cifrado AES-256 en tu dispositivo</span><span>2FA · v9.0</span></div>
+    <div class="login-foot"><span>Cifrado AES-256 en tu dispositivo</span><span>2FA · v9.1</span></div>
   </div>
 </div>
 <div class="beast-ctl" id="beastCtl" role="group" aria-label="Criatura del login">
@@ -1343,24 +1379,24 @@
   <button type="button" data-beast="auto" id="beastAuto" aria-label="Fijar esta criatura">❚❚</button>
   <button type="button" id="beastLite" class="beast-lite" aria-pressed="false" aria-label="Modo ligero" title="Activar modo ligero">⚡</button>
 </div>
-<div class="corner-tag ct-l" aria-hidden="true">MDZ™ // LIMA</div><div class="corner-tag ct-r" aria-hidden="true">v9.0 · AES-256</div>
+<div class="corner-tag ct-l" aria-hidden="true">MDZ™ // LIMA</div><div class="corner-tag ct-r" aria-hidden="true">v9.1 · AES-256</div>
 
 <div id="modal" class="modal-backdrop" role="dialog" aria-modal="true"><div class="modal-card lg" id="modalCard"></div></div>
 <div id="toast" class="toast lg" role="status"></div>
-<!-- MDZ_V90 · asistente Rafi: trabaja solo con la bóveda ya descifrada en este dispositivo -->
-<button type="button" class="r9-fab" id="r9Fab" aria-controls="r9Panel" title="Asistente de la Bóveda (Ctrl+K)"><i class="r9-orb"></i><span>Pregúntale a Rafi</span></button>
-<section class="r9-panel" id="r9Panel" role="dialog" aria-label="Asistente Rafi">
-  <header class="r9-head"><i class="r9-orb"></i><div><b>Rafi</b><small>Solo en este dispositivo · sin IA externa</small></div>
+<!-- MDZ_V91 · asistente MDZ: trabaja solo con la bóveda ya descifrada en este dispositivo -->
+<button type="button" class="r9-fab" id="r9Fab" aria-controls="r9Panel" title="Asistente MDZ (Ctrl+K)"><i class="r9-orb"></i><span>Pregúntale a MDZ</span></button>
+<section class="r9-panel" id="r9Panel" role="dialog" aria-label="Asistente MDZ">
+  <header class="r9-head"><i class="r9-orb"></i><div><b>MDZ</b><small>Asistente · solo en este dispositivo</small></div>
     <button type="button" class="r9-x" id="r9Close" aria-label="Cerrar asistente"><svg class="i"><use href="#i-x"/></svg></button></header>
   <div class="r9-log" id="r9Log" aria-live="polite"></div>
   <div class="r9-chips" id="r9Chips"></div>
-  <form class="r9-ask" id="r9Ask" autocomplete="off"><input id="r9Q" placeholder="Ej.: dame el pass de TWSIO" aria-label="Pregunta para Rafi" autocomplete="off" spellcheck="false" /><button class="r9-send" type="submit">Pedir</button></form>
+  <form class="r9-ask" id="r9Ask" autocomplete="off"><button type="button" class="r9-new" id="r9New" title="Guardar algo nuevo" aria-label="Guardar algo nuevo"><svg class="i"><use href="#i-plus"/></svg></button><input id="r9Q" placeholder="Pide un acceso o escribe “guardar”" aria-label="Pregunta para MDZ" autocomplete="off" spellcheck="false" /><button class="r9-send" type="submit">Pedir</button></form>
   <div class="r9-gate" id="r9Gate"><form id="r9GateForm">
     <h4>Confirma que eres tú</h4>
-    <p id="r9GateTxt">Escribe el código de tu autenticador para ver esta contraseña.</p>
-    <input id="r9Code" inputmode="numeric" maxlength="6" placeholder="000000" autocomplete="one-time-code" />
+    <p id="r9GateTxt"></p>
+    <div id="r9CodeBox"><input id="r9Code" inputmode="numeric" maxlength="6" placeholder="000000" autocomplete="one-time-code" /></div>
     <div class="r9-err" id="r9Err" role="alert"></div>
-    <div class="r9-row"><button type="submit" class="r9-send" id="r9Ok">Confirmar</button><button type="button" class="r9-b" id="r9Pk" hidden>Usar huella / Face ID</button><button type="button" class="r9-b" id="r9No">Cancelar</button></div>
+    <div class="r9-row"><button type="button" class="r9-send" id="r9Pk" hidden>Usar mi llave de acceso</button><button type="submit" class="r9-send" id="r9Ok">Confirmar</button><button type="button" class="r9-b" id="r9No">Cancelar</button></div>
   </form></div>
 </section>
 
@@ -3936,7 +3972,7 @@
   }
   function renderDock() {
     const btn = (route, icon, label, mc) => `<button type="button" class="dock-btn${S.route === route ? " active" : ""}" data-act="nav" data-route="${escapeAttr(route)}" style="${mc ? `--mc:${escapeAttr(mc)}` : ""}" aria-current="${S.route === route ? "page" : "false"}">${iconHTML(icon)}<span>${escapeHtml(label)}</span></button>`;
-    $("dock").innerHTML = `<div class="dock-brand"><div class="px-mark" aria-hidden="true">${eyeSvg}</div></div>
+    $("dock").innerHTML = `<div class="dock-brand"><i class="v9-mark" aria-hidden="true"></i></div>
       ${btn("home", "i-home", "Resumen")}<div class="dock-sep"></div>
       ${enabledModules().map(m => btn(m.id, m.icon, m.name, m.color)).join("")}
       <div class="dock-sep"></div>${btn("settings", "i-gear", "Ajustes")}`;
@@ -4107,7 +4143,7 @@
         <div class="t"><h3>${escapeHtml(m.name)}</h3><p>${escapeHtml(m.desc || "")}</p></div>
         <div class="row-tools">
           ${canTouch() ? `<button type="button" class="btn btn-acc btn-sm" data-act="new" data-mod="${escapeAttr(m.id)}"><svg class="i"><use href="#i-plus"/></svg>Nuevo</button>` : ""}
-          ${m.id === "vault" ? `<button type="button" class="btn btn-acc btn-sm" data-r9-open="1"><svg class="i"><use href="#i-send"/></svg>Pregúntale a Rafi</button>` : ""}${m.id === "vault" && canEdit() ? `<button type="button" class="btn btn-glass btn-sm" data-act="vault-import"><svg class="i"><use href="#i-plus"/></svg>Importar Excel / CSV</button>` : ""}
+          ${m.id === "vault" ? `<button type="button" class="btn btn-acc btn-sm" data-r9-open="1"><svg class="i"><use href="#i-send"/></svg>Pregúntale a MDZ</button>` : ""}${m.id === "vault" && canEdit() ? `<button type="button" class="btn btn-glass btn-sm" data-act="vault-import"><svg class="i"><use href="#i-plus"/></svg>Importar Excel / CSV</button>` : ""}
           ${m.fields.some(x => x.type === "geo" && !x.hidden) ? `${canTouch() ? `<button type="button" class="btn btn-glass btn-sm" data-act="geo-here" data-mod="${escapeAttr(m.id)}">📍 Guardar dónde estoy</button>` : ""}<button type="button" class="btn btn-glass btn-sm ${S.nearSort ? "active" : ""}" data-act="geo-near" data-mod="${escapeAttr(m.id)}" title="Ordena por distancia desde donde estás">${S.nearSort ? "✓ Cerca de mí" : "Cerca de mí"}</button>` : ""}
           ${hasDue ? `<button type="button" class="btn btn-glass btn-sm" data-act="ics-mod" data-mod="${escapeAttr(m.id)}" title="Exporta las fechas pendientes a tu calendario"><svg class="i"><use href="#i-calplus"/></svg>Calendario</button>` : ""}
           ${canTouch() ? `<button type="button" class="btn btn-glass btn-sm" data-act="edit-module" data-mod="${escapeAttr(m.id)}"><svg class="i"><use href="#i-edit"/></svg>Personalizar</button>` : ""}
@@ -5160,25 +5196,28 @@
   render = (orig => function () { const r = orig.apply(this, arguments); try { renderShelf(); } catch (e) { console.warn(e); } return r; })(render);
 
   // =========================================================================
-  // MDZ_V90 · ASISTENTE "RAFI" DE LA BÓVEDA
-  // Seguridad: no hay ninguna IA ni servidor externo. Rafi solo interpreta tu frase aquí mismo y busca
-  // en la bóveda que ya está descifrada en la memoria de este navegador. La contraseña sale oculta;
-  // verla o copiarla pide tu código 2FA (verificado por Supabase) o tu passkey. La confirmación vale 60 s,
-  // la contraseña se oculta a los 20 s, el portapapeles se borra a los 20 s y todo se olvida al bloquear.
+  // MDZ_V91 · ASISTENTE "MDZ" DE LA BÓVEDA
+  // Seguridad: ninguna IA ni servidor externo lee tus datos. MDZ interpreta tu frase aquí mismo y busca
+  // en la bóveda ya descifrada en este navegador. Ver o copiar una contraseña pide tu llave de acceso
+  // (passkey con PRF: la misma que abre la bóveda); si este equipo no tiene llave, pide el código 2FA.
+  // La confirmación vale 2 min, la contraseña se oculta a los 20 s, el portapapeles se borra a los 20 s
+  // y todo se olvida al bloquear. Lo que guardes se cifra con saveItem() antes de salir del equipo.
   // =========================================================================
   (() => {
-    const R = { okUntil: 0, timers: {}, clip: null, pending: null, list: [] };
-    const HIDE_S = 20, CLIP_S = 20, OK_MS = 60000, DOTS = "••••••••••";
+    const R = { okUntil: 0, timers: {}, clip: null, pending: null, busy: false };
+    const HIDE_S = 20, CLIP_S = 20, OK_MS = 120000, DOTS = "••••••••••";
     const el = id => document.getElementById(id);
     const fold = s => String(s ?? "").toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "");
     const esc = escapeHtml;
+    const hasPk = () => !!(pkFor(S.email) && webauthnOk());
     function vaultMod() { return (S.modules || []).find(m => m.id === "vault"); }
     function keys() {
       const m = vaultMod(), f = (m && m.fields) || [];
       const pick = (test, def) => (f.find(test) || {}).key || def;
       return { title: pick(x => x.title, "servicio"), user: pick(x => x.key === "usuario", "usuario"), pass: pick(x => x.type === "password", "pass"),
-        host: pick(x => x.type === "url", "host"), cat: pick(x => x.key === "categoria", "categoria") };
+        host: pick(x => x.type === "url", "host"), cat: pick(x => x.key === "categoria", "categoria"), notes: pick(x => x.type === "textarea", "notas") };
     }
+    function cats() { const m = vaultMod(), f = m && (m.fields || []).find(x => x.key === keys().cat); return (f && f.options) || ["Sistemas", "Accesos Web", "Bancos", "Correo", "Redes", "Plataformas", "Otros"]; }
     function entries() {
       const k = keys();
       return itemsOf("vault").map(it => ({ id: it.id, svc: String(it.data[k.title] ?? "").trim(), user: it.data[k.user] ?? "", pass: it.data[k.pass] ?? "", host: it.data[k.host] ?? "", cat: it.data[k.cat] ?? "" }))
@@ -5188,14 +5227,72 @@
     const weak = p => !!p && (p.length < 10 || !/[^a-z0-9]/i.test(p) || !/\d/.test(p));
     function say(html, who = "bot") { const d = document.createElement("div"); d.className = "r9-msg r9-" + who; d.innerHTML = html; el("r9Log").appendChild(d); el("r9Log").scrollTop = el("r9Log").scrollHeight; return d; }
     const chip = e => `<button type="button" class="r9-chip" data-r9-svc="${esc(e.id)}">${esc(e.svc)}</button>`;
-    function card(e, focus) {
+    function card(e) {
       return `<div class="r9-cred" data-r9-id="${esc(e.id)}">
         <div><div class="r9-l">Servicio</div><b>${esc(e.svc)}</b>${e.cat ? ` · <span class="r9-l">${esc(e.cat)}</span>` : ""}</div>
         ${e.user ? `<div><div class="r9-l">Usuario</div><div class="r9-v"><span class="r9-code">${esc(e.user)}</span><button type="button" class="r9-b" data-r9-act="copy-user">Copiar</button></div></div>` : ""}
         ${e.pass ? `<div><div class="r9-l">Contraseña</div><div class="r9-v"><span class="r9-code r9-pw">${DOTS}</span><span class="r9-btns"><button type="button" class="r9-b" data-r9-act="reveal">Ver</button><button type="button" class="r9-b" data-r9-act="copy-pass">Copiar</button></span></div><div class="r9-t"></div></div>` : `<div class="r9-l">Este acceso no tiene contraseña guardada.</div>`}
-        ${e.host ? `<div class="r9-l">${esc(e.host)}</div>` : ""}</div>`;
+        ${e.host ? `<div class="r9-l">${esc(e.host)}</div>` : ""}
+        ${canEdit() ? `<div class="r9-v"><span></span><button type="button" class="r9-b r9-ghost" data-r9-act="edit">Cambiar datos</button></div>` : ""}</div>`;
     }
-    const STOP = new Set("dame da me el la los las lo de del mi mis su pass passw password pwd contrasena contrasenas clave claves usuario user correo login acceso accesos credencial credenciales cual cuales es son para por favor quiero ver muestrame mostrar pasame necesito un una que tengo hola rafi y o en con url link web pagina".split(" "));
+    // ---------- formularios para guardar (dentro del chat)
+    function form(kind, pre = {}) {
+      if (!canEdit()) return say("Tu usuario es de solo lectura: no puedo guardar cambios.");
+      const fid = "f" + Math.random().toString(36).slice(2, 8);
+      const tabs = `<div class="r9-tabs"><button type="button" class="r9-tab${kind === "acceso" ? " on" : ""}" data-r9-form="acceso">Acceso</button><button type="button" class="r9-tab${kind === "dato" ? " on" : ""}" data-r9-form="dato">Número o dato</button><button type="button" class="r9-tab${kind === "nota" ? " on" : ""}" data-r9-form="nota">Nota</button></div>`;
+      let body;
+      if (kind === "acceso") {
+        body = `<label>Servicio<input name="svc" required value="${esc(pre.svc || "")}" placeholder="Ej.: TWSIO" /></label>
+          <label>Categoría<select name="cat">${cats().map(c => `<option${c === (pre.cat || "") ? " selected" : ""}>${esc(c)}</option>`).join("")}</select></label>
+          <label>Usuario<input name="user" value="${esc(pre.user || "")}" autocomplete="off" /></label>
+          <label>Contraseña<span class="r9-pass"><input name="pass" type="text" value="${esc(pre.pass || "")}" autocomplete="off" spellcheck="false" class="r9-code" /><button type="button" class="r9-b" data-r9-act="gen">Generar</button></span></label>
+          <label>Host / URL<input name="host" value="${esc(pre.host || "")}" autocomplete="off" /></label>`;
+      } else {
+        body = `<label>${kind === "dato" ? "¿De qué es?" : "Título"}<input name="titulo" required value="${esc(pre.titulo || "")}" placeholder="${kind === "dato" ? "Ej.: Celular de Juan, Cuenta BCP" : "Ej.: Idea para el TSP"}" /></label>
+          <label>${kind === "dato" ? "Número o dato" : "Contenido"}${kind === "dato" ? `<input name="contenido" required value="${esc(pre.contenido || "")}" class="r9-code" autocomplete="off" />` : `<textarea name="contenido" rows="4">${esc(pre.contenido || "")}</textarea>`}</label>`;
+      }
+      say(`${pre.id ? "Cambia lo que necesites y guarda." : kind === "acceso" ? "Completa el acceso nuevo. Se cifra en tu equipo antes de guardarse." : kind === "dato" ? "Guardaré el dato en tus Notas, cifrado." : "Escribe tu nota. Se guarda cifrada en Notas."}
+        <form class="r9-form" id="${fid}" data-kind="${kind}" data-id="${esc(pre.id || "")}">${pre.id ? "" : tabs}${body}
+        <div class="r9-v"><button type="submit" class="r9-send">Guardar</button><button type="button" class="r9-b" data-r9-act="cancel-form">Cancelar</button></div></form>`);
+      setTimeout(() => { const f = el(fid); const i = f && f.querySelector("input:not([value]),input[value='']") || (f && f.querySelector("input")); i && i.focus(); }, 40);
+    }
+    async function submitForm(f) {
+      if (R.busy) return; const kind = f.dataset.kind, id = f.dataset.id || null, v = n => (f.elements[n] ? f.elements[n].value.trim() : "");
+      let mod, data;
+      if (kind === "acceso") {
+        if (!v("svc")) return f.elements.svc.focus();
+        const k = keys(), old = id ? (S.items.find(i => i.id === id) || {}).data || {} : {};
+        mod = "vault"; data = { ...old, [k.title]: v("svc"), [k.cat]: v("cat"), [k.user]: v("user"), [k.pass]: f.elements.pass.value, [k.host]: v("host") };
+        Object.keys(data).forEach(x => { if (data[x] === "" && !(x in old)) delete data[x]; });
+        const dup = !id && entries().find(e => fold(e.svc) === fold(v("svc")) && fold(e.user) === fold(v("user")));
+        if (dup && !f.dataset.confirmDup) { f.dataset.confirmDup = "1"; return say(`Ya tienes <b>${esc(dup.svc)}</b> con ese usuario. Pulsa Guardar otra vez si igual quieres un acceso nuevo.`); }
+      } else {
+        if (!v("titulo")) return f.elements.titulo.focus();
+        mod = "notas"; data = { titulo: v("titulo"), etiqueta: kind === "dato" ? "Personal" : "Idea", contenido: f.elements.contenido.value.trim() };
+        if (!(S.modules || []).some(m => m.id === "notas")) return say("No encuentro el módulo Notas. Actívalo en Ajustes para guardar datos.");
+      }
+      R.busy = true; f.querySelectorAll("button,input,select,textarea").forEach(x => x.disabled = true);
+      try {
+        const ok = await saveItem(mod, id, data);
+        if (!ok) { f.querySelectorAll("button,input,select,textarea").forEach(x => x.disabled = false); return; }
+        f.closest(".r9-msg").innerHTML = kind === "acceso" ? `Listo, guardé <b>${esc(data[keys().title])}</b> en tu Bóveda.` : `Listo, guardé <b>${esc(data.titulo)}</b> en tus Notas.`;
+        if (kind === "acceso") { const e = find(ok); if (e) say("Así quedó:" + card(e)); }
+        refreshChips(); if (["vault", "notas", "home"].includes(S.route)) render();
+      } finally { R.busy = false; }
+    }
+    function guessForm(q) {
+      const f = fold(q), rest = q.replace(/^\s*(guarda(r|me)?|nuev[oa]|agrega(r)?|añadir|anota(r)?|registra(r)?|crea(r)?)\s*/i, "").trim();
+      if (/numero|telefono|celular|cuenta|dni|ruc|cci|dato/.test(f)) {
+        const num = (rest.match(/[+\d][\d\s-]{4,}\d/) || [""])[0].trim();
+        const tit = rest.replace(num, "").replace(/^(el|la|un|una|mi)?\s*(n[uú]mero|tel[eé]fono|celular|dato)\s*(de|del)?\s*/i, "").replace(/[:\-]\s*$/, "").trim();
+        return form("dato", { titulo: tit, contenido: num });
+      }
+      if (/nota|idea|apunte/.test(f)) return form("nota", { titulo: rest.replace(/^(una?\s+)?(nota|idea|apunte)\s*(de|sobre)?\s*/i, "") });
+      const svc = rest.replace(/^(el|la|un|una|mi)?\s*(pass(word)?|contraseña|clave|acceso|usuario|credenciales?)\s*(de|del|para)?\s*/i, "").trim();
+      return form("acceso", { svc });
+    }
+    // ---------- entender el pedido
+    const STOP = new Set("dame da me el la los las lo de del mi mis su pass passw password pwd contrasena contrasenas clave claves usuario user correo login acceso accesos credencial credenciales cual cuales es son para por favor quiero ver muestrame mostrar pasame necesito un una que tengo hola mdz y o en con url link web pagina".split(" "));
     function lev(a, b) { const m = [...Array(b.length + 1).keys()]; for (let i = 1; i <= a.length; i++) { let p = m[0]; m[0] = i; for (let j = 1; j <= b.length; j++) { const t = m[j]; m[j] = Math.min(m[j] + 1, m[j - 1] + 1, p + (a[i - 1] === b[j - 1] ? 0 : 1)); p = t; } } return m[b.length]; }
     function score(e, words) {
       const s = fold(e.svc), parts = s.split(/[^a-z0-9@.]+/).filter(Boolean); let sc = 0;
@@ -5207,54 +5304,66 @@
       return sc;
     }
     function answer(q) {
-      const f = fold(q), list = entries();
-      if (!list.length) return say("Tu bóveda está vacía o todavía se está cargando.");
-      if (/^(ayuda|help|\?)$/.test(f.trim())) return say("Pídeme un acceso con tus palabras: “pass de twsio”, “usuario de gmail”, “mis bancos”, “cuáles son débiles”. También puedes tocar un servicio abajo.");
+      const f = fold(q).trim(), list = entries();
+      if (/^(guarda|nuev|agrega|anad|anota|registra|crea)/.test(f)) return guessForm(q);
+      if (/^(genera|crea|inventa|sugiere).*(contra|clave|pass)|^(contrasena|clave) (fuerte|segura)/.test(f)) {
+        const p = generateStrongPass(18); return say(`Aquí tienes una contraseña fuerte:<div class="r9-cred"><div class="r9-v"><span class="r9-code">${esc(p)}</span><button type="button" class="r9-b" data-r9-copygen="${esc(p)}">Copiar</button></div></div>`);
+      }
+      if (/^(ayuda|help|\?|que puedes hacer)/.test(f)) return say("Puedo darte un acceso (“pass de twsio”, “usuario de gmail”), listar una categoría (“mis bancos”), avisarte cuáles son débiles, generar una contraseña fuerte y guardar cosas nuevas: “guardar acceso de Netflix”, “guardar número de Juan 987654321” o “guardar nota …”. También puedes tocar el botón + .");
+      if (!list.length) return say("Tu bóveda está vacía o todavía se está cargando. Escribe “guardar” para añadir tu primer acceso.");
       if (/debil|insegur|repetid|cambiar/.test(f)) {
         const w = list.filter(e => weak(e.pass)), cnt = {}; list.forEach(e => { if (e.pass) cnt[e.pass] = (cnt[e.pass] || 0) + 1; });
         const r = list.filter(e => e.pass && cnt[e.pass] > 1);
         return say(`Tienes <b>${w.length}</b> contraseña${w.length === 1 ? "" : "s"} débil${w.length === 1 ? "" : "es"}${w.length ? ":<br>" + w.slice(0, 12).map(chip).join("") : "."}<br>Y <b>${r.length}</b> servicio${r.length === 1 ? "" : "s"} comparten contraseña${r.length ? ":<br>" + r.slice(0, 12).map(chip).join("") : "."}`);
       }
-      const cats = [...new Set(list.map(e => e.cat).filter(Boolean))];
-      const cat = cats.find(c => { const fc = fold(c); return f.includes(fc) || f.includes(fc.slice(0, Math.max(4, fc.length - 1))); });
+      const cs = [...new Set(list.map(e => e.cat).filter(Boolean))];
+      const cat = cs.find(c => { const fc = fold(c); return f.includes(fc) || f.includes(fc.slice(0, Math.max(4, fc.length - 1))); });
       if (cat && !/pass|clave|contra|usuario|user/.test(f)) { const l = list.filter(e => e.cat === cat); return say(`En <b>${esc(cat)}</b> tienes ${l.length}:<br>` + l.slice(0, 20).map(chip).join("")); }
       const words = f.replace(/[^a-z0-9@. ]/g, " ").split(/\s+/).filter(w => w && !STOP.has(w));
       if (!words.length) return say("¿De qué servicio? Por ejemplo “pass de TWSIO”, o toca uno de abajo.");
       const ranked = list.map(e => ({ e, s: score(e, words) })).filter(x => x.s > 0).sort((a, b) => b.s - a.s);
-      if (!ranked.length) return say(`No encontré “${esc(words.join(" "))}” en tu bóveda.`);
+      if (!ranked.length) return say(`No encontré “${esc(words.join(" "))}” en tu bóveda.${canEdit() ? ` <button type="button" class="r9-chip" data-r9-newsvc="${esc(words.join(" "))}">Guardarlo como acceso nuevo</button>` : ""}`);
       const top = ranked.filter(x => x.s === ranked[0].s);
       if (top.length > 1) return say("Encontré varios. ¿Cuál?<br>" + top.slice(0, 8).map(x => chip(x.e)).join(""));
       const e = ranked[0].e, onlyUser = /usuario|user|correo|login/.test(f) && !/pass|clave|contra/.test(f);
-      say((onlyUser ? `El usuario de <b>${esc(e.svc)}</b>:` : `Aquí está <b>${esc(e.svc)}</b>. La contraseña sigue oculta hasta que confirmes que eres tú.`) + card(e));
+      say((onlyUser ? `El usuario de <b>${esc(e.svc)}</b>:` : `Aquí está <b>${esc(e.svc)}</b>. La contraseña sigue oculta hasta que uses tu llave.`) + card(e));
     }
-    function ask(q) { q = String(q || "").trim(); if (!q) return; say(esc(q), "me"); setTimeout(() => answer(q), 160); }
-    function showCard(id) { const e = find(id); if (!e) return; say(esc(e.svc), "me"); setTimeout(() => say(`Aquí está <b>${esc(e.svc)}</b>.` + card(e)), 120); }
+    function ask(q) { q = String(q || "").trim(); if (!q) return; say(esc(q), "me"); setTimeout(() => answer(q), 140); }
+    function showCard(id) { const e = find(id); if (!e) return; say(esc(e.svc), "me"); setTimeout(() => say(`Aquí está <b>${esc(e.svc)}</b>.` + card(e)), 100); }
     function hide(c) { const pw = c.querySelector(".r9-pw"), t = c.querySelector(".r9-t"), b = c.querySelector('[data-r9-act="reveal"]'); clearInterval(R.timers[c.dataset.r9Id]); if (pw) pw.textContent = DOTS; if (t) t.textContent = ""; if (b) b.textContent = "Ver"; }
     function reveal(c) {
       const e = find(c.dataset.r9Id); if (!e) return; const pw = c.querySelector(".r9-pw"), t = c.querySelector(".r9-t"), b = c.querySelector('[data-r9-act="reveal"]');
       pw.textContent = e.pass; b.textContent = "Ocultar"; let n = HIDE_S; t.textContent = `Se oculta en ${n} s`; clearInterval(R.timers[c.dataset.r9Id]);
       R.timers[c.dataset.r9Id] = setInterval(() => { n--; if (n <= 0) hide(c); else t.textContent = `Se oculta en ${n} s`; }, 1000);
     }
-    async function copy(c, what) {
-      const e = find(c.dataset.r9Id); if (!e) return; const t = c.querySelector(".r9-t");
+    async function writeClip(text, t, secret) {
       try {
-        await navigator.clipboard.writeText(what === "pass" ? e.pass : e.user);
-        if (what === "pass") {
-          clearTimeout(R.clip); let n = CLIP_S; if (t) t.textContent = `Copiada. Se borra del portapapeles en ${n} s`;
+        await navigator.clipboard.writeText(text);
+        if (secret) {
+          clearTimeout(R.clip); if (t) t.textContent = `Copiada. Se borra del portapapeles en ${CLIP_S} s`;
           R.clip = setTimeout(() => { navigator.clipboard.writeText("").catch(() => {}); if (t && t.isConnected) t.textContent = "Portapapeles borrado"; }, CLIP_S * 1000);
-          lastActivity = Date.now();
-        } else showToast("Usuario copiado.");
-      } catch { if (t) t.textContent = "Tu navegador bloqueó el portapapeles."; }
+        } else showToast("Copiado.");
+      } catch { if (t) t.textContent = "Tu navegador bloqueó el portapapeles."; else showToast("Tu navegador bloqueó el portapapeles."); }
     }
-    // ---- confirmación de identidad (2FA de Supabase o passkey de este dispositivo)
-    function gate(c, then) {
+    function copy(c, what) { const e = find(c.dataset.r9Id); if (e) writeClip(what === "pass" ? e.pass : e.user, c.querySelector(".r9-t"), what === "pass"); }
+    // ---------- confirmación: primero la llave de acceso; el código 2FA solo como respaldo
+    async function gate(label, then) {
       if (Date.now() < R.okUntil) return then();
-      const e = find(c.dataset.r9Id); R.pending = then;
-      el("r9GateTxt").textContent = `Escribe el código de tu autenticador para ver la contraseña de ${e ? e.svc : "este acceso"}.`;
-      el("r9Err").textContent = ""; el("r9Code").value = ""; el("r9Pk").hidden = !(pkFor(S.email) && webauthnOk());
-      el("r9Gate").classList.add("on"); setTimeout(() => el("r9Code").focus(), 30);
+      R.pending = then;
+      if (hasPk()) {
+        try { await unlockWithPasskey(); return gateDone(true); }
+        catch (e) { openGate(label, passkeyErrorText(e)); return; }
+      }
+      openGate(label, "");
     }
-    function gateDone(ok) { el("r9Gate").classList.remove("on"); if (ok) { R.okUntil = Date.now() + OK_MS; const f = R.pending; R.pending = null; f && f(); } else R.pending = null; }
+    function openGate(label, err) {
+      const pk = hasPk();
+      el("r9GateTxt").textContent = pk ? `Usa tu llave de acceso para ver ${label}. Si no funciona, escribe el código de tu autenticador.`
+        : `Este equipo aún no tiene llave de acceso. Escribe el código de tu autenticador para ver ${label}. Para que sea más rápido, registra tu llave en Ajustes › Face ID, huella o llave de seguridad.`;
+      el("r9Err").textContent = err || ""; el("r9Code").value = ""; el("r9Pk").hidden = !pk;
+      el("r9Gate").classList.add("on"); setTimeout(() => (pk ? el("r9Pk") : el("r9Code")).focus(), 30);
+    }
+    function gateDone(ok) { el("r9Gate").classList.remove("on"); if (ok) { R.okUntil = Date.now() + OK_MS; lastActivity = Date.now(); const f = R.pending; R.pending = null; f && f(); } else R.pending = null; }
     async function verifyCode(code) {
       if (!sb) throw new Error("Sin conexión con el servidor.");
       const { data, error } = await sb.auth.mfa.listFactors(); if (error) throw error;
@@ -5271,25 +5380,33 @@
     });
     el("r9Pk").addEventListener("click", async () => { el("r9Err").textContent = ""; try { await unlockWithPasskey(); gateDone(true); } catch (e) { el("r9Err").textContent = passkeyErrorText(e); } });
     el("r9No").addEventListener("click", () => gateDone(false));
-    // ---- abrir, cerrar y olvidar
+    // ---------- abrir, cerrar y olvidar
+    function refreshChips() { el("r9Chips").innerHTML = entries().slice(0, 30).map(chip).join(""); }
     function wipe() { Object.values(R.timers).forEach(clearInterval); R.timers = {}; R.okUntil = 0; R.pending = null; el("r9Log").innerHTML = ""; el("r9Chips").innerHTML = ""; el("r9Gate").classList.remove("on"); }
     function open() {
       if (!S.key) return; document.body.classList.add("r9-open");
-      if (!el("r9Log").children.length) say(`Hola, ${esc(S.username || "")}. Tu bóveda está abierta en este equipo. ¿Qué acceso necesitas?`);
-      const l = entries(); el("r9Chips").innerHTML = l.slice(0, 30).map(chip).join("");
-      setTimeout(() => el("r9Q").focus(), 40);
+      if (!el("r9Log").children.length) say(`Hola, ${esc(S.username || "")}. ¿Qué acceso necesitas? También puedo guardar accesos, números y notas nuevas.`);
+      refreshChips(); el("r9New").hidden = !canEdit(); setTimeout(() => el("r9Q").focus(), 40);
     }
     function close() { document.body.classList.remove("r9-open"); el("r9Log").querySelectorAll(".r9-cred").forEach(hide); el("r9Gate").classList.remove("on"); }
     el("r9Fab").addEventListener("click", open);
     el("r9Close").addEventListener("click", close);
+    el("r9New").addEventListener("click", () => form("acceso"));
     el("r9Ask").addEventListener("submit", ev => { ev.preventDefault(); ask(el("r9Q").value); el("r9Q").value = ""; });
+    el("r9Log").addEventListener("submit", ev => { const f = ev.target.closest(".r9-form"); if (f) { ev.preventDefault(); submitForm(f); } });
     el("r9Panel").addEventListener("click", ev => {
       const s = ev.target.closest("[data-r9-svc]"); if (s) return showCard(s.dataset.r9Svc);
-      const b = ev.target.closest("[data-r9-act]"); if (!b) return; const c = b.closest(".r9-cred"); if (!c) return;
-      const a = b.dataset.r9Act;
+      const ns = ev.target.closest("[data-r9-newsvc]"); if (ns) return form("acceso", { svc: ns.dataset.r9Newsvc });
+      const cg = ev.target.closest("[data-r9-copygen]"); if (cg) return writeClip(cg.dataset.r9Copygen, null, true);
+      const tab = ev.target.closest("[data-r9-form]"); if (tab) { const m = tab.closest(".r9-msg"); if (m) m.remove(); return form(tab.dataset.r9Form); }
+      const b = ev.target.closest("[data-r9-act]"); if (!b) return; const a = b.dataset.r9Act;
+      if (a === "gen") { const i = b.closest(".r9-pass").querySelector("input"); i.value = generateStrongPass(18); return; }
+      if (a === "cancel-form") { const m = b.closest(".r9-msg"); if (m) m.innerHTML = "Cancelado. No se guardó nada."; return; }
+      const c = b.closest(".r9-cred"); if (!c) return; const e = find(c.dataset.r9Id), lbl = e ? `la contraseña de ${e.svc}` : "esta contraseña";
       if (a === "copy-user") copy(c, "user");
-      else if (a === "reveal") { if (b.textContent === "Ocultar") hide(c); else gate(c, () => reveal(c)); }
-      else if (a === "copy-pass") gate(c, () => copy(c, "pass"));
+      else if (a === "reveal") { if (b.textContent === "Ocultar") hide(c); else gate(lbl, () => reveal(c)); }
+      else if (a === "copy-pass") gate(lbl, () => copy(c, "pass"));
+      else if (a === "edit" && e) gate(`y cambiar ${e.svc}`, () => form("acceso", { id: e.id, svc: e.svc, cat: e.cat, user: e.user, pass: e.pass, host: e.host }));
     });
     document.addEventListener("click", ev => { if (ev.target.closest("[data-r9-open]")) { ev.preventDefault(); open(); } });
     document.addEventListener("keydown", ev => {
@@ -5298,7 +5415,7 @@
     });
     new MutationObserver(() => { const bc = document.body.classList; if (!bc.contains("in-app") && (bc.contains("r9-open") || el("r9Log").children.length)) { if (bc.contains("r9-open")) bc.remove("r9-open"); wipe(); } })
       .observe(document.body, { attributes: true, attributeFilter: ["class"] });
-    document.addEventListener("visibilitychange", () => { if (document.hidden) el("r9Log").querySelectorAll(".r9-cred").forEach(hide); });
+    document.addEventListener("visibilitychange", () => { if (document.hidden) { el("r9Log").querySelectorAll(".r9-cred").forEach(hide); el("r9Log").querySelectorAll('.r9-form input[name="pass"]').forEach(i => { i.type = "password"; }); } });
   })();
 
 </script>

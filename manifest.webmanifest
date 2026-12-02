@@ -1,14 +1,14 @@
 {
   "name": "MDZ Sanctuary",
   "short_name": "Sanctuary",
-  "description": "Bóveda cifrada y organizador de estilo de vida. Diseño Arachne.",
+  "description": "Bóveda cifrada y organizador personal. Diseño liquid glass.",
   "lang": "es-PE",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
   "orientation": "portrait",
-  "background_color": "#000000",
-  "theme_color": "#000000",
+  "background_color": "#05061a",
+  "theme_color": "#0a0f5c",
   "icons": [
     {
       "src": "icon-192.png",
