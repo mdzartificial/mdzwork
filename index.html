@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, minimum-scale=1, viewport-fit=cover" />
   <meta name="theme-color" content="#0a0f5c" />
   <meta name="referrer" content="no-referrer" />
-  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-U3VOLHrzQLUnb4kYGQT2ag7u/oY6k/l35Pn1Yy2rHYg=' https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline'; font-src data:; img-src 'self' data: blob:; connect-src 'self' blob: https://api.pwnedpasswords.com https://fsiqjdstgqkcsofxwrxu.supabase.co wss://fsiqjdstgqkcsofxwrxu.supabase.co; base-uri 'none'; form-action 'none'; object-src 'none'; manifest-src 'self'; worker-src 'none'; frame-src 'none'" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-8pYm2aRE1ySTWQ4JADd9VnEEo2rPOhj6Td59sNgPjoA=' https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline'; font-src data:; img-src 'self' data: blob:; connect-src 'self' blob: https://api.pwnedpasswords.com https://fsiqjdstgqkcsofxwrxu.supabase.co wss://fsiqjdstgqkcsofxwrxu.supabase.co; base-uri 'none'; form-action 'none'; object-src 'none'; manifest-src 'self'; worker-src 'none'; frame-src 'none'" />
   <title>MDZ™ Sanctuary | KROKY</title>
   <link rel="icon" type="image/png" sizes="64x64" href="favicon.png?v=2" />
   <link rel="apple-touch-icon" href="icon-180.png" />
@@ -1366,6 +1366,13 @@ html.mdz-framed body{display:none!important}</style>
       .cal-dots { display: flex; }
       .cal-bar .check { margin-left: 0; }
     }
+
+    /* MDZ_V98 · tarjetas de contacto y listas en MDZ */
+    .r9-list { display: flex; flex-direction: column; gap: 6px; margin-top: 8px; }
+    .r9-row { display: flex; justify-content: space-between; align-items: center; gap: 10px; padding: 8px 10px; border-radius: 12px; background: rgba(255,255,255,.05); border: 1px solid rgba(255,255,255,.07); }
+    .r9-row > span { min-width: 0; }
+    .r9-b.r9-ic { display: inline-grid; place-items: center; text-decoration: none; color: inherit; padding: 0 8px; }
+    .r9-b.r9-ic svg { width: 15px; height: 15px; }
   </style>
 </head>
 <body class="locked-screen">
@@ -1421,7 +1428,7 @@ html.mdz-framed body{display:none!important}</style>
   </defs>
 </svg>
 
-<div class="big-type" id="bigType" aria-hidden="true"><span class="bt-kicker"><svg class="mz-mark mz-kick" viewBox="0 0 64 64" aria-hidden="true"><use href="#i-mdz"/></svg>MDZ™ · Bóveda personal</span><b class="l1">Sanctuary</b><span class="bt-sub">Tu bóveda personal. Todo se cifra en tu dispositivo antes de salir.</span><span class="bt-ver"><i></i>MDZ™ v9.7.1 · liquid glass</span></div>
+<div class="big-type" id="bigType" aria-hidden="true"><span class="bt-kicker"><svg class="mz-mark mz-kick" viewBox="0 0 64 64" aria-hidden="true"><use href="#i-mdz"/></svg>MDZ™ · Bóveda personal</span><b class="l1">Sanctuary</b><span class="bt-sub">Tu bóveda personal. Todo se cifra en tu dispositivo antes de salir.</span><span class="bt-ver"><i></i>MDZ™ v9.8 · liquid glass</span></div>
 <img class="creature-poster" id="creaturePoster" alt="" aria-hidden="true" />
 <canvas id="spiderCanvas" aria-hidden="true"></canvas>
 <div class="spider-veil" aria-hidden="true"></div>
@@ -1482,7 +1489,7 @@ html.mdz-framed body{display:none!important}</style>
       <div id="totpErrorMsg" class="error-msg" role="alert"></div>
       <button type="submit" class="btn btn-solid btn-login" id="btnLogin">Entrar <span aria-hidden="true">→</span></button>
     </form>
-    <div class="login-foot"><span>Cifrado AES-256 en tu dispositivo</span><span>2FA · v9.7.1</span></div>
+    <div class="login-foot"><span>Cifrado AES-256 en tu dispositivo</span><span>2FA · v9.8</span></div>
   </div>
 </div>
 <div class="beast-ctl" id="beastCtl" role="group" aria-label="Criatura del login">
@@ -1493,7 +1500,7 @@ html.mdz-framed body{display:none!important}</style>
   <button type="button" data-beast="auto" id="beastAuto" aria-label="Fijar esta criatura">❚❚</button>
   <button type="button" id="beastLite" class="beast-lite" aria-pressed="false" aria-label="Modo ligero" title="Activar modo ligero">⚡</button>
 </div>
-<div class="corner-tag ct-l" aria-hidden="true">MDZ™ // LIMA</div><div class="corner-tag ct-r" aria-hidden="true">v9.7.1 · AES-256</div>
+<div class="corner-tag ct-l" aria-hidden="true">MDZ™ // LIMA</div><div class="corner-tag ct-r" aria-hidden="true">v9.8 · AES-256</div>
 
 <div id="modal" class="modal-backdrop" role="dialog" aria-modal="true"><div class="modal-card lg" id="modalCard"></div></div>
 <div id="toast" class="toast lg" role="status"></div>
@@ -5731,7 +5738,7 @@ html.mdz-framed body{display:none!important}</style>
     const hasPk = () => !!(pkFor(S.email) && webauthnOk());
 
     // ===================== MDZ_V93 · superpoderes =====================
-    const QK = { gasto: 1, tarea: 1, evento: 1 };
+    const QK = { gasto: 1, tarea: 1, evento: 1, contacto: 1, recibo: 1 }; // MDZ_V98
     const iso = d => `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`;
     const modOn = id => (S.modules || []).some(m => m.id === id && m.enabled !== false);
     const optsOf = (mod, key, def) => { const m = (S.modules || []).find(x => x.id === mod), f = m && (m.fields || []).find(x => x.key === key); return (f && f.options) || def; };
@@ -5770,8 +5777,8 @@ html.mdz-framed body{display:none!important}</style>
     function opt(list, cur) { return list.map(o => `<option${o === cur ? " selected" : ""}>${esc(o)}</option>`).join(""); }
     function qform(kind, p) {
       if (!canEdit()) return say("Tu usuario es de solo lectura: no puedo guardar cambios.");
-      const need = { gasto: "finanzas", tarea: "pendientes", evento: "agenda" }[kind];
-      if (!modOn(need)) return say(`El módulo ${({ finanzas: "Finanzas", pendientes: "Pendientes", agenda: "Eventos" })[need]} está apagado. Actívalo en Ajustes.`);
+      const need = { gasto: "finanzas", tarea: "pendientes", evento: "agenda", contacto: "directorio", recibo: "recibos" }[kind];
+      if (!modOn(need)) return say(`El módulo ${({ finanzas: "Finanzas", pendientes: "Pendientes", agenda: "Eventos", directorio: "Directorio", recibos: "Recibos" })[need]} está apagado. Actívalo en Ajustes › Módulos.`);
       const fid = "q" + Math.random().toString(36).slice(2, 8); let body = "", head = "";
       if (kind === "gasto") {
         head = p.tipo === "Ingreso" ? "Anoto este ingreso en Finanzas. Revisa y guarda:" : "Anoto este gasto en Finanzas. Revisa y guarda:";
@@ -5783,6 +5790,17 @@ html.mdz-framed body{display:none!important}</style>
         head = "Lo anoto en Pendientes:";
         body = `<label>Tarea<input name="tarea" required value="${esc(p.tarea)}" /></label>
           <div class="r9-2"><label>Prioridad<select name="prioridad">${opt(optsOf("pendientes", "prioridad", ["Alta", "Media", "Baja"]), p.prioridad || "Media")}</select></label><label>Fecha límite<input name="fecha" type="date" value="${esc(p.fecha || "")}" /></label></div>`;
+      } else if (kind === "contacto") {
+        head = "Lo guardo en tu Directorio (cifrado):";
+        body = `<label>Nombre<input name="nombre" required value="${esc(p.nombre || "")}" /></label>
+          <div class="r9-2"><label>Categoría<select name="categoria"><option value=""></option>${opt(optsOf("directorio", "categoria", []), p.categoria || "")}</select></label><label>Teléfono<input name="telefono" inputmode="tel" value="${esc(p.telefono || "")}" class="r9-code" /></label></div>
+          <div class="r9-2"><label>Correo<input name="correo" type="email" value="${esc(p.correo || "")}" /></label><label>Empresa / cargo<input name="cargo" value="${esc(p.cargo || "")}" /></label></div>
+          <label>Dirección (opcional)<input name="direccion" value="${esc(p.direccion || "")}" /></label>`;
+      } else if (kind === "recibo") {
+        head = "Lo guardo en Recibos:";
+        body = `<label>Recibo<input name="concepto" required value="${esc(p.concepto || "")}" /></label>
+          <div class="r9-2"><label>Servicio<select name="servicio"><option value=""></option>${opt(optsOf("recibos", "servicio", []), p.servicio || "")}</select></label><label>Monto (S/)<input name="monto" inputmode="decimal" value="${esc(p.monto || "")}" /></label></div>
+          <div class="r9-2"><label>Vence<input name="vence" type="date" required value="${esc(p.vence || iso(new Date()))}" /></label><label>Repetir cada mes<select name="rep">${[1, 3, 6, 12].map(n => `<option value="${n}"${n === (p.rep || 1) ? " selected" : ""}>${n === 1 ? "No repetir" : `${n} meses en total`}</option>`).join("")}</select></label></div>`;
       } else {
         head = "Lo agendo en Eventos:";
         body = `<label>Evento<input name="titulo" required value="${esc(p.titulo)}" /></label>
@@ -5796,16 +5814,21 @@ html.mdz-framed body{display:none!important}</style>
       let mod, data, label;
       if (kind === "gasto") { const monto = Number(v("monto").replace(",", ".")); if (!(monto > 0)) return f.elements.monto.focus(); mod = "finanzas"; data = { concepto: v("concepto") || "Movimiento", tipo: v("tipo"), monto, categoria: v("categoria"), fecha: v("fecha") || iso(new Date()) }; if (v("metodo")) data.metodo = v("metodo"); label = `${data.tipo === "Ingreso" ? "Ingreso" : "Gasto"} de ${money(monto)} · ${data.concepto}`; }
       else if (kind === "tarea") { if (!v("tarea")) return f.elements.tarea.focus(); mod = "pendientes"; data = { tarea: v("tarea"), prioridad: v("prioridad"), hecho: false }; if (v("fecha")) data.fecha = v("fecha"); label = `Pendiente: ${data.tarea}`; }
+      else if (kind === "contacto") { if (!v("nombre")) return f.elements.nombre.focus(); mod = "directorio"; data = {}; ["nombre", "categoria", "telefono", "correo", "cargo", "direccion"].forEach(k => { if (v(k)) data[k] = v(k); }); label = `Contacto: ${data.nombre}`; }
+      else if (kind === "recibo") { if (!v("concepto") || !v("vence")) return f.elements[v("concepto") ? "vence" : "concepto"].focus(); mod = "recibos"; data = { concepto: v("concepto"), vence: v("vence") }; if (v("servicio")) data.servicio = v("servicio"); const mo = Number(v("monto").replace(",", ".")); if (mo > 0) data.monto = mo; f.dataset.rep = v("rep"); label = `Recibo: ${data.concepto}${data.monto ? ` · ${money(data.monto)}` : ""}`; }
       else { if (!v("titulo") || !v("inicio")) return (f.elements[v("titulo") ? "inicio" : "titulo"]).focus(); mod = "agenda"; data = { titulo: v("titulo"), inicio: v("inicio"), recordatorio: "30 min antes" }; if (v("lugar")) data.lugar = v("lugar"); label = `Evento: ${data.titulo}`; }
       R.busy = true; f.querySelectorAll("button,input,select").forEach(x => x.disabled = true);
       try {
         const id = await saveItem(mod, null, data);
         if (!id) { f.querySelectorAll("button,input,select").forEach(x => x.disabled = false); return; }
-        f.closest(".r9-msg").innerHTML = `Listo: <b>${esc(label)}</b>. <button type="button" class="r9-chip" data-r9-act="q-undo" data-id="${esc(id)}">Deshacer</button>`;
+        let extraTxt = "";
+        if (kind === "recibo" && Number(f.dataset.rep) > 1) { const made = await makeRepeats(modById("recibos"), data, "m", Number(f.dataset.rep)); extraTxt = ` Y ${made} copia(s) más, una por mes.`; }
+        f.closest(".r9-msg").innerHTML = `Listo: <b>${esc(label)}</b>.${extraTxt} <button type="button" class="r9-chip" data-r9-act="q-undo" data-id="${esc(id)}">Deshacer</button>`;
+        if (kind === "contacto") { const it = S.items.find(i => i.id === id); if (it) say("Así quedó:" + dirCard(it)); }
         if (["home", mod].includes(S.route)) render();
       } finally { R.busy = false; }
     }
-    async function qundo(b) { b.disabled = true; if (await deleteItemRow(b.dataset.id)) { b.closest(".r9-msg").innerHTML = "Deshecho. No quedó nada guardado."; if (["home", "finanzas", "pendientes", "agenda"].includes(S.route)) render(); } else b.disabled = false; }
+    async function qundo(b) { b.disabled = true; if (await deleteItemRow(b.dataset.id)) { b.closest(".r9-msg").innerHTML = "Deshecho. No quedó nada guardado."; if (["home", "finanzas", "pendientes", "agenda", "directorio", "recibos"].includes(S.route)) render(); } else b.disabled = false; }
     // ---- 2FA (TOTP, RFC 6238) calculado en el navegador
     function b32(s) { s = String(s).toUpperCase().replace(/[^A-Z2-7]/g, ""); const A = "ABCDEFGHIJKLMNOPQRSTUVWXYZ234567"; let bits = 0, val = 0; const out = []; for (const ch of s) { val = ((val << 5) | A.indexOf(ch)) & 0xffff; bits += 5; if (bits >= 8) { out.push((val >>> (bits - 8)) & 255); bits -= 8; } } return new Uint8Array(out); }
     function parseTotp(v) { v = String(v || "").trim(); if (!v) return null; if (/^otpauth:/i.test(v)) { try { const u = new URL(v), g = k => u.searchParams.get(k); return { secret: g("secret") || "", digits: +(g("digits") || 6), period: +(g("period") || 30), algo: (g("algorithm") || "SHA1").toUpperCase() }; } catch { return null; } } return { secret: v, digits: 6, period: 30, algo: "SHA1" }; }
@@ -5869,6 +5892,7 @@ html.mdz-framed body{display:none!important}</style>
         syncWeekly().catch(() => {}); return true;
       }
       if (/^(respaldo|copia de seguridad|backup|descargar respaldo|exportar)/.test(f)) { if (!canEdit()) return say("Tu usuario es de solo lectura."), true; say(`Te descargo un respaldo cifrado de todo (incluida la Bóveda). Solo se abre con tu frase maestra. <button type="button" class="r9-chip" data-r9-act="backup">Descargar ahora</button>`); return true; }
+      if (v98(q, f)) return true; // MDZ_V98
       if (/filtrac|hackeo|hackead|pwned|expuest/.test(f)) { hibp(); return true; }
       if (/^(revisa|revisar|chequea|chequear|chequeo|salud|audita|auditoria)\b/.test(f)) { if (!list.length) return say("Tu bóveda está vacía."), true; health(list); return true; }
       const code = f.match(/^(?:dame\s+)?(?:el\s+)?(?:codigo|2fa|token|otp)\s+(?:2fa\s+)?(?:de|del|para)?\s*(.+)$/);
@@ -5890,6 +5914,95 @@ html.mdz-framed body{display:none!important}</style>
       }
       return false;
     }
+    // ===================== MDZ_V98 · Directorio, Recibos y agenda en MDZ =====================
+    const DIR_STOP = new Set("telefono telefonos numero numeros celular cel whatsapp wsp wasap correo email mail direccion contacto contactos de del la el los las a al mi mis llamar llama llamale escribir escribe escribele dame pasame quiero ver busca buscar directorio en con y o un una".split(" "));
+    const DIR_CAT = [["Notaría", /notari/], ["Juzgado / Fiscalía", /juzgad|fiscal|corte|sala\b|poder judicial/], ["Entidad pública", /sunat|sunarp|reniec|municipal|ministerio|minist|servir|essalud|onp|sat\b|indecopi|osce|contraloria/], ["Cliente", /cliente/], ["Abogado", /abogad|estudio juridico|dr\.|dra\./], ["Salud", /doctor|clinica|hospital|medic|dentista|farmacia/], ["Emergencia", /emergencia|bombero|policia|serenazgo|ambulancia/], ["Proveedor", /proveedor|tecnico|gasfiter|electricista|imprenta/], ["Familia", /mama|papa|herman|tia\b|tio\b|prim[oa]|abuel|espos|hij[oa]/]];
+    function dirItems() { return modOn("directorio") ? itemsOf("directorio") : []; }
+    function dirScore(it, words) {
+      const d = it.data, name = fold(d.nombre), hay = fold([d.nombre, d.cargo, d.categoria, d.direccion, d.notas, d.correo].filter(Boolean).join(" ")), parts = hay.split(/[^a-z0-9@.]+/).filter(Boolean); let sc = 0;
+      for (const w of words) {
+        if (name === w) sc += 12; else if (name.split(/\s+/).includes(w)) sc += 8; else if (parts.includes(w)) sc += 5; else if (hay.includes(w)) sc += 3;
+        else if (w.length > 3 && parts.some(p => lev(p, w) <= (w.length > 6 ? 2 : 1))) sc += 2;
+      }
+      return sc;
+    }
+    function telActs(v) { const a = contactActs({ type: "phone" }, v); return a.replace(/class="v-btn"/g, 'class="r9-b r9-ic"'); }
+    function dirCard(it) {
+      const d = it.data, row = (l, v, acts) => v ? `<div><div class="r9-l">${l}</div><div class="r9-v"><span class="r9-code">${esc(v)}</span><span class="r9-btns"><button type="button" class="r9-b" data-r9-copygen-plain="${esc(v)}">Copiar</button>${acts || ""}</span></div></div>` : "";
+      const mail = d.correo ? contactActs({ type: "email" }, d.correo).replace(/class="v-btn"/g, 'class="r9-b r9-ic"') : "";
+      return `<div class="r9-cred r9-dir">
+        <div><div class="r9-l">Contacto</div><b>${esc(d.nombre || "Sin nombre")}</b>${d.categoria ? ` · <span class="r9-l">${esc(d.categoria)}</span>` : ""}${d.cargo ? `<div class="r9-l">${esc(d.cargo)}</div>` : ""}</div>
+        ${row("Teléfono", d.telefono, telActs(d.telefono))}${row("Otro teléfono", d.telefono2, telActs(d.telefono2))}${row("Correo", d.correo, mail)}${row("Dirección", d.direccion, "")}
+        ${d.notas ? `<div class="r9-l">${esc(String(d.notas).slice(0, 160))}</div>` : ""}
+        <div class="r9-v"><span></span><button type="button" class="r9-b r9-ghost" data-r9-act="dir-open" data-id="${esc(it.id)}">Abrir en Directorio</button></div></div>`;
+    }
+    function dirChip(it) { return `<button type="button" class="r9-chip" data-r9-act="dir-show" data-id="${esc(it.id)}">${esc(it.data.nombre || "Sin nombre")}</button>`; }
+    function dirShow(words, quiet) {
+      const all = dirItems(); if (!all.length) { if (!quiet) say(modOn("directorio") ? "Tu Directorio está vacío. Escribe “guardar contacto Nombre 987654321” para añadir el primero." : "El módulo Directorio está apagado. Actívalo en Ajustes › Módulos."); return !quiet; }
+      words = (words || []).filter(w => w && !DIR_STOP.has(w));
+      if (!words.length) { say(`Tienes ${all.length} contacto(s) en tu Directorio:<br>` + all.slice().sort((a, b) => String(a.data.nombre).localeCompare(String(b.data.nombre), "es")).slice(0, 30).map(dirChip).join("")); return true; }
+      const cat = (optsOf("directorio", "categoria", []) || []).find(c => words.some(w => fold(c).startsWith(w.replace(/s$/, "")) && w.length > 3));
+      if (cat && words.length === 1) { const l = all.filter(i => i.data.categoria === cat); if (l.length === 1) { say("Aquí está el contacto:" + dirCard(l[0])); return true; } if (l.length) { say(`En <b>${esc(cat)}</b> tienes ${l.length}:<br>` + l.slice(0, 30).map(dirChip).join("")); return true; } }
+      const r = all.map(it => ({ it, s: dirScore(it, words) })).filter(x => x.s > 0).sort((a, b) => b.s - a.s);
+      if (!r.length) { if (!quiet) say(`No encontré “${esc(words.join(" "))}” en tu Directorio.${canEdit() ? ` <button type="button" class="r9-chip" data-r9-act="dir-new" data-name="${esc(words.join(" "))}">Guardarlo como contacto</button>` : ""}`); return !quiet; }
+      const top = r.filter(x => x.s === r[0].s);
+      if (top.length > 1) { say("Encontré varios contactos. ¿Cuál?<br>" + top.slice(0, 10).map(x => dirChip(x.it)).join("")); return true; }
+      say(`Aquí está el contacto:` + dirCard(r[0].it)); return true;
+    }
+    function parseContact(q) {
+      let rest = q.replace(/^\s*(guarda(r|me)?|nuev[oa]|agrega(r)?|añad(e|ir)|anota(r)?|registra(r)?|crea(r)?)\s*/i, "").replace(/^(el|la|un|una|mi)?\s*(contacto|n[uú]mero|tel[eé]fono|celular)\s*(de|del)?\s*/i, "");
+      const correo = (rest.match(/[^\s@<>"]+@[^\s@<>"]+\.[a-z]{2,}/i) || [""])[0]; rest = rest.replace(correo, " ");
+      const telefono = (rest.match(/\+?\d[\d\s-]{5,}\d/) || [""])[0].trim(); rest = rest.replace(telefono, " ");
+      const fq = fold(q), c = DIR_CAT.find(([, re]) => re.test(fq));
+      let nombre = rest.replace(/[,:;\-]+/g, " ").replace(/\s+/g, " ").trim();
+      if (c && nombre.split(" ").length > 2) nombre = nombre.split(" ").filter(w => !c[1].test(fold(w))).join(" ");
+      return { nombre: nombre.charAt(0).toUpperCase() + nombre.slice(1), telefono, correo, categoria: c ? c[0] : "" };
+    }
+    function recibosShow(f) {
+      const m = modById("recibos"); if (!m || m.enabled === false) return say("El módulo Recibos está apagado. Actívalo en Ajustes › Módulos."), true;
+      const all = itemsOf("recibos"), open = all.filter(i => !isDone(m, i)).sort((a, b) => String(a.data.vence || "").localeCompare(String(b.data.vence || "")));
+      if (!all.length) return say("Aún no tienes recibos. Escribe por ejemplo “recibo de luz 120 vence el 15 cada mes 6”."), true;
+      if (!open.length) return say("Todos tus recibos están pagados. 🎉"), true;
+      const today = iso(new Date()), total = open.reduce((t, i) => t + (Number(i.data.monto) || 0), 0);
+      say(`Tienes <b>${open.length}</b> recibo(s) por pagar${total ? ` (total ${money(total)})` : ""}:<div class="r9-list">${open.slice(0, 15).map(i => { const late = i.data.vence && i.data.vence < today, d = parseDateVal("date", i.data.vence);
+        return `<div class="r9-row"><span><b>${esc(titleOf(m, i))}</b><br><span class="r9-l">${d ? `${late ? "venció" : "vence"} ${esc(fmtDate(d))}` : "sin fecha"}${i.data.monto ? ` · ${esc(money(i.data.monto))}` : ""}</span></span>${canEdit() ? `<button type="button" class="r9-b" data-r9-act="recibo-paid" data-id="${esc(i.id)}">Pagado</button>` : ""}</div>`; }).join("")}</div>`);
+      return true;
+    }
+    function agendaShow(f) {
+      const t0 = dayStart(new Date()), span = /manana/.test(f) && !/pasado/.test(f) ? [addDays(t0, 1), addDays(t0, 2), "mañana"] : /pasado manana/.test(f) ? [addDays(t0, 2), addDays(t0, 3), "pasado mañana"] : /semana|7 dias|proximos dias/.test(f) ? [t0, addDays(t0, 7), "los próximos 7 días"] : [t0, addDays(t0, 1), "hoy"];
+      const map = calEntries(modById("agenda") || { id: "agenda", fields: [] }, true, span[0], span[1]), days = [...map.keys()].sort((a, b) => a - b);
+      if (!days.length) return say(`No tienes nada programado para ${span[2]}. ✨`), true;
+      say(`Esto tienes para <b>${span[2]}</b>:<div class="r9-list">${days.map(t => `${span[1] - span[0] > 864e5 ? `<div class="r9-l" style="margin-top:6px;text-transform:capitalize">${esc(new Date(t).toLocaleDateString("es-PE", { weekday: "long", day: "numeric", month: "short" }))}</div>` : ""}${map.get(t).filter(e => !e.cont || span[1] - span[0] <= 864e5).map(e => `<div class="r9-row"><span>${e.f.type === "datetime" && !e.cont ? `<b>${esc(e.d.toLocaleTimeString("es-PE", { hour: "2-digit", minute: "2-digit" }))}</b> · ` : ""}${esc(titleOf(e.m, e.it))}<br><span class="r9-l">${esc(e.m.name)}${e.done ? " · hecho" : ""}</span></span></div>`).join("")}`).join("")}</div>`);
+      return true;
+    }
+    function v98(q, f) {
+      if (/^(guarda\w*|nuev[oa]|agrega\w*|anad\w*|registra\w*|crea\w*|anota\w*)\s+(el\s+|la\s+|un\s+|una\s+|mi\s+)?(contacto|telefono|celular|numero de|numero del)\b/.test(f) || /^(nuevo contacto|contacto nuevo)\b/.test(f)) { qform("contacto", parseContact(q)); return true; }
+      if (/^(guarda\w*|nuev[oa]|agrega\w*|anota\w*|registra\w*)?\s*(el\s+|un\s+)?recibo\s+(de|del)\s+\S/.test(f)) {
+        const mon = (q.match(/(?:s\/\.?\s*)?(\d+(?:[.,]\d{1,2})?)\s*(?:soles|sol)?(?!\s*(?:de\s+)?(?:enero|febrero|marzo|abril|mayo|junio|julio|agosto|se?tiembre|octubre|noviembre|diciembre))/i) || []), w = parseWhen(q.replace(/cada\s+mes.*$/i, " ").replace(/\b(\d+)\s*mes(es)?\b/i, " ").replace(mon[0] && !/\bel\s+\d/.test(mon[0]) ? mon[0] : "§§", " "));
+        const nrep = /cada\s+mes|mensual|por\s+\d+\s+mes|\d+\s+meses/.test(f) ? Math.min(12, Math.max(2, Number((f.match(/(\d+)\s*(?:meses|veces)|cada mes\s+(\d+)/) || [])[1] || (f.match(/cada mes\s+(\d+)/) || [])[1] || 6))) : 1;
+        const svc = (optsOf("recibos", "servicio", []) || []).find(s => fold(q).includes(fold(s))) || "";
+        let concepto = w.rest.replace(/^\s*(guarda\w*|nuev[oa]|agrega\w*|anota\w*|registra\w*)?\s*(el\s+|un\s+)?recibo\s+(de|del)\s*/i, "").replace(/\b(vence|vencimiento|cada|mes|meses|veces|mensual|por|soles|s\/)\b/gi, " ").replace(/\b\d+([.,]\d+)?\b/g, " ").replace(/\s+/g, " ").trim();
+        concepto = concepto ? concepto.charAt(0).toUpperCase() + concepto.slice(1) : svc || "Recibo";
+        const monto = mon[1] && !(w.date && new RegExp(`\\bel\\s+(d[ií]a\\s+)?${mon[1]}\\b`, "i").test(q)) ? mon[1].replace(",", ".") : "";
+        qform("recibo", { concepto, servicio: svc, monto, vence: w.date, rep: [1, 3, 6, 12].includes(nrep) ? nrep : (nrep > 6 ? 12 : nrep > 3 ? 6 : 3) }); return true;
+      }
+      if (/^(mis\s+)?recibos\b|recibos? (por pagar|pendientes?|del mes)|^(que|cuales) recibos|^que (tengo que|debo) pagar|^pagos (del mes|pendientes)/.test(f)) return recibosShow(f);
+      if (/^(que tengo|que hay|mi agenda|agenda de|agenda para|mis eventos|eventos de|mi semana|mi dia|que me toca)\b/.test(f)) return agendaShow(f);
+      if (/^(mis\s+)?contactos?\b|^directorio\b|^(telefono|telefonos|numero|celular|cel|whatsapp|wsp|wasap|correo|email|mail|direccion|llamar|llama|llamale|escribele)\b|\b(contacto|telefono|celular|whatsapp) de\b/.test(f)) {
+        if (/^(numero|telefono|celular)\b/.test(f) && !dirItems().length) return false;
+        return dirShow(f.replace(/[^a-z0-9@. ]/g, " ").split(/\s+/), false);
+      }
+      return false;
+    }
+    el("r9Log").addEventListener("click", async ev => {
+      const b = ev.target.closest("[data-r9-act='dir-show'],[data-r9-act='dir-open'],[data-r9-act='dir-new'],[data-r9-act='recibo-paid'],[data-r9-copygen-plain]"); if (!b) return;
+      if (b.dataset.r9CopygenPlain !== undefined) return writeClip(b.dataset.r9CopygenPlain, null, false);
+      const act = b.dataset.r9Act, it = S.items.find(i => i.id === b.dataset.id);
+      if (act === "dir-show" && it) { say(esc(it.data.nombre || ""), "me"); setTimeout(() => say("Aquí está el contacto:" + dirCard(it)), 100); }
+      else if (act === "dir-open" && it) { close(); openItemForm("directorio", it.id); }
+      else if (act === "dir-new") qform("contacto", { nombre: b.dataset.name.charAt(0).toUpperCase() + b.dataset.name.slice(1) });
+      else if (act === "recibo-paid" && it) { b.disabled = true; if (await saveItem("recibos", it.id, { ...it.data, pagado: true })) { b.replaceWith(Object.assign(document.createElement("span"), { className: "r9-l", textContent: "✓ Pagado" })); if (["home", "recibos"].includes(S.route)) render(); } else b.disabled = false; }
+    });
     function vaultMod() { return (S.modules || []).find(m => m.id === "vault"); }
     function keys() {
       const m = vaultMod(), f = (m && m.fields) || [];
@@ -5993,7 +6106,8 @@ html.mdz-framed body{display:none!important}</style>
       if (/^(genera|crea|inventa|sugiere).*(contra|clave|pass)|^(contrasena|clave) (fuerte|segura)/.test(f)) {
         const p = generateStrongPass(18); return say(`Aquí tienes una contraseña fuerte:<div class="r9-cred"><div class="r9-v"><span class="r9-code">${esc(p)}</span><button type="button" class="r9-b" data-r9-copygen="${esc(p)}">Copiar</button></div></div>`);
       }
-      if (/^(ayuda|help|\?|que puedes hacer)/.test(f)) return say(`<b>Accesos:</b> “pass de twsio”, “usuario de gmail”, “mis bancos”, “código de gmail” (2FA).<br><b>Anotar:</b> “gasté 25 en taxi”, “cobré 4200 sueldo”, “pendiente llamar al notario”, “recordar SOAT el 9”, “reunión con Juan mañana a las 3pm”.<br><b>Guardar:</b> “guardar acceso de Netflix”, “guardar número de Juan 987654321”, “guardar nota …” o el botón +.<br><b>Seguridad:</b> “revisar bóveda”, “filtraciones”, “genera una contraseña”, “respaldo”.<br><b>Telegram:</b> “resumen semanal”, “apagar resumen semanal”.`);
+      if (/^(ayuda|help|\?|que puedes hacer)/.test(f)) return say(`<b>Accesos:</b> “pass de twsio”, “usuario de gmail”, “mis bancos”, “código de gmail” (2FA).<br><b>Anotar:</b> “gasté 25 en taxi”, “cobré 4200 sueldo”, “pendiente llamar al notario”, “recordar SOAT el 9”, “reunión con Juan mañana a las 3pm”.<br><b>Directorio:</b> “teléfono de la notaría”, “contacto de Juan”, “mis contactos”, “guardar contacto Juan Pérez 987654321”.<br><b>Recibos:</b> “recibos por pagar”, “recibo de luz 120 vence el 15 cada mes 6”.<br><b>Agenda:</b> “qué tengo hoy”, “qué tengo mañana”, “mi semana”.<br><b>Guardar:</b> “guardar acceso de Netflix”, “guardar dato DNI 12345678”, “guardar nota …” o el botón +.<br><b>Seguridad:</b> “revisar bóveda”, “filtraciones”, “genera una contraseña”, “respaldo”.<br><b>Telegram:</b> “resumen semanal”, “apagar resumen semanal”.`);
+      if (!list.length && dirShow(f.replace(/[^a-z0-9@. ]/g, " ").split(/\s+/).filter(w => w && !STOP.has(w)), true)) return;
       if (!list.length) return say("Tu bóveda está vacía o todavía se está cargando. Escribe “guardar” para añadir tu primer acceso.");
       if (/debil|insegur|repetid|cambiar/.test(f)) {
         const w = list.filter(e => weak(e.pass)), cnt = {}; list.forEach(e => { if (e.pass) cnt[e.pass] = (cnt[e.pass] || 0) + 1; });
@@ -6006,6 +6120,7 @@ html.mdz-framed body{display:none!important}</style>
       const words = f.replace(/[^a-z0-9@. ]/g, " ").split(/\s+/).filter(w => w && !STOP.has(w));
       if (!words.length) return say("¿De qué servicio? Por ejemplo “pass de TWSIO”, o toca uno de abajo.");
       const ranked = list.map(e => ({ e, s: score(e, words) })).filter(x => x.s > 0).sort((a, b) => b.s - a.s);
+      if (!ranked.length && dirShow(words, true)) return;
       if (!ranked.length) return say(`No encontré “${esc(words.join(" "))}” en tu bóveda.${canEdit() ? ` <button type="button" class="r9-chip" data-r9-newsvc="${esc(words.join(" "))}">Guardarlo como acceso nuevo</button>` : ""}`);
       const top = ranked.filter(x => x.s === ranked[0].s);
       if (top.length > 1) return say("Encontré varios. ¿Cuál?<br>" + top.slice(0, 8).map(x => chip(x.e)).join(""));
@@ -6071,7 +6186,7 @@ html.mdz-framed body{display:none!important}</style>
     function wipe() { Object.values(R.timers).forEach(clearInterval); R.timers = {}; R.okUntil = 0; R.pending = null; el("r9Log").innerHTML = ""; el("r9Chips").innerHTML = ""; el("r9Gate").classList.remove("on"); }
     function open() {
       if (!S.key) return; document.body.classList.add("r9-open");
-      if (!el("r9Log").children.length) { say(`Hola, ${esc(S.username || "")}. ¿Qué necesitas? Pídeme un acceso, o escribe cosas como “gasté 25 en taxi”, “recordar SOAT el 9” o “revisar bóveda”. Escribe “ayuda” para ver todo.`); backupHint(); }
+      if (!el("r9Log").children.length) { say(`Hola, ${esc(S.username || "")}. ¿Qué necesitas? Pídeme un acceso o un contacto, o escribe cosas como “gasté 25 en taxi”, “recibos por pagar”, “qué tengo hoy” o “teléfono de la notaría”. Escribe “ayuda” para ver todo.`); backupHint(); }
       refreshChips(); el("r9New").hidden = !canEdit(); setTimeout(() => el("r9Q").focus(), 40);
     }
     function close() { document.body.classList.remove("r9-open"); el("r9Log").querySelectorAll(".r9-cred").forEach(hide); el("r9Gate").classList.remove("on"); }
