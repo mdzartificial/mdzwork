@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, minimum-scale=1, viewport-fit=cover" />
   <meta name="theme-color" content="#0a0f5c" />
   <meta name="referrer" content="no-referrer" />
-  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-jhb1ZUBBWUId3RbVq1/SSILIRm/2FEnZfo37MZaw+9s=' https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline'; font-src data:; img-src 'self' data: blob:; connect-src 'self' blob: https://api.pwnedpasswords.com https://fsiqjdstgqkcsofxwrxu.supabase.co wss://fsiqjdstgqkcsofxwrxu.supabase.co; base-uri 'none'; form-action 'none'; object-src 'none'; manifest-src 'self'; worker-src 'none'; frame-src 'none'" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-yrawPpefe6q8oH6wezARyPrGqY63veW14RiU1djxQJA=' https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline'; font-src data:; img-src 'self' data: blob:; connect-src 'self' blob: https://api.pwnedpasswords.com https://fsiqjdstgqkcsofxwrxu.supabase.co wss://fsiqjdstgqkcsofxwrxu.supabase.co; base-uri 'none'; form-action 'none'; object-src 'none'; manifest-src 'self'; worker-src 'none'; frame-src 'none'" />
   <title>MDZ™ Sanctuary | KROKY</title>
   <link rel="icon" type="image/png" sizes="64x64" href="favicon.png?v=2" />
   <link rel="apple-touch-icon" href="icon-180.png" />
@@ -1315,6 +1315,57 @@ html.mdz-framed body{display:none!important}</style>
     .cur-sw button[data-curcol] { width: 30px; height: 30px; border-radius: 50% !important; border: 2px solid rgba(255,255,255,.25); background: var(--sw); cursor: pointer; }
     .cur-sw button[data-curcol].active { border-color: #fff; box-shadow: 0 0 0 3px rgba(255,255,255,.25); }
     @media (max-width: 820px) { .cur-opts { justify-items: start; } }
+
+    /* ===================== MDZ_V97 · calendario, repetir, directorio ===================== */
+    .cal-bar { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin-bottom: 14px; }
+    .cal-bar .month-nav b { min-width: 150px; text-align: center; text-transform: capitalize; }
+    .cal-bar .check { font-size: .78rem; margin-left: auto; }
+    .cal-week { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 8px; }
+    .cal-col { min-height: 190px; border-radius: 14px; padding: 8px; background: rgba(255,255,255,.04); border: 1px solid rgba(255,255,255,.07); display: flex; flex-direction: column; gap: 5px; min-width: 0; }
+    .cal-col.today, .cal-cell.today { border-color: rgba(195, 201, 255, .65); box-shadow: inset 0 0 0 1px rgba(195, 201, 255, .25); }
+    .cal-dh { font-size: .7rem; color: var(--ink-3); text-transform: capitalize; cursor: pointer; padding-bottom: 4px; border-bottom: 1px solid rgba(255,255,255,.06); }
+    .cal-dh b { font-size: 1rem; color: var(--ink); margin-left: 4px; }
+    .cal-ev { display: block; width: 100%; text-align: left; font: inherit; font-size: .72rem; line-height: 1.3; padding: 5px 7px; border: 0; border-left: 3px solid var(--mc, #c3c9ff); border-radius: 9px; background: color-mix(in srgb, var(--mc, #c3c9ff) 16%, rgba(255,255,255,.03)); color: var(--ink); cursor: pointer; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .cal-ev small { opacity: .72; margin-right: 4px; font-variant-numeric: tabular-nums; }
+    .cal-ev.done { opacity: .5; text-decoration: line-through; }
+    .cal-ev:hover { background: color-mix(in srgb, var(--mc, #c3c9ff) 28%, rgba(255,255,255,.05)); }
+    .cal-empty { font-size: .7rem; color: var(--ink-3); opacity: .6; }
+    .cal-month { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 6px; }
+    .cal-wd { font-size: .64rem; text-transform: uppercase; letter-spacing: .1em; color: var(--ink-3); text-align: center; padding-bottom: 2px; }
+    .cal-cell { min-height: 100px; border-radius: 12px; padding: 6px; background: rgba(255,255,255,.035); border: 1px solid rgba(255,255,255,.06); display: flex; flex-direction: column; gap: 3px; cursor: pointer; min-width: 0; }
+    .cal-cell:hover { background: rgba(255,255,255,.06); }
+    .cal-cell.out { opacity: .38; }
+    .cal-n { font-size: .74rem; font-weight: 600; color: var(--ink-2); }
+    .cal-more { font-size: .64rem; color: var(--ink-3); }
+    .cal-dots { display: none; gap: 3px; flex-wrap: wrap; }
+    .cal-dots i { width: 6px; height: 6px; border-radius: 50% !important; background: var(--mc, #c3c9ff); }
+    .cal-year { display: grid; grid-template-columns: repeat(auto-fill, minmax(210px, 1fr)); gap: 12px; }
+    .cal-mini { padding: 10px; border-radius: 14px; background: rgba(255,255,255,.04); border: 1px solid rgba(255,255,255,.07); }
+    .cal-mini h4 { margin: 0 0 8px; font-size: .8rem; text-transform: capitalize; cursor: pointer; display: flex; justify-content: space-between; align-items: baseline; }
+    .cal-mini h4 span { font-size: .66rem; color: var(--ink-3); font-weight: 500; }
+    .cal-mg { display: grid; grid-template-columns: repeat(7, 1fr); gap: 2px; }
+    .cal-d { aspect-ratio: 1; border-radius: 6px; font-size: .6rem; display: grid; place-items: center; color: var(--ink-3); cursor: pointer; }
+    .cal-d.l1 { background: rgba(195,201,255,.22); color: var(--ink); }
+    .cal-d.l2 { background: rgba(195,201,255,.42); color: var(--ink); }
+    .cal-d.l3 { background: rgba(195,201,255,.68); color: #0a0f3c; font-weight: 700; }
+    .cal-d.today { outline: 1.5px solid var(--ink); }
+    .cal-on > .mod-toolbar, .cal-on > .segmented { display: none !important; }
+    .fin24 { display: flex; gap: 7px; align-items: center; margin-top: 7px; font-size: .76rem; color: var(--ink-2); cursor: pointer; }
+    .fin24 input { width: 16px; height: 16px; }
+    .rep-row { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+    .rep-row select { flex: 1 1 150px; }
+    .rep-row input { width: 76px; text-align: center; }
+    .rep-row span { font-size: .78rem; color: var(--ink-2); }
+    .rep-chips { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 6px; }
+    a.v-btn { display: inline-grid; place-items: center; text-decoration: none; color: inherit; }
+    @media (max-width: 760px) {
+      .cal-week { grid-template-columns: 1fr; }
+      .cal-col { min-height: 0; }
+      .cal-cell { min-height: 58px; padding: 5px; }
+      .cal-cell .cal-ev, .cal-cell .cal-more { display: none; }
+      .cal-dots { display: flex; }
+      .cal-bar .check { margin-left: 0; }
+    }
   </style>
 </head>
 <body class="locked-screen">
@@ -1363,11 +1414,14 @@ html.mdz-framed body{display:none!important}</style>
     <symbol id="i-down" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
     <symbol id="i-calplus" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><rect x="3.5" y="5" width="17" height="15.5" rx="3"/><path d="M3.5 10h17M8 3v4M16 3v4M12 12.5v5M9.5 15h5"/></g></symbol>
     <symbol id="i-cart-ok" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 4h2.5l2.2 11h10.6L21 8H7"/><circle cx="9.5" cy="19.5" r="1.4"/><circle cx="17" cy="19.5" r="1.4"/><path d="M11 10.5l1.6 1.6 3-3"/></g></symbol>
+    <symbol id="i-phone" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M6.6 3.5h2.6l1.4 4.1-1.9 1.3a11 11 0 0 0 6.4 6.4l1.3-1.9 4.1 1.4v2.6a2 2 0 0 1-2.2 2A16.5 16.5 0 0 1 4.6 5.7a2 2 0 0 1 2-2.2z"/></symbol>
+    <symbol id="i-chat" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M4.5 19.5l1.2-3.6A7.8 7.8 0 1 1 8.4 18.6z"/><path d="M9.2 9.4c.2 2.3 2.4 4.6 5 5.2l1-1-1.6-.9-.7.6c-.9-.4-1.8-1.3-2.2-2.2l.6-.7-.9-1.6z" fill="currentColor"/></symbol>
+    <symbol id="i-receipt" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3.5h12v17l-2.4-1.6-2.4 1.6-2.4-1.6-2.4 1.6L6 20.5z"/><path d="M9 8.5h6M9 12h6M9 15.5h3.5"/></g></symbol>
     <symbol id="i-mdz" viewBox="0 0 64 64" fill="none" stroke-linecap="round" stroke-linejoin="round"><!-- MDZ_V92 mascota: araña mitad robot (izq.) mitad araña (der.) --><defs> <linearGradient id="mzo" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#b9c1ff"/></linearGradient> <linearGradient id="mzm" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#c9d0ff"/><stop offset="1" stop-color="#6f79e0"/></linearGradient> <clipPath id="mzl"><rect x="0" y="0" width="32" height="64"/></clipPath> </defs> <g stroke="#c9d0ff" stroke-width="2.4" stroke-linecap="square" stroke-linejoin="miter"> <polyline points="27,25 17,15 14,6"/><polyline points="26,28 13,22 5,20"/><polyline points="26,31 12,34 6,42"/><polyline points="27,34 17,44 13,56"/> </g> <g fill="#ffffff" stroke="#6f79e0" stroke-width="1"><circle cx="17" cy="15" r="2"/><circle cx="13" cy="22" r="2"/><circle cx="12" cy="34" r="2"/><circle cx="17" cy="44" r="2"/></g> <g stroke="#eef0ff" stroke-width="2.4"> <path d="M37 25 Q46 12 51 6"/><path d="M38 28 Q52 18 59 20"/><path d="M38 31 Q53 34 58 43"/><path d="M37 34 Q48 44 52 56"/> </g> <ellipse cx="32" cy="42" rx="8.5" ry="10.5" fill="url(#mzo)"/> <circle cx="32" cy="28" r="7" fill="url(#mzo)"/> <g clip-path="url(#mzl)"> <ellipse cx="32" cy="42" rx="8.5" ry="10.5" fill="url(#mzm)"/> <circle cx="32" cy="28" r="7" fill="url(#mzm)"/> <path d="M23 38.5h9M23.5 44.5h8.5M25.5 50h6.5" stroke="#3b43a8" stroke-width="1.1"/> <circle cx="27.5" cy="40.5" r=".8" fill="#3b43a8"/><circle cx="27.5" cy="47" r=".8" fill="#3b43a8"/> <circle cx="28.6" cy="27.4" r="2.9" fill="#05061a"/><circle cx="28.6" cy="27.4" r="1.3" fill="#8fe8ff"/> </g> <g fill="#1a1f6e"><circle cx="35" cy="25.8" r="1.5"/><circle cx="37.4" cy="28.4" r="1.15"/><circle cx="34.5" cy="29.9" r=".9"/></g> <path d="M32 21.2v31.2" stroke="#3b43a8" stroke-width=".8"/></symbol>
   </defs>
 </svg>
 
-<div class="big-type" id="bigType" aria-hidden="true"><span class="bt-kicker"><svg class="mz-mark mz-kick" viewBox="0 0 64 64" aria-hidden="true"><use href="#i-mdz"/></svg>MDZ™ · Bóveda personal</span><b class="l1">Sanctuary</b><span class="bt-sub">Tu bóveda personal. Todo se cifra en tu dispositivo antes de salir.</span><span class="bt-ver"><i></i>MDZ™ v9.6 · liquid glass</span></div>
+<div class="big-type" id="bigType" aria-hidden="true"><span class="bt-kicker"><svg class="mz-mark mz-kick" viewBox="0 0 64 64" aria-hidden="true"><use href="#i-mdz"/></svg>MDZ™ · Bóveda personal</span><b class="l1">Sanctuary</b><span class="bt-sub">Tu bóveda personal. Todo se cifra en tu dispositivo antes de salir.</span><span class="bt-ver"><i></i>MDZ™ v9.7 · liquid glass</span></div>
 <img class="creature-poster" id="creaturePoster" alt="" aria-hidden="true" />
 <canvas id="spiderCanvas" aria-hidden="true"></canvas>
 <div class="spider-veil" aria-hidden="true"></div>
@@ -1428,7 +1482,7 @@ html.mdz-framed body{display:none!important}</style>
       <div id="totpErrorMsg" class="error-msg" role="alert"></div>
       <button type="submit" class="btn btn-solid btn-login" id="btnLogin">Entrar <span aria-hidden="true">→</span></button>
     </form>
-    <div class="login-foot"><span>Cifrado AES-256 en tu dispositivo</span><span>2FA · v9.6</span></div>
+    <div class="login-foot"><span>Cifrado AES-256 en tu dispositivo</span><span>2FA · v9.7</span></div>
   </div>
 </div>
 <div class="beast-ctl" id="beastCtl" role="group" aria-label="Criatura del login">
@@ -1439,7 +1493,7 @@ html.mdz-framed body{display:none!important}</style>
   <button type="button" data-beast="auto" id="beastAuto" aria-label="Fijar esta criatura">❚❚</button>
   <button type="button" id="beastLite" class="beast-lite" aria-pressed="false" aria-label="Modo ligero" title="Activar modo ligero">⚡</button>
 </div>
-<div class="corner-tag ct-l" aria-hidden="true">MDZ™ // LIMA</div><div class="corner-tag ct-r" aria-hidden="true">v9.6 · AES-256</div>
+<div class="corner-tag ct-l" aria-hidden="true">MDZ™ // LIMA</div><div class="corner-tag ct-r" aria-hidden="true">v9.7 · AES-256</div>
 
 <div id="modal" class="modal-backdrop" role="dialog" aria-modal="true"><div class="modal-card lg" id="modalCard"></div></div>
 <div id="toast" class="toast lg" role="status"></div>
@@ -3725,7 +3779,7 @@ html.mdz-framed body{display:none!important}</style>
   //        copy, meter, hidden, default ("today" | "now" | valor)
   // =========================================================================
   const FIELD_TYPES = [["text", "Texto"], ["textarea", "Texto largo"], ["number", "Número"], ["money", "Monto (S/)"], ["date", "Fecha"], ["datetime", "Fecha y hora"], ["select", "Lista de opciones"], ["checkbox", "Casilla sí / no"], ["url", "Enlace"], ["password", "Contraseña"], ["email", "Correo"], ["phone", "Teléfono"], ["file", "Archivo cifrado (PDF o foto)"], ["habit", "Registro diario (hábito)"], ["geo", "Ubicación GPS del celular"]];
-  const ICON_CHOICES = ["i-grid", "i-key", "i-wallet", "i-cart", "i-calendar", "i-car", "i-fuel", "i-battery", "i-check", "i-note", "i-heart", "i-plane", "i-paw", "i-book", "i-repeat", "i-bolt", "i-shield", "i-target", "i-doc", "i-pin"];
+  const ICON_CHOICES = ["i-grid", "i-key", "i-wallet", "i-cart", "i-calendar", "i-car", "i-fuel", "i-battery", "i-check", "i-note", "i-heart", "i-plane", "i-paw", "i-book", "i-repeat", "i-bolt", "i-shield", "i-target", "i-doc", "i-pin", "i-receipt", "i-user", "i-phone"];
   const DONE_VALUES = ["Comprado", "Pagado / Hecho", "Pagado", "Hecho", "Completado", "Listo", "Resuelto", "Cancelada", "Leído", "Lograda"];
   const PRIORIDAD = ["Alta", "Media", "Baja"];
 
@@ -3861,6 +3915,25 @@ html.mdz-framed body{display:none!important}</style>
       { key: "calificacion", label: "Calificación", type: "select", options: ["★★★★★", "★★★★", "★★★", "★★", "★"], card: true },
       { key: "termina", label: "Quiero terminarlo", type: "date", card: true, due: true },
       { key: "notas", label: "Ideas y citas", type: "textarea", card: true }] },
+    { id: "recibos", name: "Recibos", icon: "i-receipt", color: "#ffd27a", desc: "Internet, agua, luz y demás pagos del hogar. Usa “Repetir” para cargar varios meses de una vez.", builtin: true, enabled: true, fields: [
+      { key: "concepto", label: "Recibo", type: "text", title: true, required: true },
+      { key: "servicio", label: "Servicio", type: "select", options: ["Internet", "Agua", "Luz", "Gas", "Teléfono", "Cable", "Alquiler", "Mantenimiento", "Otro"], chip: true },
+      { key: "monto", label: "Monto", type: "money", card: true },
+      { key: "vence", label: "Vence", type: "date", card: true, due: true, required: true, default: "today" },
+      { key: "pagado", label: "Pagado", type: "checkbox" },
+      { key: "metodo", label: "Método", type: "select", options: ["Yape / Plin", "Transferencia", "Tarjeta", "Débito automático", "Efectivo", "Agente / ventanilla"], card: true },
+      { key: "suministro", label: "N.º de suministro / cliente", type: "text", card: true, copy: true },
+      { key: "notas", label: "Notas", type: "textarea" }] },
+    { id: "directorio", name: "Directorio", icon: "i-user", color: "#9fd6ff", desc: "Contactos importantes: clientes, notarías, juzgados, entidades, proveedores y emergencias. Cifrados.", builtin: true, enabled: true, fields: [
+      { key: "nombre", label: "Nombre", type: "text", title: true, required: true },
+      { key: "categoria", label: "Categoría", type: "select", options: ["Cliente", "Abogado", "Notaría", "Juzgado / Fiscalía", "Entidad pública", "Proveedor", "Salud", "Emergencia", "Familia", "Amigo", "Otro"], chip: true },
+      { key: "cargo", label: "Empresa / cargo", type: "text", card: true },
+      { key: "telefono", label: "Teléfono", type: "phone", card: true },
+      { key: "telefono2", label: "Otro teléfono", type: "phone" },
+      { key: "correo", label: "Correo", type: "email", card: true },
+      { key: "direccion", label: "Dirección", type: "text", card: true },
+      { key: "cumple", label: "Cumpleaños", type: "date" },
+      { key: "notas", label: "Notas", type: "textarea", card: true }] },
     { id: "notas", name: "Notas", icon: "i-note", color: "#ff9ad5", desc: "Ideas, apuntes y borradores.", builtin: true, enabled: true, fields: [
       { key: "titulo", label: "Título", type: "text", title: true, required: true },
       { key: "etiqueta", label: "Etiqueta", type: "select", options: ["Idea", "Negocio", "Contenido", "Legal", "Personal", "Otro"], chip: true },
@@ -4286,21 +4359,21 @@ html.mdz-framed body{display:none!important}</style>
           ${canTouch() ? `<button type="button" class="btn btn-acc btn-sm" data-act="new" data-mod="${escapeAttr(m.id)}"><svg class="i"><use href="#i-plus"/></svg>Nuevo</button>` : ""}
           ${m.id === "vault" ? `<button type="button" class="btn btn-acc btn-sm" data-r9-open="1"><svg class="i"><use href="#i-send"/></svg>Pregúntale a MDZ</button>` : ""}${m.id === "vault" && canEdit() ? `<button type="button" class="btn btn-glass btn-sm" data-act="vault-import"><svg class="i"><use href="#i-plus"/></svg>Importar Excel / CSV</button>` : ""}
           ${m.fields.some(x => x.type === "geo" && !x.hidden) ? `${canTouch() ? `<button type="button" class="btn btn-glass btn-sm" data-act="geo-here" data-mod="${escapeAttr(m.id)}">📍 Guardar dónde estoy</button>` : ""}<button type="button" class="btn btn-glass btn-sm ${S.nearSort ? "active" : ""}" data-act="geo-near" data-mod="${escapeAttr(m.id)}" title="Ordena por distancia desde donde estás">${S.nearSort ? "✓ Cerca de mí" : "Cerca de mí"}</button>` : ""}
-          ${hasDue ? `<button type="button" class="btn btn-glass btn-sm" data-act="ics-mod" data-mod="${escapeAttr(m.id)}" title="Exporta las fechas pendientes a tu calendario"><svg class="i"><use href="#i-calplus"/></svg>Calendario</button>` : ""}
+          ${hasDue ? `<button type="button" class="btn btn-glass btn-sm" data-act="ics-mod" data-mod="${escapeAttr(m.id)}" title="Exporta las fechas pendientes a tu calendario"><svg class="i"><use href="#i-calplus"/></svg>Al celular (.ics)</button>` : ""}
           ${canTouch() ? `<button type="button" class="btn btn-glass btn-sm" data-act="edit-module" data-mod="${escapeAttr(m.id)}"><svg class="i"><use href="#i-edit"/></svg>Personalizar</button>` : ""}
-          <div class="segmented" role="group" aria-label="Vista"><button type="button" class="chip ${view === "cards" ? "active" : ""}" data-act="view" data-mod="${escapeAttr(m.id)}" data-view="cards">Tarjetas</button><button type="button" class="chip ${view === "table" ? "active" : ""}" data-act="view" data-mod="${escapeAttr(m.id)}" data-view="table">Tabla</button></div>
+          <div class="segmented" role="group" aria-label="Vista"><button type="button" class="chip ${view === "cards" ? "active" : ""}" data-act="view" data-mod="${escapeAttr(m.id)}" data-view="cards">Tarjetas</button><button type="button" class="chip ${view === "table" ? "active" : ""}" data-act="view" data-mod="${escapeAttr(m.id)}" data-view="table">Tabla</button>${calFields(m).length ? `<button type="button" class="chip ${view === "cal" ? "active" : ""}" data-act="view" data-mod="${escapeAttr(m.id)}" data-view="cal">Calendario</button>` : ""}</div>
         </div>
       </section>
       <section class="summary">${moduleSummary(m).join("")}</section>
       ${extra}
       ${m.id === "finanzas" ? accountsHTML() : ""}
       ${m.id === "finanzas" && !isMonthPeriod(S.finMonth) ? finTrendHTML() : ""}
-      <section class="panel lg">
+      <section class="panel lg ${view === "cal" && calFields(m).length ? "cal-on" : ""}">
         <div class="toolbar mod-toolbar">
           <label class="search-wrap"><svg><use href="#i-search"/></svg><input type="search" data-input="mod-search" value="${escapeAttr(f.q)}" placeholder="Buscar en ${escapeAttr(m.name.toLowerCase())}…" autocomplete="off" aria-label="Buscar en ${escapeAttr(m.name)}" /></label>
         </div>
         ${chipF ? `<div class="segmented" style="align-self:flex-start;">${["ALL", ...(chipF.options || [])].map(o => `<button type="button" class="chip ${f.chip === o ? "active" : ""}" data-act="chip" data-mod="${escapeAttr(m.id)}" data-val="${escapeAttr(o)}">${o === "ALL" ? "Todo" : escapeHtml(o)}</button>`).join("")}</div>` : ""}
-        <div id="modList">${listHTML(m)}</div>
+        ${view === "cal" && calFields(m).length ? calHTML(m) : `<div id="modList">${listHTML(m)}</div>`}
       </section>
       ${m.id === "vault" ? auditHTML(m) : ""}`;
   }
@@ -4607,6 +4680,7 @@ html.mdz-framed body{display:none!important}</style>
       else if (f.type === "number") val = escapeHtml(Number(v).toLocaleString("es-PE"));
       else { val = highlight(v, q); mono = f.copy || f.type === "email" || f.type === "phone"; }
       if (f.copy || f.type === "email" || f.type === "phone") act = `<button type="button" class="v-btn" data-act="copy" data-id="${escapeAttr(it.id)}" data-key="${escapeAttr(f.key)}" title="Copiar ${escapeAttr(f.label.toLowerCase())}"><svg><use href="#i-copy"/></svg></button>`;
+      act += contactActs(f, v); // MDZ_V97
       const tap = f.copy || f.type === "email" || f.type === "phone" ? ` tap-copy" data-act="copy" data-id="${escapeAttr(it.id)}" data-key="${escapeAttr(f.key)}" title="Toca para copiar` : "";
       rows.push(`<div class="v-row"><span>${escapeHtml(f.label)}</span><span class="v-val${mono ? " mono" : ""}${tap}">${val}</span><span class="v-actions">${act}</span></div>`);
     });
@@ -4758,6 +4832,7 @@ html.mdz-framed body{display:none!important}</style>
         ${ro && it && canEdit() ? `<button type="button" class="btn btn-acc btn-sm" data-act="edit-unlock" data-mod="${escapeAttr(m.id)}" data-id="${escapeAttr(it.id)}"><svg class="i"><use href="#i-edit"/></svg>Editar</button>` : ""}
         ${ro ? "" : `<button type="submit" form="itemForm" class="btn btn-acc btn-sm">${it ? "Guardar cambios" : "Guardar"}</button>`}
       </div>`, m.fields.length > 6 ? "lgw" : "");
+    formExtras(m, it, ro); // MDZ_V97
   }
   async function submitItemForm(form) {
     const m = modById(modalCtx.modId), err = $("itemErr");
@@ -4788,8 +4863,10 @@ html.mdz-framed body{display:none!important}</style>
       if (v === "" || v === false) delete data[f.key]; else data[f.key] = v;
     }
     err.textContent = "Cifrando y guardando…";
+    const repU = form.elements.__rep ? form.elements.__rep.value : "", repN = Math.min(60, Math.max(0, Math.floor(Number(form.elements.__repn && form.elements.__repn.value) || 0)));
     const ok = await saveItem(m.id, itemId, data);
     if (!ok) { err.textContent = "No se pudo guardar."; return; }
+    if (repU && repN > 1) { err.textContent = `Creando ${repN - 1} copia(s)…`; const made = await makeRepeats(m, data, repU, repN); closeModal(); render(); showToast(`Guardado y repetido: ${made} copia(s) más, ${repU === "m" ? "una por mes" : repU === "w" ? "una por semana" : "una por año"}.`, 4200); return; } // MDZ_V97
     if (oldFiles.length) sb.storage.from(FILE_BUCKET).remove(oldFiles).then(() => {}, () => {});
     closeModal(); render();
     const warn = m.id === "finanzas" && data.tipo !== "Ingreso" ? budgetWarning(data.categoria, String(data.fecha || "").slice(0, 7)) : "";
@@ -5448,6 +5525,158 @@ html.mdz-framed body{display:none!important}</style>
       recheck(); if (style() !== "aro") root.classList.remove("mz-cursor-on");
     });
   })();
+
+  // =========================================================================
+  // MDZ_V97 · CALENDARIO (semana / mes / año), REPETIR Y CONTACTOS
+  // =========================================================================
+  const calFields = m => m.fields.filter(f => f.due && !f.hidden && (f.type === "date" || f.type === "datetime"));
+  const CAL_WD = ["lun", "mar", "mié", "jue", "vie", "sáb", "dom"];
+  const mondayOf = ts => { const d = new Date(ts); return new Date(d.getFullYear(), d.getMonth(), d.getDate() - ((d.getDay() + 6) % 7)).getTime(); };
+  const addDays = (ts, n) => { const d = new Date(ts); return new Date(d.getFullYear(), d.getMonth(), d.getDate() + n).getTime(); };
+  function calState() { if (!S.cal) S.cal = { mode: prefs.calMode || "month", at: dayStart(new Date()), all: prefs.calAll !== false }; return S.cal; }
+  function calEntries(m, all, from, to) {
+    const mods = all ? enabledModules().filter(x => x.id !== "vault" && calFields(x).length) : [m];
+    const map = new Map();
+    const put = (key, e) => { if (!map.has(key)) map.set(key, []); map.get(key).push(e); };
+    mods.forEach(mm => {
+      const fs = calFields(mm), finF = mm.fields.find(f => f.key === "fin" && f.type === "datetime");
+      itemsOf(mm.id).forEach(it => fs.forEach(f => {
+        const d = parseDateVal(f.type, it.data[f.key]); if (!d) return;
+        let end = d;
+        if (finF && f.type === "datetime") { const e = parseDateVal("datetime", it.data[finF.key]); if (e && e > d) end = e; }
+        const first = dayStart(d), last = Math.min(dayStart(end), addDays(first, 62));
+        if (last < from || first >= to) return;
+        for (let t = first, i = 0; t <= last; t = addDays(t, 1), i++) {
+          if (t < from || t >= to) continue;
+          put(t, { m: mm, it, f, d, cont: i > 0, done: isDone(mm, it) });
+        }
+      }));
+    });
+    map.forEach(list => list.sort((a, b) => (a.cont === b.cont ? 0 : a.cont ? -1 : 1) || (a.f.type === "date" ? -1 : 0) - (b.f.type === "date" ? -1 : 0) || a.d - b.d));
+    return map;
+  }
+  function calChip(e) {
+    const time = e.cont ? "↳" : e.f.type === "datetime" ? e.d.toLocaleTimeString("es-PE", { hour: "2-digit", minute: "2-digit" }) : "";
+    const who = e.m.id === S.route ? "" : `${e.m.name} · `;
+    return `<button type="button" class="cal-ev ${e.done ? "done" : ""}" style="--mc:${escapeAttr(e.m.color || "")}" data-act="edit" data-id="${escapeAttr(e.it.id)}" title="${escapeAttr(who + titleOf(e.m, e.it))}">${time ? `<small>${escapeHtml(time)}</small>` : ""}${escapeHtml(who + titleOf(e.m, e.it))}</button>`;
+  }
+  function calHTML(m) {
+    const st = calState(), today = dayStart(new Date()), at = new Date(st.at);
+    const navBtn = (v, rot, lbl) => `<button type="button" class="btn btn-glass btn-icon" data-cal="nav" data-val="${v}" aria-label="${lbl}"><svg class="i" style="transform:rotate(${rot}deg)"><use href="#i-up"/></svg></button>`;
+    let title = "", body = "";
+    if (st.mode === "week") {
+      const from = mondayOf(st.at), to = addDays(from, 7), map = calEntries(m, st.all, from, to), endD = new Date(addDays(from, 6));
+      title = `${new Date(from).getDate()} ${new Date(from).getMonth() !== endD.getMonth() ? new Date(from).toLocaleDateString("es-PE", { month: "short" }) + " " : ""}– ${endD.getDate()} ${endD.toLocaleDateString("es-PE", { month: "short", year: "numeric" })}`.toLowerCase();
+      body = `<div class="cal-week">${[0, 1, 2, 3, 4, 5, 6].map(i => { const t = addDays(from, i), l = map.get(t) || []; return `<div class="cal-col ${t === today ? "today" : ""}"><div class="cal-dh">${CAL_WD[i]}<b>${new Date(t).getDate()}</b></div>${l.map(calChip).join("") || `<span class="cal-empty">Libre</span>`}</div>`; }).join("")}</div>`;
+    } else if (st.mode === "year") {
+      const y = at.getFullYear(), map = calEntries(m, st.all, new Date(y, 0, 1).getTime(), new Date(y + 1, 0, 1).getTime());
+      title = String(y);
+      body = `<div class="cal-year">${Array.from({ length: 12 }, (_, mo) => {
+        const first = new Date(y, mo, 1).getTime(), start = mondayOf(first), days = new Date(y, mo + 1, 0).getDate(); let n = 0, cells = "";
+        for (let t = start; t < addDays(first, days); t = addDays(t, 1)) {
+          if (t < first) { cells += "<span></span>"; continue; }
+          const c = (map.get(t) || []).length; n += c;
+          cells += `<span class="cal-d ${c ? `l${Math.min(3, c)}` : ""} ${t === today ? "today" : ""}" data-cal="day" data-day="${t}" title="${c ? `${c} programado(s)` : ""}">${new Date(t).getDate()}</span>`;
+        }
+        return `<div class="cal-mini"><h4 data-cal="month" data-day="${first}">${escapeHtml(new Date(first).toLocaleDateString("es-PE", { month: "long" }))}<span>${n ? `${n} programado(s)` : ""}</span></h4><div class="cal-mg">${CAL_WD.map(w => `<span class="cal-wd">${w[0]}</span>`).join("")}${cells}</div></div>`;
+      }).join("")}</div>`;
+    } else {
+      const first = new Date(at.getFullYear(), at.getMonth(), 1).getTime(), start = mondayOf(first), days = new Date(at.getFullYear(), at.getMonth() + 1, 0).getDate();
+      const weeks = Math.ceil((Math.round((first - start) / 864e5) + days) / 7), to = addDays(start, weeks * 7), map = calEntries(m, st.all, start, to);
+      title = new Date(first).toLocaleDateString("es-PE", { month: "long", year: "numeric" });
+      let cells = CAL_WD.map(w => `<div class="cal-wd">${w}</div>`).join("");
+      for (let t = start; t < to; t = addDays(t, 1)) {
+        const l = map.get(t) || [], out = new Date(t).getMonth() !== at.getMonth();
+        cells += `<div class="cal-cell ${out ? "out" : ""} ${t === today ? "today" : ""}" data-cal="day" data-day="${t}"><span class="cal-n">${new Date(t).getDate()}</span>${l.slice(0, 3).map(calChip).join("")}${l.length > 3 ? `<span class="cal-more">+${l.length - 3} más</span>` : ""}${l.length ? `<span class="cal-dots">${l.slice(0, 6).map(e => `<i style="--mc:${escapeAttr(e.m.color || "")}"></i>`).join("")}</span>` : ""}</div>`;
+      }
+      body = `<div class="cal-month">${cells}</div>`;
+    }
+    const others = enabledModules().some(x => x.id !== m.id && x.id !== "vault" && calFields(x).length);
+    return `<div class="cal-bar">
+        <div class="segmented" role="group" aria-label="Periodo">${[["week", "Semana"], ["month", "Mes"], ["year", "Año"]].map(([k, l]) => `<button type="button" class="chip ${st.mode === k ? "active" : ""}" data-cal="mode" data-val="${k}">${l}</button>`).join("")}</div>
+        <div class="month-nav">${navBtn(-1, -90, "Anterior")}<b>${escapeHtml(title)}</b>${navBtn(1, 90, "Siguiente")}</div>
+        <button type="button" class="btn btn-glass btn-sm" data-cal="today">Hoy</button>
+        ${others ? `<label class="check"><input type="checkbox" data-cal-all ${st.all ? "checked" : ""} /> Ver también lo de otros módulos</label>` : ""}
+      </div>${body}`;
+  }
+  document.addEventListener("click", e => {
+    const el = e.target.closest("[data-cal]"); if (!el || e.target.closest("[data-act]")) return;
+    const st = calState(), k = el.dataset.cal, at = new Date(st.at);
+    if (k === "mode") { st.mode = el.dataset.val; prefs.calMode = st.mode; savePrefs(); }
+    else if (k === "today") st.at = dayStart(new Date());
+    else if (k === "nav") { const v = Number(el.dataset.val); st.at = st.mode === "week" ? addDays(st.at, 7 * v) : st.mode === "year" ? new Date(at.getFullYear() + v, 0, 1).getTime() : new Date(at.getFullYear(), at.getMonth() + v, 1).getTime(); }
+    else if (k === "day") { st.at = Number(el.dataset.day); st.mode = "week"; }
+    else if (k === "month") { st.at = Number(el.dataset.day); st.mode = "month"; }
+    else return;
+    render();
+  });
+  document.addEventListener("change", e => {
+    if (e.target.matches("[data-cal-all]")) { const st = calState(); st.all = e.target.checked; prefs.calAll = st.all; savePrefs(); render(); }
+  });
+
+  // ---------- Teléfono: llamar y WhatsApp · Correo: escribir ----------
+  function contactActs(f, v) {
+    if (!v) return "";
+    if (f.type === "phone") {
+      let n = String(v).replace(/[^\d+]/g, ""); const plus = n.startsWith("+"); n = n.replace(/\D/g, "");
+      if (n.length < 6) return "";
+      const intl = plus ? n : n.length === 9 && n[0] === "9" ? `51${n}` : n; // celular peruano sin código → +51
+      return `<a class="v-btn" href="tel:${escapeAttr((plus || intl !== n ? "+" : "") + intl)}" title="Llamar" aria-label="Llamar"><svg><use href="#i-phone"/></svg></a>${intl.length >= 10 ? `<a class="v-btn" href="https://wa.me/${escapeAttr(intl)}" target="_blank" rel="noopener noreferrer" title="WhatsApp" aria-label="WhatsApp"><svg><use href="#i-chat"/></svg></a>` : ""}`;
+    }
+    if (f.type === "email" && /^[^\s@<>"]+@[^\s@<>"]+\.[a-z]{2,}$/i.test(String(v))) return `<a class="v-btn" href="mailto:${escapeAttr(String(v))}" title="Escribir correo" aria-label="Escribir correo"><svg><use href="#i-send"/></svg></a>`;
+    return "";
+  }
+
+  // ---------- Formulario: "termina al día siguiente" y "repetir" ----------
+  const toLocalDT = d => `${todayISOFrom(d)}T${pad(d.getHours())}:${pad(d.getMinutes())}`;
+  function plusOneDay(v) { const d = parseDateVal("datetime", v); if (!d) return ""; d.setDate(d.getDate() + 1); return toLocalDT(d); }
+  function formExtras(m, it, ro) {
+    if (ro) return;
+    const ini = $("f_inicio"), fin = $("f_fin");
+    if (ini && fin && ini.type === "datetime-local" && fin.type === "datetime-local") {
+      const on = !!(ini.value && fin.value && plusOneDay(ini.value) === fin.value);
+      fin.insertAdjacentHTML("afterend", `<label class="fin24"><input type="checkbox" data-fin24 ${on ? "checked" : ""} /> Termina al día siguiente, a la misma hora</label>`);
+      if (on) fin.readOnly = true;
+    }
+    if (calFields(m).length && m.id !== "suscripciones") {
+      const err = $("itemErr"); if (!err) return;
+      err.insertAdjacentHTML("beforebegin", `<div class="field span2"><label for="f___rep">${it ? "Crear copias hacia adelante" : "Repetir"}</label>
+        <div class="rep-row"><select name="__rep" id="f___rep"><option value="">No repetir</option><option value="m">Cada mes</option><option value="w">Cada semana</option><option value="y">Cada año</option></select><span>en total</span><input type="number" name="__repn" min="2" max="60" value="6" inputmode="numeric" /><span>veces (incluye este)</span></div>
+        <div class="rep-chips" hidden>${[3, 6, 12, 24].map(n => `<button type="button" class="chip" data-repn="${n}">${n}</button>`).join("")}</div>
+        <span class="hint-text">Ejemplo: recibo de luz con vencimiento el 15 → “Cada mes”, 6 veces = de este mes hasta dentro de 5 meses. Las copias salen sin marcar como pagadas.</span></div>`);
+    }
+  }
+  document.addEventListener("change", e => {
+    const t = e.target;
+    if (t.matches("[data-fin24]")) { const ini = $("f_inicio"), fin = $("f_fin"); if (!ini || !fin) return; if (t.checked) { if (!ini.value) { t.checked = false; showToast("Primero elige el inicio."); return; } fin.value = plusOneDay(ini.value); fin.readOnly = true; } else fin.readOnly = false; }
+    if (t.id === "f_inicio") { const c = document.querySelector("[data-fin24]"); if (c && c.checked) $("f_fin").value = plusOneDay(t.value); }
+    if (t.id === "f___rep") { const ch = document.querySelector(".rep-chips"); if (ch) ch.hidden = !t.value; }
+  });
+  document.addEventListener("input", e => { if (e.target.id === "f_inicio") { const c = document.querySelector("[data-fin24]"); if (c && c.checked) $("f_fin").value = plusOneDay(e.target.value); } });
+  document.addEventListener("click", e => { const b = e.target.closest("[data-repn]"); if (!b) return; const i = document.querySelector('[name="__repn"]'); if (i) i.value = b.dataset.repn; });
+  function shiftDateVal(type, v, unit, k) {
+    const mt = /^(\d{4})-(\d{2})-(\d{2})(T\d{2}:\d{2})?/.exec(String(v || "")); if (!mt) return v;
+    let y = +mt[1], mo = +mt[2] - 1, d = +mt[3];
+    if (unit === "w") { const x = new Date(y, mo, d + 7 * k); y = x.getFullYear(); mo = x.getMonth(); d = x.getDate(); }
+    else { if (unit === "m") mo += k; else y += k; const ny = y + Math.floor(mo / 12); mo = ((mo % 12) + 12) % 12; y = ny; d = Math.min(d, new Date(y, mo + 1, 0).getDate()); }
+    return `${y}-${pad(mo + 1)}-${pad(d)}${mt[4] && type === "datetime" ? mt[4] : ""}`;
+  }
+  async function makeRepeats(m, data, unit, n) {
+    const dateFs = m.fields.filter(f => f.type === "date" || f.type === "datetime"), fileKeys = new Set(m.fields.filter(f => f.type === "file").map(f => f.key));
+    let made = 0;
+    for (let k = 1; k < n; k++) {
+      const d = {};
+      Object.entries(data).forEach(([key, v]) => { if (!fileKeys.has(key) && !key.endsWith("__changed")) d[key] = clone(v); });
+      dateFs.forEach(f => { if (d[f.key]) d[f.key] = shiftDateVal(f.type, d[f.key], unit, k); });
+      m.fields.forEach(f => { // las copias salen pendientes (sin "pagado"/"hecho")
+        if (f.type === "checkbox" && /hech|list|complet|pagad|resuel/i.test(f.key + f.label)) delete d[f.key];
+        if (f.type === "select" && DONE_VALUES.includes(d[f.key])) delete d[f.key];
+      });
+      if (await saveItem(m.id, null, d)) made++; else break;
+    }
+    queueAgenda();
+    return made;
+  }
 
   // =========================================================================
   // MDZ_V93 · RESUMEN SEMANAL POR TELEGRAM
