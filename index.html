@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, minimum-scale=1, viewport-fit=cover" />
   <meta name="theme-color" content="#0a0f5c" />
   <meta name="referrer" content="no-referrer" />
-  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-yrawPpefe6q8oH6wezARyPrGqY63veW14RiU1djxQJA=' https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline'; font-src data:; img-src 'self' data: blob:; connect-src 'self' blob: https://api.pwnedpasswords.com https://fsiqjdstgqkcsofxwrxu.supabase.co wss://fsiqjdstgqkcsofxwrxu.supabase.co; base-uri 'none'; form-action 'none'; object-src 'none'; manifest-src 'self'; worker-src 'none'; frame-src 'none'" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-U3VOLHrzQLUnb4kYGQT2ag7u/oY6k/l35Pn1Yy2rHYg=' https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline'; font-src data:; img-src 'self' data: blob:; connect-src 'self' blob: https://api.pwnedpasswords.com https://fsiqjdstgqkcsofxwrxu.supabase.co wss://fsiqjdstgqkcsofxwrxu.supabase.co; base-uri 'none'; form-action 'none'; object-src 'none'; manifest-src 'self'; worker-src 'none'; frame-src 'none'" />
   <title>MDZ™ Sanctuary | KROKY</title>
   <link rel="icon" type="image/png" sizes="64x64" href="favicon.png?v=2" />
   <link rel="apple-touch-icon" href="icon-180.png" />
@@ -1421,7 +1421,7 @@ html.mdz-framed body{display:none!important}</style>
   </defs>
 </svg>
 
-<div class="big-type" id="bigType" aria-hidden="true"><span class="bt-kicker"><svg class="mz-mark mz-kick" viewBox="0 0 64 64" aria-hidden="true"><use href="#i-mdz"/></svg>MDZ™ · Bóveda personal</span><b class="l1">Sanctuary</b><span class="bt-sub">Tu bóveda personal. Todo se cifra en tu dispositivo antes de salir.</span><span class="bt-ver"><i></i>MDZ™ v9.7 · liquid glass</span></div>
+<div class="big-type" id="bigType" aria-hidden="true"><span class="bt-kicker"><svg class="mz-mark mz-kick" viewBox="0 0 64 64" aria-hidden="true"><use href="#i-mdz"/></svg>MDZ™ · Bóveda personal</span><b class="l1">Sanctuary</b><span class="bt-sub">Tu bóveda personal. Todo se cifra en tu dispositivo antes de salir.</span><span class="bt-ver"><i></i>MDZ™ v9.7.1 · liquid glass</span></div>
 <img class="creature-poster" id="creaturePoster" alt="" aria-hidden="true" />
 <canvas id="spiderCanvas" aria-hidden="true"></canvas>
 <div class="spider-veil" aria-hidden="true"></div>
@@ -1482,7 +1482,7 @@ html.mdz-framed body{display:none!important}</style>
       <div id="totpErrorMsg" class="error-msg" role="alert"></div>
       <button type="submit" class="btn btn-solid btn-login" id="btnLogin">Entrar <span aria-hidden="true">→</span></button>
     </form>
-    <div class="login-foot"><span>Cifrado AES-256 en tu dispositivo</span><span>2FA · v9.7</span></div>
+    <div class="login-foot"><span>Cifrado AES-256 en tu dispositivo</span><span>2FA · v9.7.1</span></div>
   </div>
 </div>
 <div class="beast-ctl" id="beastCtl" role="group" aria-label="Criatura del login">
@@ -1493,7 +1493,7 @@ html.mdz-framed body{display:none!important}</style>
   <button type="button" data-beast="auto" id="beastAuto" aria-label="Fijar esta criatura">❚❚</button>
   <button type="button" id="beastLite" class="beast-lite" aria-pressed="false" aria-label="Modo ligero" title="Activar modo ligero">⚡</button>
 </div>
-<div class="corner-tag ct-l" aria-hidden="true">MDZ™ // LIMA</div><div class="corner-tag ct-r" aria-hidden="true">v9.7 · AES-256</div>
+<div class="corner-tag ct-l" aria-hidden="true">MDZ™ // LIMA</div><div class="corner-tag ct-r" aria-hidden="true">v9.7.1 · AES-256</div>
 
 <div id="modal" class="modal-backdrop" role="dialog" aria-modal="true"><div class="modal-card lg" id="modalCard"></div></div>
 <div id="toast" class="toast lg" role="status"></div>
@@ -2843,6 +2843,7 @@ html.mdz-framed body{display:none!important}</style>
     subscribeRealtime();
     render();
     if (metodo === "passkey") logAccess(S.session, "passkey");
+    setTimeout(() => { try { if (prefs.seen97) return; prefs.seen97 = 1; savePrefs(); if (["recibos", "directorio"].some(id => modById(id) && modById(id).enabled !== false)) showToast("Nuevo en tu menú, debajo de Eventos: Recibos y Directorio.", 6500); } catch {} }, 2800);
     showToast(S.role === "dev" ? `Bienvenida, ${S.username}. Todo descifrado en tu dispositivo.` : `Hola, ${S.username}. Acceso de solo lectura.`);
   }
 
@@ -3962,13 +3963,18 @@ html.mdz-framed body{display:none!important}</style>
     const list = Array.isArray(saved) && saved.length ? clone(saved) : clone(DEFAULT_MODULES);
     DEFAULT_MODULES.forEach(def => {
       const m = list.find(x => x.id === def.id);
-      if (!m) { list.push(clone(def)); return; }
+      if (!m) { list.push(clone(def)); S.newMods = [...new Set([...(S.newMods || []), def.name])]; return; }
       m.builtin = true;
       def.fields.forEach(df => { if (!m.fields.some(f => f.key === df.key)) m.fields.push(clone(df)); }); // campo nuevo de una versión posterior
     });
     list.forEach(m => { if (!m.fields.some(f => f.title)) { const f = m.fields.find(x => !x.hidden) || m.fields[0]; if (f) f.title = true; } });
     const fin = list.find(x => x.id === "finanzas"), tipoF = fin && fin.fields.find(f => f.key === "tipo");
     if (tipoF && Array.isArray(tipoF.options) && !tipoF.options.includes("Transferencia")) tipoF.options.push("Transferencia");
+    ["recibos", "directorio"].forEach((id, k) => { // MDZ_V971: ubicarlos debajo de Eventos una sola vez
+      const i = list.findIndex(x => x.id === id); if (i < 0 || list[i].v97pos) return;
+      const [mm] = list.splice(i, 1); mm.v97pos = true;
+      const a = list.findIndex(x => x.id === (k ? "recibos" : "agenda")); list.splice(a >= 0 ? a + 1 : list.length, 0, mm);
+    });
     return list.filter(m => !(S.removedMods && S.removedMods.has(m.id)));
   }
   const modById = id => S.modules.find(m => m.id === id);
