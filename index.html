@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, minimum-scale=1, viewport-fit=cover" />
   <meta name="theme-color" content="#0a0f5c" />
   <meta name="referrer" content="no-referrer" />
-  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-HVeVTLjVheHL0LXYefBhOEVfqJo8IyLaDSwUTkbVBdo=' https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline'; font-src data:; img-src 'self' data: blob:; connect-src 'self' blob: https://api.pwnedpasswords.com https://fsiqjdstgqkcsofxwrxu.supabase.co wss://fsiqjdstgqkcsofxwrxu.supabase.co; base-uri 'none'; form-action 'none'; object-src 'none'; manifest-src 'self'; worker-src 'none'; frame-src 'none'" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-dpb9wqa20+Oy0ggkWfOm7lwht+erOKaKgFWI4lTG/yU=' https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline'; font-src data:; img-src 'self' data: blob:; connect-src 'self' blob: https://api.pwnedpasswords.com https://fsiqjdstgqkcsofxwrxu.supabase.co wss://fsiqjdstgqkcsofxwrxu.supabase.co; base-uri 'none'; form-action 'none'; object-src 'none'; manifest-src 'self'; worker-src 'none'; frame-src 'none'" />
   <title>MDZ™ Sanctuary | KROKY</title>
   <link rel="icon" type="image/png" sizes="64x64" href="favicon.png?v=2" />
   <link rel="apple-touch-icon" href="icon-180.png" />
@@ -1690,6 +1690,60 @@ html.mdz-framed body{display:none!important}</style>
     html.th-mint body.in-app .topbar input { background: transparent !important; backdrop-filter: none !important; }
     html.th-mint body.in-app .v-row { background: rgba(255, 255, 255, .5) !important; border: 1px solid rgba(255, 255, 255, .7) !important; }
     body.lite.in-app .panel, body.lite.in-app .card.lg, body.lite.in-app .kpi, body.lite.in-app .topbar, body.lite.in-app .dock { backdrop-filter: none !important; -webkit-backdrop-filter: none !important; }
+
+    /* ===================== MDZ_V103 · LOGIN SIMPLE ===================== */
+    body:not(.in-app) { background: #0a1220 !important; }
+    body:not(.in-app) #mdzAscii, body:not(.in-app) #mdzAsciiGlow, body:not(.in-app) .ax-crt, body:not(.in-app) .ax-ico, body:not(.in-app) .ax-top, body:not(.in-app) .ax-c:not(.ax-bl),
+    body:not(.in-app) .big-type, body:not(.in-app) .creature-poster, body:not(.in-app) #spiderCanvas, body:not(.in-app) .spider-veil, body:not(.in-app) .v9-sky,
+    body:not(.in-app) .login-title, body:not(.in-app) .login-meta, body:not(.in-app) .beast-ctl, body:not(.in-app) .corner-tag, #totpModal .gx-noise, #totpModal .term-id { display: none !important; }
+    .ls-brand { display: none; }
+    body:not(.in-app) .ax-deco { display: block !important; position: fixed !important; inset: auto 0 0 0 !important; height: auto !important; z-index: 30 !important; pointer-events: none; background: none !important; }
+    body:not(.in-app) .ax-bl { display: block !important; position: static !important; width: auto !important; max-width: none !important; transform: none !important; text-align: center; padding: 0 16px 14px; color: rgba(170, 195, 220, .45) !important; text-shadow: none !important; font: 500 10px/1.4 Sora, system-ui, sans-serif !important; letter-spacing: .06em !important; }
+    html body #totpModal#totpModal#totpModal#totpModal {
+      position: fixed !important; inset: 0 !important; display: flex !important; align-items: center !important; justify-content: center !important; padding: 24px 16px 48px !important; overflow-y: auto !important;
+      background:
+        radial-gradient(42vw 38vw at 18% 18%, rgba(61, 220, 151, .16), transparent 70%),
+        radial-gradient(46vw 40vw at 85% 88%, rgba(56, 140, 255, .16), transparent 70%),
+        linear-gradient(160deg, #0d1a2d 0%, #0a1220 55%, #070d18 100%) !important; }
+    html body #totpModal#totpModal#totpModal#totpModal #loginModalCard {
+      position: relative !important; width: min(400px, 100%) !important; max-width: none !important; margin: auto !important; align-self: center !important; justify-self: center !important; place-self: center !important;
+      padding: 30px 28px 20px !important; border-radius: 24px !important; color: #e6eef8 !important; clip-path: none !important;
+      background: linear-gradient(165deg, rgba(30, 44, 66, .82), rgba(17, 27, 44, .86)) !important; border: 1px solid rgba(255, 255, 255, .08) !important;
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, .07), 0 30px 70px rgba(0, 0, 0, .45) !important; backdrop-filter: blur(18px) !important; -webkit-backdrop-filter: blur(18px) !important; }
+    html body #totpModal#totpModal#totpModal#totpModal #loginModalCard::before, html body #totpModal#totpModal#totpModal#totpModal #loginModalCard::after { display: none !important; }
+    html body #totpModal#totpModal#totpModal#totpModal #loginModalCard, html body #totpModal#totpModal#totpModal#totpModal #loginModalCard * { font-family: Sora, system-ui, -apple-system, "Segoe UI", sans-serif !important; text-shadow: none !important; letter-spacing: 0 !important; text-transform: none !important; }
+    html body #totpModal#totpModal#totpModal#totpModal .ls-brand { display: flex !important; flex-direction: column; align-items: center; gap: 12px; margin-bottom: 14px; }
+    html body #totpModal#totpModal#totpModal#totpModal #loginModalCard .ls-logo { width: 60px; height: 60px; border-radius: 18px; display: grid !important; place-items: center; border-radius: 18px !important; background: linear-gradient(150deg, rgba(61, 220, 151, .22), rgba(61, 220, 151, .06)) !important; border: 1px solid rgba(61, 220, 151, .35) !important; box-shadow: 0 10px 28px rgba(61, 220, 151, .18) !important; }
+    html body #totpModal#totpModal#totpModal#totpModal #loginModalCard .ls-logo svg { width: 32px; height: 32px; color: #3ddc97 !important; }
+    html body #totpModal#totpModal#totpModal#totpModal #loginModalCard .ls-brand b { font-size: 22px !important; font-weight: 700 !important; color: #f3f7fc !important; letter-spacing: -.02em !important; }
+    html body #totpModal#totpModal#totpModal#totpModal .ls-brand sup { font-size: .5em; vertical-align: super; color: #8da2bd !important; }
+    html body #totpModal#totpModal#totpModal#totpModal .login-head { text-align: center !important; margin-bottom: 18px !important; }
+    html body #totpModal#totpModal#totpModal#totpModal .term-row { justify-content: center !important; margin-bottom: 8px !important; }
+    html body #totpModal#totpModal#totpModal#totpModal .status-pill { background: rgba(61, 220, 151, .1) !important; border: 1px solid rgba(61, 220, 151, .3) !important; color: #7ee8b8 !important; border-radius: 999px !important; font-size: 11.5px !important; font-weight: 600 !important; padding: 4px 10px !important; }
+    html body #totpModal#totpModal#totpModal#totpModal .status-dot { background: #3ddc97 !important; box-shadow: 0 0 8px rgba(61, 220, 151, .8) !important; }
+    html body #totpModal#totpModal#totpModal#totpModal #loginSub { color: #a9b8cc !important; font-size: 14px !important; font-weight: 400 !important; margin: 0 !important; }
+    html body #totpModal#totpModal#totpModal#totpModal .field { margin-bottom: 14px !important; }
+    html body #totpModal#totpModal#totpModal#totpModal .field > label, html body #totpModal#totpModal#totpModal#totpModal .totp-top label { color: #c4d1e1 !important; font-size: 12.5px !important; font-weight: 600 !important; margin-bottom: 6px !important; }
+    html body #totpModal#totpModal#totpModal#totpModal #modalCountdown { color: #7ee8b8 !important; font-size: 12px !important; font-weight: 600 !important; }
+    html body #totpModal#totpModal#totpModal#totpModal input { background: rgba(8, 15, 28, .6) !important; border: 1px solid rgba(255, 255, 255, .1) !important; border-radius: 12px !important; color: #f0f5fb !important; caret-color: #3ddc97; min-height: 46px; }
+    html body #totpModal#totpModal#totpModal#totpModal input::placeholder { color: rgba(170, 190, 215, .4) !important; }
+    html body #totpModal#totpModal#totpModal#totpModal input:focus { border-color: rgba(61, 220, 151, .7) !important; box-shadow: 0 0 0 3px rgba(61, 220, 151, .15) !important; outline: none !important; }
+    html body #totpModal#totpModal#totpModal#totpModal svg { color: #8da2bd !important; }
+    html body #totpModal#totpModal#totpModal#totpModal .totp-box { background: none !important; border: 0 !important; padding: 0 !important; margin: 4px 0 6px !important; box-shadow: none !important; }
+    html body #totpModal#totpModal#totpModal#totpModal #loginModalCard .totp-input { font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace !important; letter-spacing: .5em !important; text-align: center !important; font-size: 22px !important; }
+    html body #totpModal#totpModal#totpModal#totpModal .timer-bar { background: rgba(255, 255, 255, .07) !important; border-radius: 99px !important; height: 3px !important; margin-top: 8px !important; }
+    html body #totpModal#totpModal#totpModal#totpModal .timer-fill { background: #3ddc97 !important; box-shadow: none !important; border-radius: 99px !important; }
+    html body #totpModal#totpModal#totpModal#totpModal .error-msg { color: #ff8a7a !important; font-size: 12.5px !important; }
+    html body #totpModal#totpModal#totpModal#totpModal .btn-login, html body #totpModal#totpModal#totpModal#totpModal .btn-solid { width: 100%; min-height: 48px; background: #3ddc97 !important; color: #06281a !important; border: 0 !important; border-radius: 14px !important; font-size: 15px !important; font-weight: 700 !important; letter-spacing: 0 !important; box-shadow: 0 10px 26px rgba(61, 220, 151, .28) !important; transition: transform .15s, background .15s; }
+    html body #totpModal#totpModal#totpModal#totpModal .btn-login:hover, html body #totpModal#totpModal#totpModal#totpModal .btn-solid:hover { background: #55e6a8 !important; transform: translateY(-1px); }
+    html body #totpModal#totpModal#totpModal#totpModal .btn-glass { background: rgba(255, 255, 255, .06) !important; border: 1px solid rgba(255, 255, 255, .12) !important; color: #dbe5f1 !important; border-radius: 12px !important; }
+    html body #totpModal#totpModal#totpModal#totpModal .warn-box { background: rgba(8, 15, 28, .55) !important; border: 1px solid rgba(255, 255, 255, .1) !important; color: #c4d1e1 !important; border-radius: 12px !important; }
+    html body #totpModal#totpModal#totpModal#totpModal .login-foot { display: flex !important; justify-content: space-between !important; gap: 8px; margin-top: 16px !important; padding-top: 12px !important; border-top: 1px solid rgba(255, 255, 255, .07) !important; }
+    html body #totpModal#totpModal#totpModal#totpModal .login-foot, html body #totpModal#totpModal#totpModal#totpModal .login-foot * { color: #6f839d !important; font-size: 11px !important; }
+    @media (max-width: 820px) {
+      html body #totpModal#totpModal#totpModal#totpModal { align-items: center !important; justify-content: center !important; padding: 20px 14px 52px !important; }
+      html body #totpModal#totpModal#totpModal#totpModal #loginModalCard { padding: 26px 20px 18px !important; border-radius: 22px !important; }
+    }
   </style>
 </head>
 <body class="locked-screen">
@@ -1751,7 +1805,7 @@ html.mdz-framed body{display:none!important}</style>
   <span class="ax-c ax-tl">SEC-01 // MDZ™</span><span class="ax-c ax-tr">LIMA · PE</span>
   <span class="ax-c ax-bl" id="axCredit">ÍCONO 3D DEL ASISTENTE: “TINY SPY” · DASHA KLYUSOVA · CC BY 4.0</span><span class="ax-c ax-br" id="axClock">00:00:00</span>
 </div>
-<div class="big-type" id="bigType" aria-hidden="true"><span class="bt-kicker"><svg class="mz-mark mz-kick" viewBox="0 0 64 64" aria-hidden="true"><use href="#i-mdz"/></svg>MDZ™ · Bóveda personal</span><b class="ax-num">01</b><b class="l1">Sanctuary</b><span class="bt-sub">Tu bóveda personal. Todo se cifra en tu dispositivo antes de salir.</span><span class="bt-ver"><i></i>MDZ™ v10.2 · CRT</span></div>
+<div class="big-type" id="bigType" aria-hidden="true"><span class="bt-kicker"><svg class="mz-mark mz-kick" viewBox="0 0 64 64" aria-hidden="true"><use href="#i-mdz"/></svg>MDZ™ · Bóveda personal</span><b class="ax-num">01</b><b class="l1">Sanctuary</b><span class="bt-sub">Tu bóveda personal. Todo se cifra en tu dispositivo antes de salir.</span><span class="bt-ver"><i></i>MDZ™ v10.3</span></div>
 <img class="creature-poster" id="creaturePoster" alt="" aria-hidden="true" />
 <canvas id="spiderCanvas" aria-hidden="true"></canvas>
 <div class="spider-veil" aria-hidden="true"></div>
@@ -1782,6 +1836,7 @@ html.mdz-framed body{display:none!important}</style>
   <div class="login-title" aria-hidden="false"><span class="lt-kicker"><span class="px-mark"><svg viewBox="0 0 11 11" shape-rendering="crispEdges"><path fill="currentColor" d="M0 0h1v1h-1zM3 0h1v1h-1zM7 0h1v1h-1zM10 0h1v1h-1zM1 1h1v1h-1zM4 1h1v1h-1zM6 1h1v1h-1zM9 1h1v1h-1zM2 2h1v1h-1zM5 2h1v1h-1zM8 2h1v1h-1zM0 3h1v1h-1zM1 3h1v1h-1zM3 3h1v1h-1zM4 3h1v1h-1zM5 3h1v1h-1zM6 3h1v1h-1zM7 3h1v1h-1zM9 3h1v1h-1zM10 3h1v1h-1zM2 4h1v1h-1zM3 4h1v1h-1zM4 4h1v1h-1zM5 4h1v1h-1zM6 4h1v1h-1zM7 4h1v1h-1zM8 4h1v1h-1zM0 5h1v1h-1zM1 5h1v1h-1zM3 5h1v1h-1zM4 5h1v1h-1zM5 5h1v1h-1zM6 5h1v1h-1zM7 5h1v1h-1zM9 5h1v1h-1zM10 5h1v1h-1zM2 6h1v1h-1zM4 6h1v1h-1zM5 6h1v1h-1zM6 6h1v1h-1zM8 6h1v1h-1zM1 7h1v1h-1zM3 7h1v1h-1zM4 7h1v1h-1zM6 7h1v1h-1zM7 7h1v1h-1zM9 7h1v1h-1zM0 8h1v1h-1zM3 8h1v1h-1zM4 8h1v1h-1zM6 8h1v1h-1zM7 8h1v1h-1zM10 8h1v1h-1zM3 9h1v1h-1zM4 9h1v1h-1zM5 9h1v1h-1zM6 9h1v1h-1zM7 9h1v1h-1zM4 10h1v1h-1zM5 10h1v1h-1zM6 10h1v1h-1z"/><path fill="var(--brand,#ff4f12)" d="M4 2h1v1h-1zM6 2h1v1h-1zM5 7h1v1h-1zM5 8h1v1h-1z"/></svg></span>MDZ™ · KROKY</span><h1 aria-label="Sanctuary"><span class="l1">SANC</span><span class="l2">TUA<em>RY</em></span></h1></div>
   <div class="login-meta"><span aria-hidden="true">MDZ™ · KROKY<br>LIMA, PE · AES-256<br>BÓVEDA PERSONAL CIFRADA<br></span></div>
   <div id="loginModalCard" class="lg">
+    <div class="ls-brand" aria-hidden="true"><span class="ls-logo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 4.5 6v5.5c0 4.6 3.1 8.1 7.5 9.5 4.4-1.4 7.5-4.9 7.5-9.5V6z"/><rect x="9" y="10.5" width="6" height="5" rx="1.2"/><path d="M10.2 10.5V9a1.8 1.8 0 0 1 3.6 0v1.5"/></svg></span><b>MDZ<sup>™</sup> Sanctuary</b></div>
     <div class="login-head">
       <div class="term-row"><span class="status-pill"><span class="status-dot"></span><span id="loginCloudText">Bóveda sellada</span></span><span class="term-id">ACCESO // 01</span></div>
       <p id="loginSub">Bienvenida. Identifícate para entrar.</p>
@@ -1812,7 +1867,7 @@ html.mdz-framed body{display:none!important}</style>
       <div id="totpErrorMsg" class="error-msg" role="alert"></div>
       <button type="submit" class="btn btn-solid btn-login" id="btnLogin">Entrar <span aria-hidden="true">→</span></button>
     </form>
-    <div class="login-foot"><span>Cifrado AES-256 en tu dispositivo</span><span>2FA · v10.2</span></div>
+    <div class="login-foot"><span>Cifrado AES-256 en tu dispositivo</span><span>2FA · v10.3</span></div>
   </div>
 </div>
 <div class="beast-ctl" id="beastCtl" role="group" aria-label="Criatura del login">
@@ -1823,7 +1878,7 @@ html.mdz-framed body{display:none!important}</style>
   <button type="button" data-beast="auto" id="beastAuto" aria-label="Fijar esta criatura">❚❚</button>
   <button type="button" id="beastLite" class="beast-lite" aria-pressed="false" aria-label="Modo ligero" title="Activar modo ligero">⚡</button>
 </div>
-<div class="corner-tag ct-l" aria-hidden="true">MDZ™ // LIMA</div><div class="corner-tag ct-r" aria-hidden="true">v10.2 · AES-256</div>
+<div class="corner-tag ct-l" aria-hidden="true">MDZ™ // LIMA</div><div class="corner-tag ct-r" aria-hidden="true">v10.3 · AES-256</div>
 
 <div id="modal" class="modal-backdrop" role="dialog" aria-modal="true"><div class="modal-card lg" id="modalCard"></div></div>
 <div id="toast" class="toast lg" role="status"></div>
@@ -6202,6 +6257,7 @@ html.mdz-framed body{display:none!important}</style>
 
   // ---- LOGIN CRT: pantalla llena de caracteres naranjas con la cara de MDZ
   (function () {
+    return; // MDZ_V103: login simple, sin pantalla CRT
     const cv = $("mdzAscii"); if (!cv) return;
     const ctx = cv.getContext("2d"), still = matchMedia("(prefers-reduced-motion: reduce)");
     const lite = () => document.body.classList.contains("lite") || still.matches;
