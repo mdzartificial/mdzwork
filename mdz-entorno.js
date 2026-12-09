@@ -47,7 +47,9 @@
   function alto() {
     var fijo = Number(root.dataset.hkAlto); if (fijo > 0) return fijo;
     var enApp = body.classList.contains("in-app");
-    if (!enApp) return Math.max(320, sondaS.offsetHeight || innerHeight); // login: siempre la altura real, sin caché
+    // login, iPad y computadora: la altura visible real de la ventana (en Safari en ventana del iPad 100lvh es más alto que lo visible)
+    if (!enApp || ancho() >= 600) return Math.max(320, sondaS.offsetHeight || innerHeight);
+    // teléfono: 100lvh, estable aunque Safari esconda su barra al desplazarse
     if (!altoFijo || ancho() !== anchoFijo || enApp !== enAppFijo || Math.max(320, sonda.offsetHeight || innerHeight) !== altoFijo) { anchoFijo = ancho(); enAppFijo = enApp; altoFijo = Math.max(320, sonda.offsetHeight || innerHeight); }
     return altoFijo;
   }
