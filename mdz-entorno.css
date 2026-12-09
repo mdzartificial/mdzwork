@@ -26,7 +26,7 @@ html[data-hk="noche"]   { --hk-neon: #5eff88; --hk-t1: #183033; --hk-t2: #12262a
 html[data-hk] { --g-a: .66; --g-b: .40; --g-blur: 18px; --g-sat: 1.5; --g-rim: rgba(255, 255, 255, .78); --veil: .5; }
 html.hk-glass[data-hk] { --g-a: .30; --g-b: .06; --g-blur: 30px; --g-sat: 2; --g-rim: rgba(255, 255, 255, .95); --veil: .22; --hk-tint: 255, 255, 255; }
 html.hk-glass[data-hk="noche"] { --hk-tint: 12, 30, 33; }
-html[data-hk="noche"] { --g-a: .62; --g-b: .38; --g-rim: rgba(94, 255, 136, .22); }
+html[data-hk="noche"] { --g-a: .62; --g-b: .38; --g-rim: rgba(var(--hk-neon-rgb, 94, 255, 136), .22); }
 html.hk-glass[data-hk="noche"] { --g-a: .42; --g-b: .2; }
 
 html.th-mint[data-hk] { --m-neon: var(--hk-neon); --d-acc: var(--hk-neon); --m-dark: var(--hk-dark); --m-dark2: color-mix(in srgb, var(--hk-dark) 70%, #fff 6%);
@@ -80,7 +80,7 @@ body.in-app .shell:has(.hk-home) .main { padding: 0 !important; margin: 0 !impor
   box-shadow: inset 0 1px 0 rgba(255, 255, 255, .7), inset 0 -1px 0 rgba(255, 255, 255, .18), 0 18px 40px rgba(0, 20, 10, .10) !important;
   color: var(--hk-ink) !important;
 }
-html[data-hk="noche"] .hk-card, html.th-mint[data-hk="noche"] body.in-app :is(.panel, section.panel.lg, .mod-head, .acc-card, .card.lg, .fin-stats > *, .kpi, .kpis .kpi, .v-row) { box-shadow: inset 0 1px 0 rgba(94, 255, 136, .14), 0 18px 40px rgba(0, 0, 0, .35) !important; }
+html[data-hk="noche"] .hk-card, html.th-mint[data-hk="noche"] body.in-app :is(.panel, section.panel.lg, .mod-head, .acc-card, .card.lg, .fin-stats > *, .kpi, .kpis .kpi, .v-row) { box-shadow: inset 0 1px 0 rgba(var(--hk-neon-rgb, 94, 255, 136), .14), 0 18px 40px rgba(0, 0, 0, .35) !important; }
 .hk-home .hk-card { position: relative; z-index: 3; border-radius: 15px !important; min-width: 0; min-height: 0; overflow: hidden; margin: 0 !important; box-shadow: 0 0 0 1px var(--hk-line), inset 0 1px 0 rgba(255, 255, 255, .7), 0 18px 40px rgba(0, 20, 10, .10) !important; }
 /* brillo de vidrio líquido */
 html.hk-glass .hk-card::after, html.hk-glass[data-hk] body.in-app :is(.panel, .mod-head, .kpis .kpi)::after {
@@ -142,16 +142,16 @@ html.th-mint[data-hk] body.in-app :is(.hk-kpi, .kpis .kpi):hover { transform: tr
 .hk-home .hk-panel > :not(.panel-head) { flex: 1; min-height: 0; overflow: auto; scrollbar-width: thin; margin: 0 !important; }
 .hk-home .hk-panel .timeline { display: flex; flex-direction: column; gap: 8px; padding-right: 2px; }
 html.th-mint[data-hk] body.in-app .tl-row { background: rgba(255, 255, 255, .34) !important; border: 1px solid rgba(255, 255, 255, .6) !important; border-radius: 12px !important; box-shadow: none !important; backdrop-filter: none !important; padding: 8px 10px !important; }
-html[data-hk="noche"] body.in-app .tl-row { background: rgba(255, 255, 255, .05) !important; border-color: rgba(94, 255, 136, .12) !important; }
+html[data-hk="noche"] body.in-app .tl-row { background: rgba(255, 255, 255, .05) !important; border-color: rgba(var(--hk-neon-rgb, 94, 255, 136), .12) !important; }
 html.th-mint[data-hk] body.in-app .tl-row .tl-date { background: var(--hk-dark) !important; color: var(--hk-neon) !important; border-radius: 9px !important; }
 html.th-mint[data-hk] body.in-app .tl-row .tl-date b, html.th-mint[data-hk] body.in-app .tl-row .tl-date small { color: var(--hk-neon) !important; }
 html.th-mint[data-hk] body.in-app .tl-main strong { font-size: 13.5px !important; }
 html.th-mint[data-hk] body.in-app .v-btn { background: rgba(255, 255, 255, .5) !important; border: 1px solid rgba(255, 255, 255, .7) !important; color: var(--hk-ink) !important; box-shadow: none !important; }
-html[data-hk="noche"] body.in-app .v-btn { background: rgba(255, 255, 255, .06) !important; border-color: rgba(94, 255, 136, .16) !important; }
+html[data-hk="noche"] body.in-app .v-btn { background: rgba(255, 255, 255, .06) !important; border-color: rgba(var(--hk-neon-rgb, 94, 255, 136), .16) !important; }
 .hk-home .hk-quick .quick { display: flex !important; flex-wrap: wrap; gap: 6px; align-content: flex-start; }
 .hk-home .hk-quick .quick button { flex: none; padding: 6px 10px !important; border-radius: 99px !important; font-size: 12px !important; background: rgba(255, 255, 255, .45) !important; border: 1px solid rgba(255, 255, 255, .7) !important; color: var(--hk-ink) !important; box-shadow: none !important; display: inline-flex; gap: 6px; align-items: center; }
 .hk-home .hk-quick .quick button svg { width: 14px; height: 14px; }
-html[data-hk="noche"] .hk-home .hk-quick .quick button { background: rgba(255, 255, 255, .06) !important; border-color: rgba(94, 255, 136, .16) !important; }
+html[data-hk="noche"] .hk-home .hk-quick .quick button { background: rgba(255, 255, 255, .06) !important; border-color: rgba(var(--hk-neon-rgb, 94, 255, 136), .16) !important; }
 
 /* ---------- 5. MÓDULOS SOBRE LA MATRIZ ---------- */
 html.th-mint[data-hk] body.in-app .topbar { background: color-mix(in srgb, var(--hk-dark) 92%, transparent) !important; border: 0 !important; border-radius: 12px !important; backdrop-filter: blur(14px) !important; box-shadow: 0 14px 34px rgba(0, 0, 0, .22) !important; }
@@ -166,7 +166,7 @@ html.th-mint[data-hk] body.in-app :is(input, select, textarea):not([type="checkb
 html.th-mint[data-hk] body.in-app .topbar :is(input, select, textarea):not([type="checkbox"]):not([type="radio"]):not([type="range"]) { background: rgba(255, 255, 255, .08) !important; border: 1px solid rgba(255, 255, 255, .14) !important; color: #eafff1 !important; }
 html.th-mint[data-hk] body.in-app .topbar input::placeholder { color: rgba(234, 255, 241, .6) !important; }
 html.th-mint[data-hk] body.in-app .hk-search input { background: transparent !important; border: 0 !important; }
-html[data-hk="noche"] body.in-app :is(.btn-glass, .segmented, .seg-mini, input, select, textarea):not(.topbar input):not([data-hk-search]) { background: rgba(255, 255, 255, .06) !important; border-color: rgba(94, 255, 136, .16) !important; color: var(--hk-ink) !important; }
+html[data-hk="noche"] body.in-app :is(.btn-glass, .segmented, .seg-mini, input, select, textarea):not(.topbar input):not([data-hk-search]) { background: rgba(255, 255, 255, .06) !important; border-color: rgba(var(--hk-neon-rgb, 94, 255, 136), .16) !important; color: var(--hk-ink) !important; }
 html.th-mint[data-hk] body.in-app :is(.btn-acc, .btn-solid) { background: var(--hk-dark) !important; color: var(--hk-neon) !important; box-shadow: none !important; }
 html.th-mint[data-hk] body.in-app :is(.chip.active, .segmented .active, .seg-mini .active) { background: var(--hk-dark) !important; color: var(--hk-neon) !important; }
 html.th-mint[data-hk] body.in-app .mod-line { background: var(--hk-dark) !important; border-radius: 12px !important; }
@@ -394,7 +394,7 @@ html.th-mint[data-hk] body.in-app .hk-home .hk-kpi { justify-content: space-betw
 
 /* notas de tarjetas (eventos, etc.) legibles */
 html.th-mint[data-hk] body.in-app .v-notes { background: rgba(var(--hk-tint), .38) !important; border: 1px solid rgba(255, 255, 255, .55) !important; color: var(--hk-ink) !important; }
-html[data-hk="noche"] body.in-app .v-notes { background: rgba(255, 255, 255, .06) !important; border-color: rgba(94, 255, 136, .16) !important; }
+html[data-hk="noche"] body.in-app .v-notes { background: rgba(255, 255, 255, .06) !important; border-color: rgba(var(--hk-neon-rgb, 94, 255, 136), .16) !important; }
 /* ajustes v6 */
 html body .shell .hk-home .hk-seg span { display: block; height: 8px; align-self: center; min-width: 0; border-radius: 99px; background: color-mix(in srgb, var(--hk-neon) 55%, #0b3d22) !important; }
 html[data-hk="noche"] body .shell .hk-home .hk-seg span { background: var(--hk-neon) !important; }
@@ -431,7 +431,7 @@ html.th-mint[data-hk] body.in-app .hk-home .hk-card:not(.hk-greet) {
 html.th-mint[data-hk="noche"] body.in-app .hk-home .hk-card:not(.hk-greet) { background: repeating-linear-gradient(90deg, rgba(255, 255, 255, .04) 0 1px, transparent 1px 3px), rgba(6, 18, 23, .62) !important; box-shadow: 0 0 0 1px #000 !important; }
 /* Liquid glass: el mismo mosaico, pero esmerilado */
 html.hk-glass.th-mint[data-hk] body.in-app .hk-home .hk-card:not(.hk-greet) { background: linear-gradient(150deg, rgba(var(--hk-tint), .42), rgba(var(--hk-tint), .14)) !important; -webkit-backdrop-filter: blur(22px) saturate(1.6) !important; backdrop-filter: blur(22px) saturate(1.6) !important; box-shadow: 0 0 0 1px rgba(11, 25, 27, .55), inset 0 1px 0 rgba(255, 255, 255, .7) !important; }
-html.hk-glass[data-hk="noche"].th-mint body.in-app .hk-home .hk-card:not(.hk-greet) { box-shadow: 0 0 0 1px #000, inset 0 1px 0 rgba(94, 255, 136, .14) !important; }
+html.hk-glass[data-hk="noche"].th-mint body.in-app .hk-home .hk-card:not(.hk-greet) { box-shadow: 0 0 0 1px #000, inset 0 1px 0 rgba(var(--hk-neon-rgb, 94, 255, 136), .14) !important; }
 .hk-home .hk-card.hk-greet { border-radius: 10px !important; box-shadow: 0 0 0 1px rgba(11, 25, 27, .55) !important; }
 html.hk-glass .hk-home .hk-card { border-radius: 10px !important; }
 html.hk-glass .hk-card::after { display: none !important; }
@@ -527,11 +527,11 @@ html.th-mint[data-hk] body.in-app .r9-head { background: color-mix(in srgb, var(
 html body.in-app .r9-head b { font-family: "HKGrotesk", "Sora", sans-serif !important; font-weight: 400 !important; font-size: 20px !important; letter-spacing: 0 !important; color: #f2fff6 !important; }
 html body.in-app .r9-head small { font-family: "HKMono", ui-monospace, monospace !important; text-transform: uppercase !important; letter-spacing: .04em !important; font-size: 10.5px !important; color: color-mix(in srgb, var(--hk-neon) 80%, #fff) !important; opacity: 1 !important; }
 html.th-mint[data-hk] body.in-app .r9-bot { background: rgba(255, 255, 255, .78) !important; border: 0 !important; border-radius: 10px !important; box-shadow: 0 0 0 1px rgba(11, 25, 27, .35) !important; color: var(--hk-ink) !important; }
-html.th-mint[data-hk="noche"] body.in-app .r9-bot { background: rgba(255, 255, 255, .06) !important; box-shadow: 0 0 0 1px rgba(94, 255, 136, .18) !important; }
+html.th-mint[data-hk="noche"] body.in-app .r9-bot { background: rgba(255, 255, 255, .06) !important; box-shadow: 0 0 0 1px rgba(var(--hk-neon-rgb, 94, 255, 136), .18) !important; }
 html.th-mint[data-hk] body.in-app .r9-me { border-radius: 10px !important; background: var(--hk-dark2) !important; color: var(--hk-neon) !important; }
 html.th-mint[data-hk] body.in-app .r9-panel .r9-chip { border-radius: 8px !important; box-shadow: 0 0 0 1px rgba(11, 25, 27, .35) !important; border: 0 !important; }
 html.th-mint[data-hk] body.in-app .r9-ask input { border-radius: 10px !important; background: rgba(255, 255, 255, .8) !important; color: var(--hk-ink) !important; box-shadow: 0 0 0 1px rgba(11, 25, 27, .35) !important; border: 0 !important; }
-html.th-mint[data-hk="noche"] body.in-app .r9-ask input { background: rgba(255, 255, 255, .06) !important; box-shadow: 0 0 0 1px rgba(94, 255, 136, .2) !important; }
+html.th-mint[data-hk="noche"] body.in-app .r9-ask input { background: rgba(255, 255, 255, .06) !important; box-shadow: 0 0 0 1px rgba(var(--hk-neon-rgb, 94, 255, 136), .2) !important; }
 html.th-mint[data-hk] body.in-app .r9-ask .r9-send, html.th-mint[data-hk] body.in-app .r9-ask button[type="submit"] { border-radius: 10px !important; background: var(--hk-neon) !important; color: #04110a !important; box-shadow: 0 0 16px color-mix(in srgb, var(--hk-neon) 50%, transparent) !important; }
 @media (max-width: 820px) { html.th-mint[data-hk] body.in-app .r9-panel { bottom: calc(84px + env(safe-area-inset-bottom, 0px)) !important; top: 12px !important; height: auto !important; max-height: none !important; } }
 /* fortaleza de contraseñas y barras: solo verdes */
@@ -665,7 +665,7 @@ html body .shell .hk-veh .hk-tanque { border-radius: 50% !important; }
 /* enlaces de "Consultas rápidas" legibles */
 html.th-mint[data-hk] body.in-app .links a { background: rgba(255, 255, 255, .7) !important; color: var(--hk-ink) !important; border: 0 !important; border-radius: 8px !important; box-shadow: 0 0 0 1px rgba(11, 25, 27, .35) !important; padding: 7px 12px !important; }
 html.th-mint[data-hk] body.in-app .links a:hover { background: var(--hk-neon) !important; }
-html.th-mint[data-hk="noche"] body.in-app .links a { background: rgba(255, 255, 255, .06) !important; color: var(--hk-ink) !important; box-shadow: 0 0 0 1px rgba(94, 255, 136, .2) !important; }
+html.th-mint[data-hk="noche"] body.in-app .links a { background: rgba(255, 255, 255, .06) !important; color: var(--hk-ink) !important; box-shadow: 0 0 0 1px rgba(var(--hk-neon-rgb, 94, 255, 136), .2) !important; }
 html.th-mint[data-hk] body.in-app .hk-home .hk-card.hk-code:not(#hkNada) { background: rgba(17, 37, 41, .82) !important; -webkit-backdrop-filter: blur(2px) !important; backdrop-filter: blur(2px) !important; }
 
 /* =====================================================================
@@ -689,7 +689,7 @@ html[data-hk].th-mint body.in-app .dock, html[data-hk].th-mint body.in-app .dock
   -webkit-backdrop-filter: blur(22px) saturate(1.8) !important; backdrop-filter: blur(22px) saturate(1.8) !important;
   box-shadow: 0 0 0 1px rgba(255, 255, 255, .55), inset 0 1px 0 rgba(255, 255, 255, .8), 0 0 18px color-mix(in srgb, var(--hk-neon) 40%, transparent), 0 14px 30px rgba(0, 0, 0, .22) !important;
 }
-html[data-hk="noche"].th-mint body.in-app .dock { background: linear-gradient(150deg, rgba(20, 44, 48, .55), rgba(6, 18, 23, .35)) !important; box-shadow: 0 0 0 1px rgba(94, 255, 136, .3), 0 0 18px rgba(94, 255, 136, .35), 0 14px 30px rgba(0, 0, 0, .4) !important; }
+html[data-hk="noche"].th-mint body.in-app .dock { background: linear-gradient(150deg, rgba(20, 44, 48, .55), rgba(6, 18, 23, .35)) !important; box-shadow: 0 0 0 1px rgba(var(--hk-neon-rgb, 94, 255, 136), .3), 0 0 18px rgba(var(--hk-neon-rgb, 94, 255, 136), .35), 0 14px 30px rgba(0, 0, 0, .4) !important; }
 html[data-hk].th-mint body.in-app .dock .dock-brand { height: 40px !important; padding: 0 12px !important; margin: 0 4px 0 0 !important; gap: 8px !important; border-radius: 10px !important; }
 html[data-hk] body.in-app .dock .dock-brand b { font-size: 16px !important; }
 html[data-hk].th-mint body.in-app .dock .dock-btn {
@@ -814,3 +814,132 @@ html body:not(.in-app) #totpModal#totpModal#totpModal#totpModal#totpModal.open #
 html body.in-app:has(.hk-home) { padding-left: 0 !important; padding-right: 0 !important; overflow-x: hidden !important; }
 html body.in-app .shell:has(.hk-home), html body.in-app .shell:has(.hk-home) .main { width: 100% !important; max-width: 100vw !important; min-width: 0 !important; }
 html body.in-app .hk-home { width: calc(var(--hk-w) * var(--hk-cols)) !important; max-width: none !important; margin: 0 !important; }
+
+/* ===== 15 · V112: barra superior de módulos en liquid glass, celda superior izquierda y lista de módulos legible ===== */
+html.th-mint[data-hk] body.in-app header.topbar.lg {
+  background: linear-gradient(135deg, rgba(255, 255, 255, .58), rgba(255, 255, 255, .20)) !important;
+  border: 1px solid rgba(255, 255, 255, .75) !important;
+  backdrop-filter: blur(22px) saturate(1.7) !important; -webkit-backdrop-filter: blur(22px) saturate(1.7) !important;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .9), inset 0 -1px 0 rgba(255, 255, 255, .25), 0 0 22px color-mix(in srgb, var(--hk-neon) 35%, transparent), 0 14px 32px rgba(6, 30, 24, .14) !important;
+}
+html.th-mint[data-hk] body.in-app header.topbar.lg #topTitle, html.th-mint[data-hk] body.in-app header.topbar.lg .uc-text b { color: var(--hk-ink) !important; }
+html.th-mint[data-hk] body.in-app header.topbar.lg #topKicker, html.th-mint[data-hk] body.in-app header.topbar.lg .uc-text small { color: var(--hk-ink2) !important; }
+html.th-mint[data-hk] body.in-app header.topbar.lg #topKicker b { color: color-mix(in srgb, var(--hk-neon) 55%, #0b3d22) !important; }
+html.th-mint[data-hk] body.in-app header.topbar.lg .top-search input#globalSearch:not(#hkNada) { background: rgba(255, 255, 255, .5) !important; border: 1px solid rgba(255, 255, 255, .85) !important; color: var(--hk-ink) !important; box-shadow: inset 0 1px 0 #fff !important; }
+html.th-mint[data-hk] body.in-app header.topbar.lg .top-search input#globalSearch::placeholder { color: var(--hk-ink3) !important; }
+html.th-mint[data-hk] body.in-app header.topbar.lg .top-search svg { color: var(--hk-ink2) !important; }
+html.th-mint[data-hk] body.in-app header.topbar.lg :is(.user-chip, .btn-glass) { background: rgba(255, 255, 255, .45) !important; border: 1px solid rgba(255, 255, 255, .85) !important; color: var(--hk-ink) !important; box-shadow: inset 0 1px 0 #fff !important; }
+html.th-mint[data-hk] body.in-app header.topbar.lg .btn-glass svg { color: var(--hk-ink) !important; }
+/* noche: el mismo vidrio, oscuro */
+html.th-mint[data-hk="noche"] body.in-app header.topbar.lg {
+  background: linear-gradient(135deg, rgba(255, 255, 255, .11), rgba(255, 255, 255, .03)) !important;
+  border-color: rgba(var(--hk-neon-rgb, 94, 255, 136), .22) !important;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .14), 0 0 22px rgba(var(--hk-neon-rgb, 94, 255, 136), .18), 0 14px 32px rgba(0, 0, 0, .35) !important;
+}
+html.th-mint[data-hk="noche"] body.in-app header.topbar.lg :is(#topTitle, .uc-text b) { color: var(--hk-ink) !important; }
+html.th-mint[data-hk="noche"] body.in-app header.topbar.lg :is(#topKicker, .uc-text small) { color: var(--hk-ink3) !important; }
+html.th-mint[data-hk="noche"] body.in-app header.topbar.lg #topKicker b { color: var(--hk-neon) !important; }
+html.th-mint[data-hk="noche"] body.in-app header.topbar.lg .top-search input#globalSearch:not(#hkNada) { background: rgba(255, 255, 255, .07) !important; border-color: rgba(var(--hk-neon-rgb, 94, 255, 136), .2) !important; color: var(--hk-ink) !important; box-shadow: none !important; }
+html.th-mint[data-hk="noche"] body.in-app header.topbar.lg .top-search input#globalSearch::placeholder { color: var(--hk-ink3) !important; }
+html.th-mint[data-hk="noche"] body.in-app header.topbar.lg .top-search svg { color: var(--hk-ink3) !important; }
+html.th-mint[data-hk="noche"] body.in-app header.topbar.lg :is(.user-chip, .btn-glass) { background: rgba(255, 255, 255, .07) !important; border-color: rgba(var(--hk-neon-rgb, 94, 255, 136), .2) !important; color: var(--hk-ink) !important; box-shadow: none !important; }
+html.th-mint[data-hk="noche"] body.in-app header.topbar.lg .btn-glass svg { color: var(--hk-ink) !important; }
+
+/* la celda superior izquierda del fondo ya no se pone negra dentro de los módulos: es una celda más */
+html body.in-app:not(:has(.hk-home)) #hkStage .hk-c.hk-hi:not(#hkNada) { background: repeating-linear-gradient(90deg, rgba(255, 255, 255, .10) 0 1px, transparent 1px 3px), rgba(225, 248, 235, .06) !important; color: transparent !important; }
+html[data-hk="noche"] body.in-app:not(:has(.hk-home)) #hkStage .hk-c.hk-hi:not(#hkNada) { background: repeating-linear-gradient(90deg, rgba(255, 255, 255, .05) 0 1px, transparent 1px 3px), rgba(6, 18, 23, .12) !important; }
+html body.in-app:not(:has(.hk-home)) #hkStage .hk-c.hk-hi > * { visibility: hidden; }
+
+/* lista de módulos (Ajustes): en menta, filas de vidrio claro con letras oscuras legibles */
+html.th-mint[data-hk]:not([data-hk="noche"]) body.in-app .mod-line:not(#hkNada) { background: rgba(255, 255, 255, .42) !important; border: 1px solid rgba(255, 255, 255, .75) !important; box-shadow: inset 0 1px 0 rgba(255, 255, 255, .9) !important; backdrop-filter: blur(12px) !important; }
+html.th-mint[data-hk]:not([data-hk="noche"]) body.in-app .mod-line:not(#hkNada) .n { color: var(--hk-ink) !important; }
+html.th-mint[data-hk]:not([data-hk="noche"]) body.in-app .mod-line:not(#hkNada) .n small { color: var(--hk-ink2) !important; }
+html.th-mint[data-hk]:not([data-hk="noche"]) body.in-app .mod-line:not(#hkNada) button { background: rgba(255, 255, 255, .55) !important; border: 1px solid rgba(255, 255, 255, .85) !important; color: var(--hk-ink) !important; }
+html.th-mint[data-hk]:not([data-hk="noche"]) body.in-app .mod-line:not(#hkNada) button svg { color: var(--hk-ink) !important; }
+html[data-hk="noche"].th-mint body.in-app .mod-line:not(#hkNada) { background: rgba(255, 255, 255, .05) !important; border: 1px solid rgba(var(--hk-neon-rgb, 94, 255, 136), .12) !important; }
+html[data-hk="noche"].th-mint body.in-app .mod-line:not(#hkNada) .n small { color: var(--hk-ink3) !important; }
+/* nombres completos de los módulos: botones más compactos */
+html.th-mint[data-hk] body.in-app .mod-line .fe-btns { gap: 4px !important; flex-shrink: 0; }
+html.th-mint[data-hk] body.in-app .mod-line .fe-btns .v-btn { width: 28px !important; min-width: 28px !important; height: 28px !important; padding: 0 !important; }
+html.th-mint[data-hk] body.in-app header.topbar.lg label.top-search:not(#hkNada) { background: rgba(255, 255, 255, .5) !important; border: 1px solid rgba(255, 255, 255, .85) !important; box-shadow: inset 0 1px 0 #fff !important; color: var(--hk-ink) !important; }
+html.th-mint[data-hk="noche"] body.in-app header.topbar.lg label.top-search:not(#hkNada) { background: rgba(255, 255, 255, .07) !important; border-color: rgba(var(--hk-neon-rgb, 94, 255, 136), .2) !important; box-shadow: none !important; }
+html.th-mint[data-hk] body.in-app header.topbar.lg label.top-search input#globalSearch:not(#hkNada) { background: transparent !important; border: 0 !important; box-shadow: none !important; }
+/* noche: campos y etiquetas legibles dentro de los módulos */
+html.th-mint[data-hk="noche"] body.in-app #view :is(input, select, textarea):not([type="checkbox"]):not([type="radio"]):not([type="range"]):not(#hkNada) { background: rgba(255, 255, 255, .07) !important; border: 1px solid rgba(var(--hk-neon-rgb, 94, 255, 136), .2) !important; color: var(--hk-ink) !important; box-shadow: none !important; }
+html.th-mint[data-hk="noche"] body.in-app #view :is(input, textarea)::placeholder { color: var(--hk-ink3) !important; opacity: 1 !important; }
+html.th-mint[data-hk="noche"] body.in-app #view select option { background: #0b1b1e; color: var(--hk-ink); }
+html.th-mint[data-hk="noche"] body.in-app #view label.search-wrap:not(#hkNada) { background: transparent !important; }
+html.th-mint[data-hk="noche"] body.in-app #view .search-wrap svg { color: var(--hk-ink3) !important; }
+html.th-mint[data-hk="noche"] body.in-app #view .tags .tag:not(#hkNada) { background: rgba(var(--hk-neon-rgb, 94, 255, 136), .14) !important; color: #c9ffd9 !important; border: 1px solid rgba(var(--hk-neon-rgb, 94, 255, 136), .25) !important; }
+html.th-mint[data-hk="noche"] body.in-app #view .tl-row:not(#hkNada) { background: rgba(255, 255, 255, .05) !important; border: 1px solid rgba(var(--hk-neon-rgb, 94, 255, 136), .12) !important; box-shadow: none !important; }
+html.th-mint[data-hk="noche"] body.in-app #view .tl-row:not(#hkNada) strong { color: var(--hk-ink) !important; }
+html.th-mint[data-hk="noche"] body.in-app #view .tl-row:not(#hkNada) .tl-main span { color: var(--hk-ink3) !important; }
+html.th-mint[data-hk="noche"] body.in-app #view .tl-row:not(#hkNada) .tl-main span.late { color: #ff9c8c !important; }
+html.th-mint[data-hk="noche"] body.in-app #view .btn-glass:not(#hkNada) { background: rgba(255, 255, 255, .07) !important; border: 1px solid rgba(var(--hk-neon-rgb, 94, 255, 136), .2) !important; color: var(--hk-ink) !important; }
+
+/* ===== 16 · V113: login exacto (sin franja ni fondo detrás), paletas cyberpunk y módulos a lo ancho ===== */
+/* login: el fondo ocupa la pantalla exacta y las filas se reparten la altura, nunca asoma otra fila */
+body:not(.in-app) #hkStage { inset: 0 !important; height: auto !important; }
+body:not(.in-app) #hkStage .hk-grid { inset: 0; height: 100%; grid-auto-rows: 0; grid-template-rows: repeat(var(--hk-rows, 5), minmax(0, 1fr)); align-content: stretch; overflow: hidden; }
+body:not(.in-app) #hkStage video { height: calc(100% - var(--hk-vtop, 0px)) !important; }
+/* en las paletas oscuras el fondo detrás de la matriz también es oscuro: no aparece una franja clara */
+html[data-hk="noche"], html[data-hk="noche"] body { background-color: var(--hk-dark2) !important; }
+html[data-hk="noche"] body #hkStage { background: var(--hk-t2) !important; }
+
+/* paletas cyberpunk (base Noche + acento neón) */
+html[data-hk="noche"] { --hk-neon-rgb: 94, 255, 136; }
+html[data-hk="noche"][data-hkc="cyber"]   { --hk-neon: #fcee0a; --hk-neon-rgb: 252, 238, 10;  --hk-t1: #1d1c0c; --hk-t2: #121107; --hk-letter: #fcee0a; --hk-dark: #15140a; --hk-dark2: #07070a; --hk-card: rgba(16, 15, 6, .86);  --hk-video: invert(1) hue-rotate(112deg) brightness(.72) contrast(1.2) saturate(1.4); --hk-ink: #fffbe2; --hk-ink2: #e4dcaa; --hk-ink3: #aca57c; --hk-tint: 22, 21, 10; }
+html[data-hk="noche"][data-hkc="neon"]    { --hk-neon: #00f0ff; --hk-neon-rgb: 0, 240, 255;   --hk-t1: #0b1a2c; --hk-t2: #07111f; --hk-letter: #00f0ff; --hk-dark: #081626; --hk-dark2: #03070f; --hk-card: rgba(5, 12, 24, .86);  --hk-video: invert(1) hue-rotate(230deg) brightness(.72) contrast(1.2) saturate(1.4); --hk-ink: #e8fbff; --hk-ink2: #a9d4e0; --hk-ink3: #7a9fb0; --hk-tint: 9, 20, 36; }
+html[data-hk="noche"][data-hkc="magenta"] { --hk-neon: #ff2a6d; --hk-neon-rgb: 255, 42, 109;  --hk-t1: #22082a; --hk-t2: #15041c; --hk-letter: #ff2a6d; --hk-dark: #1a0620; --hk-dark2: #0a0210; --hk-card: rgba(18, 4, 22, .86);  --hk-video: invert(1) hue-rotate(25deg) brightness(.72) contrast(1.2) saturate(1.4);  --hk-ink: #ffeaf2; --hk-ink2: #e3afc6; --hk-ink3: #ae7f96; --hk-tint: 30, 8, 34; }
+html[data-hk="noche"][data-hkc="synth"]   { --hk-neon: #b967ff; --hk-neon-rgb: 185, 103, 255; --hk-t1: #1b0a33; --hk-t2: #110522; --hk-letter: #ff71ce; --hk-dark: #160829; --hk-dark2: #090214; --hk-card: rgba(14, 5, 28, .86);  --hk-video: invert(1) hue-rotate(320deg) brightness(.72) contrast(1.2) saturate(1.4); --hk-ink: #f3eaff; --hk-ink2: #c8b2e6; --hk-ink3: #9884b4; --hk-tint: 24, 10, 42; }
+html[data-hk="noche"][data-hkc="acido"]   { --hk-neon: #b6ff00; --hk-neon-rgb: 182, 255, 0;   --hk-t1: #121c06; --hk-t2: #0b1203; --hk-letter: #b6ff00; --hk-dark: #0e1604; --hk-dark2: #040702; --hk-card: rgba(9, 14, 3, .86);   --hk-video: invert(1) hue-rotate(112deg) brightness(.72) contrast(1.2) saturate(1.4); --hk-ink: #f4ffe0; --hk-ink2: #cde3a6; --hk-ink3: #97ab76; --hk-tint: 16, 24, 6; }
+html.hk-glass[data-hk="noche"][data-hkc] { --g-a: .42; --g-b: .2; }
+/* letras con brillo neón */
+html[data-hkc] .hk-l { text-shadow: 0 0 14px rgba(var(--hk-neon-rgb), .75), 0 0 34px rgba(var(--hk-neon-rgb), .35); }
+html[data-hkc] body.in-app .dock .dock-btn:not(#hkNada) { color: var(--hk-ink) !important; }
+html[data-hkc] body.in-app :is(.kpi, .hk-kpi) > b, html[data-hkc] body.in-app .kpi .v { text-shadow: 0 0 10px rgba(var(--hk-neon-rgb), .25); }
+/* la paleta del menú: 4 por fila */
+.hk-pal-grid, #hkMenu .hk-pal { grid-template-columns: repeat(4, minmax(0, 1fr)) !important; }
+
+/* módulos en pantallas anchas: se aprovechan los costados */
+html[data-hk] body.in-app #view.main:not(:has(.hk-home)):not(:has(.set-grid)) .summary:not(#hkNada) { display: grid !important; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)) !important; gap: 10px !important; }
+html[data-hk] body.in-app #view.main:not(:has(.hk-home)):not(:has(.set-grid)) .summary > .kpi { width: auto !important; max-width: none !important; min-width: 0 !important; margin: 0 !important; }
+@media (min-width: 980px) {
+  html[data-hk] body.in-app #view.main:not(:has(.hk-home)):not(:has(.set-grid)) { display: grid !important; grid-template-columns: repeat(12, minmax(0, 1fr)) !important; gap: 14px !important; grid-auto-flow: row dense; align-items: start; }
+  html[data-hk] body.in-app #view.main:where(:not(:has(.hk-home)):not(:has(.set-grid))) > :where(*) { grid-column: 1 / -1; margin: 0 !important; min-width: 0; }
+  /* cabecera + indicadores en la misma fila */
+  html[data-hk] body.in-app #view.main:not(:has(.set-grid)) > .mod-head { grid-column: span 6; align-self: stretch; flex-wrap: wrap; }
+  html[data-hk] body.in-app #view.main:not(:has(.set-grid)) > .mod-head .row-tools { flex-wrap: wrap; }
+  html[data-hk] body.in-app #view.main:not(:has(.set-grid)) > .summary { grid-column: span 6; align-self: stretch; }
+  html[data-hk] body.in-app #view.main:not(:has(.set-grid)) > .summary > .kpi { height: 100%; }
+  /* vehículo: estado (8) + indicadores 2 × 2 (4) */
+  html[data-hk] body.in-app #view.main:has(> .hk-veh) > .mod-head { grid-column: 1 / -1; }
+  html[data-hk] body.in-app #view.main > .hk-veh { grid-column: span 8; }
+  html[data-hk] body.in-app #view.main:has(> .hk-veh) > .summary { grid-column: span 4; grid-template-columns: repeat(2, minmax(0, 1fr)) !important; }
+  /* finanzas: gasto por categoría (5) junto a mis cuentas (7) */
+  html[data-hk] body.in-app #view.main > .panel:has(> .bars) { grid-column: span 5; }
+  html[data-hk] body.in-app #view.main > .acc-panel { grid-column: span 7; }
+  html[data-hk] body.in-app #view.main > .acc-panel .acc-grid { grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)) !important; }
+  /* consultas rápidas y auditoría: media fila cuando hay espacio */
+  html[data-hk] body.in-app #view.main > .panel:has(> .links) { grid-column: span 12; }
+  /* tarjetas de registros: más columnas */
+  html[data-hk] body.in-app #view.main .cards, html[data-hk] body.in-app #view.main .grid-cards { grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)) !important; }
+}
+/* login en paletas oscuras: tarjeta de vidrio oscuro con borde neón */
+html[data-hk="noche"] body:not(.in-app) #totpModal#totpModal#totpModal#totpModal#totpModal.open #loginModalCard { background: repeating-linear-gradient(90deg, rgba(255, 255, 255, .04) 0 1px, transparent 1px 3px), rgba(var(--hk-tint), .72) !important; box-shadow: 0 0 0 1px rgba(var(--hk-neon-rgb), .35), 0 0 26px rgba(var(--hk-neon-rgb), .28) !important; color: var(--hk-ink) !important; }
+html[data-hk="noche"] body:not(.in-app) #totpModal#totpModal#totpModal#totpModal#totpModal.open #loginModalCard :is(#loginSub, label, #modalCountdown, .totp-top label) { color: var(--hk-ink) !important; }
+html[data-hk="noche"] body:not(.in-app) #totpModal#totpModal#totpModal#totpModal#totpModal.open #loginModalCard input { background: rgba(255, 255, 255, .07) !important; box-shadow: 0 0 0 1px rgba(var(--hk-neon-rgb), .25) !important; color: var(--hk-ink) !important; }
+html[data-hk="noche"] body:not(.in-app) #totpModal#totpModal#totpModal#totpModal#totpModal.open #loginModalCard input::placeholder { color: var(--hk-ink3) !important; }
+html[data-hk="noche"] body:not(.in-app) #totpModal#totpModal#totpModal#totpModal#totpModal.open #loginModalCard input:focus { box-shadow: 0 0 0 2px var(--hk-neon), 0 0 14px rgba(var(--hk-neon-rgb), .5) !important; }
+html[data-hk="noche"] body:not(.in-app) #totpModal#totpModal#totpModal#totpModal#totpModal.open #loginModalCard :is(.ico, .eye-toggle) { color: var(--hk-ink3) !important; }
+html[data-hk="noche"] body:not(.in-app) #totpModal#totpModal#totpModal#totpModal#totpModal.open #loginModalCard .timer-bar { background: rgba(255, 255, 255, .1) !important; }
+html[data-hk="noche"] body:not(.in-app) #totpModal#totpModal#totpModal#totpModal#totpModal.open #loginModalCard .timer-fill { background: var(--hk-neon) !important; }
+html[data-hk="noche"] body:not(.in-app) #totpModal#totpModal#totpModal#totpModal#totpModal.open #loginModalCard button[type="submit"], html[data-hk="noche"] body:not(.in-app) #totpModal#totpModal#totpModal#totpModal#totpModal.open #loginModalCard .btn-primary { box-shadow: 0 0 0 1px rgba(var(--hk-neon-rgb), .5), 0 0 16px rgba(var(--hk-neon-rgb), .3) !important; }
+@media (min-width: 980px) {
+  html[data-hk] body.in-app #view.main > :is(.panel:has(> .bars), .acc-panel, .hk-veh) { align-self: stretch; }
+}
+/* menú MDZ: el selector de estilo no se aplasta (choque con la barra de salud de la bóveda) */
+.hk-menu .hk-seg:not(#hkNada) { display: grid !important; grid-template-columns: 1fr 1fr; height: auto !important; gap: 4px; padding: 4px; }
+/* login: la celda del saludo siempre en neón, también en las paletas oscuras */
+html[data-hk] body:not(.in-app) #hkStage .hk-c.hk-hi:not(#hkNada) { background: var(--hk-neon) !important; color: #061217 !important; }
+html[data-hk] body:not(.in-app) #hkStage .hk-c.hk-hi > * { visibility: visible; }

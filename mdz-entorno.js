@@ -18,7 +18,13 @@
     { id: "lavanda", nombre: "Lavanda", a: "#b9a0ff", b: "#ece8fb" },
     { id: "rosa",    nombre: "Rosa",    a: "#ff7eb6", b: "#fbe8f0" },
     { id: "ambar",   nombre: "Ámbar",   a: "#ffc35a", b: "#fbf2df" },
-    { id: "noche",   nombre: "Noche",   a: "#5eff88", b: "#0b1b1e" }
+    { id: "noche",   nombre: "Noche",   a: "#5eff88", b: "#0b1b1e" },
+    // cyberpunk: fondos oscuros con neón (usan la base "noche" y cambian el acento)
+    { id: "cyber",   nombre: "Cyber",     a: "#fcee0a", b: "#0b0b12", base: "noche" },
+    { id: "neon",    nombre: "Neón",      a: "#00f0ff", b: "#070b1a", base: "noche" },
+    { id: "magenta", nombre: "Magenta",   a: "#ff2a6d", b: "#0d0221", base: "noche" },
+    { id: "synth",   nombre: "Synthwave", a: "#b967ff", b: "#120428", base: "noche" },
+    { id: "acido",   nombre: "Ácido",     a: "#b6ff00", b: "#060a02", base: "noche" }
   ];
   var root = document.documentElement, body = document.body;
   var $id = function (x) { return document.getElementById(x); };
@@ -34,13 +40,15 @@
   sonda.style.cssText = "position:fixed;left:0;top:0;width:1px;height:100vh;height:100lvh;visibility:hidden;pointer-events:none;z-index:-1";
   document.documentElement.appendChild(sonda);
   // en el login (no se desplaza) se usa la altura visible (100svh) para que el botón Entrar nunca quede bajo la barra de Safari
-  var sondaS = sonda.cloneNode(); sondaS.style.height = "100vh"; sondaS.style.height = "100svh";
+  // en el login: la misma caja que ocupa el fondo fijo (top 0 · bottom 0), así las filas llenan la pantalla exacta
+  var sondaS = sonda.cloneNode(); sondaS.style.height = "auto"; sondaS.style.bottom = "0";
   document.documentElement.appendChild(sondaS);
   var altoFijo = 0, anchoFijo = 0, enAppFijo = null;
   function alto() {
     var fijo = Number(root.dataset.hkAlto); if (fijo > 0) return fijo;
     var enApp = body.classList.contains("in-app");
-    if (!altoFijo || ancho() !== anchoFijo || enApp !== enAppFijo) { anchoFijo = ancho(); enAppFijo = enApp; altoFijo = Math.max(320, enApp ? (sonda.offsetHeight || innerHeight) : Math.min(sondaS.offsetHeight || 1e5, innerHeight || 1e5)); }
+    if (!enApp) return Math.max(320, sondaS.offsetHeight || innerHeight); // login: siempre la altura real, sin caché
+    if (!altoFijo || ancho() !== anchoFijo || enApp !== enAppFijo || Math.max(320, sonda.offsetHeight || innerHeight) !== altoFijo) { anchoFijo = ancho(); enAppFijo = enApp; altoFijo = Math.max(320, sonda.offsetHeight || innerHeight); }
     return altoFijo;
   }
   // matriz de 7 × 5: 7 cuadros en el lado largo y 5 en el corto (horizontal 7 col × 5 filas; vertical 5 col × 7 filas)
@@ -75,8 +83,10 @@
   // ---------------- 2. COLORES ----------------
   function leerColor() { try { return localStorage.getItem(KEY) || "menta"; } catch (e) { return "menta"; } }
   function aplicarColor(id) {
-    if (!PALETAS.some(function (p) { return p.id === id; })) id = "menta";
-    root.setAttribute("data-hk", id);
+    var pal = PALETAS.filter(function (p) { return p.id === id; })[0];
+    if (!pal) { id = "menta"; pal = PALETAS[0]; }
+    root.setAttribute("data-hk", pal.base || id);
+    if (pal.base) root.setAttribute("data-hkc", id); else root.removeAttribute("data-hkc");
     try { localStorage.setItem(KEY, id); } catch (e) {}
     document.querySelectorAll("button[data-hk]").forEach(function (b) { b.setAttribute("aria-pressed", String(b.dataset.hk === id)); });
   }
@@ -103,7 +113,8 @@
     return !!a && a === cardDe[(j - 1) + "," + i] && a === cardDe[j + "," + (i - 1)] && a === cardDe[j + "," + i];
   }
   function construirFondo() {
-    var m = medidas(), C = m.C, R = Math.ceil(innerHeight / m.h) + 1;
+    var m = medidas(), C = m.C, R = body.classList.contains("in-app") ? Math.ceil(innerHeight / m.h) + 1 : (C === 7 ? 5 : 7);
+    grid.style.setProperty("--hk-rows", R);
     var word = C === 7 ? PALABRA : PALABRA_CORTA, html = "";
     var codigo = '<div class="hk-c hk-code"><em>def acceso_seguro()</em><pre>for(cada_ingreso) {\n  verificar\n    .usuario()\n    .contrasena()\n    .codigo_2fa()\n  descifrar\n    .boveda()\n}\nwe_are {\n  .mdzcorp()\n}</pre></div>';
     for (var r = 0; r < R; r++) for (var c = 0; c < C; c++) {
@@ -295,10 +306,11 @@
       for (var c = 0; c < 7; c++) letras.push([2, c, PALABRA.charAt(c)]);
       ponerSi(W.gastos, 4, 0);
       ponerSi(W.codigo, 3, 1);
-      if (rapido) poner(conArea(rapido, "hk-panel hk-quick"), 5, 0, 1, 2);
-      var slots = [[3, 0], [3, 6], [3, 5], [4, 1], [4, 6], [4, 5], [5, 5], [5, 6], [6, 0], [6, 1], [6, 5], [6, 6]];
+      // exactamente 7 × 5: todo cabe en las celdas libres alrededor del rostro, sin filas extra
+      var slots = [[3, 0], [3, 6], [3, 5], [4, 1], [4, 6], [4, 5]];
       kpiHTML.forEach(function (h) { var s = slots.filter(function (p) { return libre(p[0], p[1]); })[0]; if (s) poner(h, s[0], s[1]); });
-      maxR = Math.max(maxR, 4);
+      if (rapido && libre(4, 5, 1, 2)) poner(conArea(rapido, "hk-panel hk-quick"), 4, 5, 1, 2);
+      maxR = 4;
     } else if (m.tablet) {
       // iPad en vertical: como en horizontal, los datos rodean el rostro (columnas 1 a 3 libres desde la fila 1)
       poner(saludoHTML, 0, 0);
@@ -336,7 +348,7 @@
       poner(W.marca, r, 0, 1, 5); r++;
       maxR = Math.max(maxR, 6);
     }
-    var R = maxR + (C === 7 ? 2 : 1), celdas = "";
+    var R = maxR + 1, celdas = "";
     letras.forEach(function (l) { ocupado[l[0] + "," + l[1]] = "L" + l[2]; });
     for (var y = 0; y < R; y++) for (var x = 0; x < C; x++) {
       var o = ocupado[y + "," + x];
@@ -522,7 +534,7 @@
     var est = view.querySelector("[data-th10]"); if (!est) return;
     var fila = est.closest(".set-row") || est.parentElement; if (!fila) return;
     fila.insertAdjacentHTML("afterend", '<div class="set-row hk-set" style="display:block"><div class="t"><b>Color</b><small>También lo cambias tocando “MDZ” en la barra de abajo.</small></div><div class="hk-pal-grid">' + swatches() + "</div></div>");
-    aplicarColor(root.getAttribute("data-hk"));
+    aplicarColor(leerColor());
   }
 
   // ---------------- 7. CAMBIOS DE TAMAÑO ----------------
@@ -532,7 +544,7 @@
     medidas(); alinear();
     if (innerWidth !== W0) cerrarMenu();
     var C1 = cols();
-    if (C1 !== C0 || innerWidth !== W0 || Math.abs(innerHeight - H0) > 120) { construirFondo(); W0 = innerWidth; H0 = innerHeight; }
+    if (C1 !== C0 || innerWidth !== W0 || innerHeight !== H0) { construirFondo(); W0 = innerWidth; H0 = innerHeight; }
     if (C1 !== C0) { C0 = C1; if (body.classList.contains("in-app") && body.dataset.route === "home") safe(function () { render(); }); }
   });
 
