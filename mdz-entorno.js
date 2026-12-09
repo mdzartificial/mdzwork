@@ -10,7 +10,7 @@
 (function () {
   "use strict";
   var PALABRA = "MDZCORP";       // letras de la matriz en computadora (7 columnas)
-  var PALABRA_CORTA = "MDZ";     // letras en celular y tablet (4 columnas)
+  var PALABRA_CORTA = "MDZ";     // letras en el teléfono (5 columnas, centradas)
   var KEY = "mdz_hk_color";
   var PALETAS = [
     { id: "menta",   nombre: "Menta",   a: "#5eff88", b: "#daf4eb" },
@@ -27,16 +27,38 @@
 
   // ---------------- MEDIDAS DE LA MATRIZ ----------------
   function ancho() { return root.clientWidth || innerWidth; }
-  function cols() { return ancho() >= 1200 ? 7 : 4; }
+  // la altura se fija por ancho: en el iPhone la barra de Safari cambia innerHeight al desplazarse y no debe mover la matriz
+  // altura "grande" de la pantalla (100lvh): no cambia cuando Safari muestra u oculta su barra,
+  // así la matriz llena la pantalla exacta y nunca asoma una franja de la fila siguiente
+  var sonda = document.createElement("div");
+  sonda.style.cssText = "position:fixed;left:0;top:0;width:1px;height:100vh;height:100lvh;visibility:hidden;pointer-events:none;z-index:-1";
+  document.documentElement.appendChild(sonda);
+  // en el login (no se desplaza) se usa la altura visible (100svh) para que el botón Entrar nunca quede bajo la barra de Safari
+  var sondaS = sonda.cloneNode(); sondaS.style.height = "100vh"; sondaS.style.height = "100svh";
+  document.documentElement.appendChild(sondaS);
+  var altoFijo = 0, anchoFijo = 0, enAppFijo = null;
+  function alto() {
+    var fijo = Number(root.dataset.hkAlto); if (fijo > 0) return fijo;
+    var enApp = body.classList.contains("in-app");
+    if (!altoFijo || ancho() !== anchoFijo || enApp !== enAppFijo) { anchoFijo = ancho(); enAppFijo = enApp; altoFijo = Math.max(320, enApp ? (sonda.offsetHeight || innerHeight) : Math.min(sondaS.offsetHeight || 1e5, innerHeight || 1e5)); }
+    return altoFijo;
+  }
+  // matriz de 7 × 5: 7 cuadros en el lado largo y 5 en el corto (horizontal 7 col × 5 filas; vertical 5 col × 7 filas)
+  function cols() { return ancho() > alto() ? 7 : 5; }
   function medidas() {
-    var C = cols(), w = ancho() / C, h = C === 7 ? w * 0.9 : w;
+    var C = cols(), R = C === 7 ? 5 : 7, w = ancho() / C, h = alto() / R;
+    var tablet = C === 5 && w >= 130; // iPad en vertical: cuadros grandes, los datos rodean el rostro como en horizontal
+    root.classList.toggle("hk-port", C === 5);
+    root.classList.toggle("hk-tab", tablet);
+    root.classList.toggle("hk-cel", C === 5 && !tablet);
     root.style.setProperty("--hk-cols", C);
     root.style.setProperty("--hk-w", w + "px");
     root.style.setProperty("--hk-h", h + "px");
-    // la persona ocupa 5 filas en escritorio (0 a 4) y 4 en el teléfono (1 a 4): se ve completa con hombros
+    root.style.setProperty("--hk-alto", alto() + "px");
+    // la persona: en horizontal filas 0 a 4 (toda la pantalla); en vertical filas 1 a 6 (hasta abajo, con hombros)
     root.style.setProperty("--hk-vtop", (C === 7 ? 0 : h) + "px");
-    root.style.setProperty("--hk-vh", (C === 7 ? 5 * h : 4 * h) + "px");
-    return { C: C, w: w, h: h };
+    root.style.setProperty("--hk-vh", (C === 7 ? 5 : 6) * h + "px");
+    return { C: C, w: w, h: h, tablet: tablet };
   }
 
   // ---------------- 1. ESTILOS: SOLO MENTA Y LIQUID GLASS ----------------
@@ -85,10 +107,11 @@
     var word = C === 7 ? PALABRA : PALABRA_CORTA, html = "";
     var codigo = '<div class="hk-c hk-code"><em>def acceso_seguro()</em><pre>for(cada_ingreso) {\n  verificar\n    .usuario()\n    .contrasena()\n    .codigo_2fa()\n  descifrar\n    .boveda()\n}\nwe_are {\n  .mdzcorp()\n}</pre></div>';
     for (var r = 0; r < R; r++) for (var c = 0; c < C; c++) {
-      if (r === 0 && c === 0) html += '<div class="hk-c hk-hi"' + (C === 7 ? "" : ' style="grid-column:span 4"') + '><span>Hola,<br>soy MDZ.</span><span>Tu bóveda<br>personal</span></div>';
+      if (r === 0 && c === 0) html += '<div class="hk-c hk-hi"' + (C === 7 ? "" : ' style="grid-column:span 5"') + '><span>Hola,<br>soy MDZ.</span><span>Tu bóveda<br>personal</span></div>';
       else if (r === 0 && C !== 7) continue;
       else if (C === 7 && r === 3 && c === 1) html += codigo;
-      else if (r === (C === 7 ? 2 : 3) && word.charAt(c)) html += '<div class="hk-c"><span class="hk-l">' + word.charAt(c) + "</span></div>";
+      else if (C === 7 && r === 2 && word.charAt(c)) html += '<div class="hk-c"><span class="hk-l">' + word.charAt(c) + "</span></div>";
+      else if (C !== 7 && r === 3 && c >= 1 && c <= 3) html += '<div class="hk-c"><span class="hk-l">' + word.charAt(c - 1) + "</span></div>";
       else html += '<div class="hk-c"></div>';
     }
     grid.innerHTML = html + estrellas(C, R);
@@ -101,15 +124,14 @@
     if (on) { var p = video.play(); if (p && p.catch) p.catch(function () {}); } else video.pause();
   }
   document.addEventListener("visibilitychange", videoOn);
-  // la persona gira hacia ambos lados: cada vuelta del video se refleja, con un pequeño "glitch"
-  var ultimoT = 0, espejo = false;
+  // la persona gira hacia ambos lados: al final de cada vuelta se desvanece suave, se refleja y vuelve a aparecer
+  var ultimoT = 0, espejo = false, saliendo = false;
   video.addEventListener("timeupdate", function () {
-    var t = video.currentTime;
-    if (t + 0.2 < ultimoT && !quieto.matches) {
-      espejo = !espejo;
-      stage.classList.add("hk-glitch");
-      setTimeout(function () { stage.classList.toggle("hk-espejo", espejo); }, 90);
-      setTimeout(function () { stage.classList.remove("hk-glitch"); }, 380);
+    var t = video.currentTime, d = video.duration || 0;
+    if (!quieto.matches && d && !saliendo && d - t < 0.9 && t > ultimoT) { saliendo = true; stage.classList.add("hk-fundido"); }
+    if (t + 0.2 < ultimoT) {
+      if (!quieto.matches) { espejo = !espejo; stage.classList.toggle("hk-espejo", espejo); }
+      requestAnimationFrame(function () { stage.classList.remove("hk-fundido"); saliendo = false; });
     }
     ultimoT = t;
   });
@@ -277,23 +299,44 @@
       var slots = [[3, 0], [3, 6], [3, 5], [4, 1], [4, 6], [4, 5], [5, 5], [5, 6], [6, 0], [6, 1], [6, 5], [6, 6]];
       kpiHTML.forEach(function (h) { var s = slots.filter(function (p) { return libre(p[0], p[1]); })[0]; if (s) poner(h, s[0], s[1]); });
       maxR = Math.max(maxR, 4);
+    } else if (m.tablet) {
+      // iPad en vertical: como en horizontal, los datos rodean el rostro (columnas 1 a 3 libres desde la fila 1)
+      poner(saludoHTML, 0, 0);
+      ponerSi(W.balance, 0, 1);
+      poner(buscarHTML, 0, 2);
+      ponerSi(W.cal, 0, 3);
+      ponerSi(W.prox, 0, 4);
+      ponerSi(W.vault, 1, 0);
+      ponerSi(W.pend, 1, 4);
+      ponerSi(W.codigo, 2, 0);
+      poner(W.marca, 2, 4);
+      for (var t = 0; t < 3; t++) letras.push([3, t + 1, PALABRA_CORTA.charAt(t)]);
+      ponerSi(W.gastos, 4, 0);
+      var huecos = [[3, 0], [3, 4], [4, 4], [5, 0], [5, 4], [6, 0], [6, 4], [7, 0], [7, 1], [7, 2], [7, 3], [7, 4]];
+      kpiHTML.forEach(function (h) { var s2 = huecos.filter(function (p) { return libre(p[0], p[1]); })[0]; if (s2) poner(h, s2[0], s2[1]); });
+      if (rapido) { var fr = maxR + 1; poner(conArea(rapido, "hk-panel hk-quick"), fr, 0, 1, 5); }
+      maxR = Math.max(maxR, 6);
     } else {
-      // teléfono: saludo arriba, la persona en las filas 1 a 4, datos debajo
-      poner(saludoHTML, 0, 0, 1, 4);
-      for (var i = 0; i < 3; i++) letras.push([3, i, PALABRA_CORTA.charAt(i)]);
-      poner(W.marca, 3, 3);
-      var r = 5;
-      poner(buscarHTML, r, 0, 1, 4); r++;
-      if (W.balance || W.vault) { ponerSi(W.balance, r, 0, 1, 2); ponerSi(W.vault, r, W.balance ? 2 : 0, 1, 2); r++; }
-      if (W.cal || W.prox) { ponerSi(W.cal, r, 0, 2, 2); ponerSi(W.prox, r, W.cal ? 2 : 0, 2, 2); r += 2; }
-      var g = (W.pend ? [W.pend] : []).concat(kpiHTML), cpos = 0;
-      while (g.length) { var ancho = (g.length === 1 && cpos === 0) ? 4 : 2; poner(g.shift(), r, cpos, 1, ancho); cpos += ancho; if (cpos >= 4) { cpos = 0; r++; } }
-      if (cpos) r++;
-      if (W.gastos || W.codigo) { ponerSi(W.gastos, r, 0, 2, 2); ponerSi(W.codigo, r, W.gastos ? 2 : 0, 2, 2); r += 2; }
-      if (rapido) { poner(conArea(rapido, "hk-panel hk-quick"), r, 0, 2, 4); r += 2; }
-      maxR = Math.max(maxR, 4);
+      // teléfono (5 × 7): saludo arriba, la persona en las filas 1 a 5 con MDZ al centro; los datos debajo
+      poner(saludoHTML, 0, 0, 1, 5);
+      for (var i = 0; i < 3; i++) letras.push([3, i + 1, PALABRA_CORTA.charAt(i)]);
+      var r = 7;
+      poner(buscarHTML, r, 0, 1, 5); r++;
+      if (W.balance || W.vault) { ponerSi(W.balance, r, 0, 1, W.vault ? 3 : 5); ponerSi(W.vault, r, W.balance ? 3 : 0, 1, W.balance ? 2 : 5); r++; }
+      if (W.cal) { poner(W.cal, r, 0, 2, 5); r += 2; }
+      if (W.prox) { poner(W.prox, r, 0, 2, 5); r += 2; }
+      var g = (W.pend ? [W.pend] : []).concat(kpiHTML), fila = 0;
+      while (g.length) {
+        if (g.length === 1) { poner(g.shift(), r, 0, 1, 5); r++; break; }
+        var a1 = fila % 2 ? 2 : 3; poner(g.shift(), r, 0, 1, a1); poner(g.shift(), r, a1, 1, 5 - a1); r++; fila++;
+      }
+      if (W.gastos || W.codigo) { ponerSi(W.gastos, r, 0, 2, W.codigo ? 3 : 5); ponerSi(W.codigo, r, W.gastos ? 3 : 0, 2, W.gastos ? 2 : 5); r += 2; }
+      if (rapido) { poner(conArea(rapido, "hk-panel hk-quick"), r, 0, 2, 5); r += 2; }
+      // última fila: la marca de lado a lado (queda bajo la barra), así no hay filas vacías ni franjas
+      poner(W.marca, r, 0, 1, 5); r++;
+      maxR = Math.max(maxR, 6);
     }
-    var R = maxR + 2, celdas = "";
+    var R = maxR + (C === 7 ? 2 : 1), celdas = "";
     letras.forEach(function (l) { ocupado[l[0] + "," + l[1]] = "L" + l[2]; });
     for (var y = 0; y < R; y++) for (var x = 0; x < C; x++) {
       var o = ocupado[y + "," + x];
@@ -320,15 +363,30 @@
       body.dataset.route = (typeof S !== "undefined" && S.route) || "home";
       body.dataset.q = S && S.query ? "1" : "";
     });
+    prepararBarra();
+    alinear();
   }
+  // el video del Resumen empieza justo donde empiezan los cuadros (por si el iPhone agrega margen arriba)
+  function alinear() {
+    var hh = document.querySelector(".hk-home");
+    var top = hh ? Math.round(hh.getBoundingClientRect().top + (window.scrollY || 0)) : 0;
+    root.style.setProperty("--hk-off", top + "px");
+  }
+  // ---------------- MASCOTA: ROBOT DE LA PORTADA (ya no araña) ----------------
+  var ROBOT = '<path d="M32 9C22.6 9 16.5 15.4 16.5 24.5v6c0 5.6 2.9 9.5 6.8 11.3V46C16 47.8 10.5 51.5 8.6 60h46.8c-1.9-8.5-7.4-12.2-14.7-14v-4.2c3.9-1.8 6.8-5.7 6.8-11.3v-6C47.5 15.4 41.4 9 32 9z" style="fill:var(--hk-robot,#0f2b27)"/>' +
+    '<path d="M23.5 17.5h17v12.5H38v2.5h-2.5v2h-7v-2H26V30h-2.5z" style="fill:var(--hk-face,#5eff88)"/>';
+  safe(function () { var sym = $id("i-mdz"); if (sym) { sym.innerHTML = ROBOT; sym.setAttribute("fill", "none"); } });
+  root.classList.add("hk-robot");
+
   // ---------------- VEHÍCULO: TARJETA DE ABASTECIMIENTO ----------------
   var ICONO_GRIFO = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 21V5a2 2 0 0 1 2-2h7a2 2 0 0 1 2 2v16"/><path d="M3 21h13"/><path d="M7 7h5v4H7z"/><path d="M15 10h1.5a1.5 1.5 0 0 1 1.5 1.5V16a1.5 1.5 0 0 0 3 0V8.5L18 6"/></svg>';
+  var TANQUE_KEY = "mdz_tanque_gal";
+  function tanqueGal() { var n = parseFloat(safe(function () { return localStorage.getItem(TANQUE_KEY); }, "")); return n > 0 ? n : 10; }
   function vehiculoCard() {
     return safe(function () {
       var m = modById("coche"); if (!m) return "";
       var items = itemsOf("coche"), pend = items.filter(function (i) { return !isDone(m, i); });
       var deuda = pend.reduce(function (a, i) { return a + (Number(i.data.monto) || 0); }, 0);
-      var pc = items.length ? Math.round((items.length - pend.length) / items.length * 100) : 100;
       var f = safe(function () { return tieneMod("combustible") ? fuelStats() : null; }, null);
       var hoy = new Date(); hoy.setHours(0, 0, 0, 0);
       var prox = pend.map(function (i) { var d = i.data.vence ? new Date(i.data.vence + "T00:00") : null; return { i: i, d: d }; })
@@ -336,24 +394,41 @@
       var kmAviso = null;
       if (f && f.lastKm) items.forEach(function (i) { var pk = Number(i.data.proximo_km) || 0; if (pk > f.lastKm && (!kmAviso || pk - f.lastKm < kmAviso.n)) kmAviso = { n: pk - f.lastKm, t: titleOf(m, i) }; });
       function dias(d) { var n = Math.round((d - hoy) / 864e5); return n < 0 ? "vencido hace " + (-n) + " d" : n === 0 ? "hoy" : "en " + n + " días"; }
-      var ult = f && f.last ? f.last : null, ultD = ult && ult.fecha ? new Date(ult.fecha + "T00:00") : null;
+      // tanque: lo que cargaste la última vez frente a la capacidad (siempre cargas con el tanque en 0)
+      var ult = f && f.last ? f.last : null;
+      var gal = ult ? (ult.gal || (ult.pr && ult.imp ? ult.imp / ult.pr : 0)) : 0;
+      var precio = ult ? (ult.pr || (gal && ult.imp ? ult.imp / gal : 0)) : 0;
+      var cap = tanqueGal(), pc = Math.max(0, Math.min(100, Math.round(gal / cap * 100)));
+      var ultD = ult && ult.fecha ? new Date(ult.fecha + "T00:00") : null;
       var hace = ultD ? Math.max(0, Math.round((hoy - ultD) / 864e5)) : null;
-      var stat = function (k, v, s) { return '<div class="hk-vs"><small>' + esc(k) + '</small><b>' + v + '</b>' + (s ? '<span>' + esc(s) + '</span>' : "") + '</div>'; };
-      return '<section class="hk-veh" aria-label="Abastecimiento y estado del vehículo">' +
-        '<header><span class="hk-veh-ico">' + ICONO_GRIFO + '</span><div><small>Abastecimiento</small><strong>Estado del vehículo</strong></div><em>' + (pend.length ? pend.length + " por atender" : "Al día") + '</em></header>' +
+      var galTxt = function (n) { return Number(n).toLocaleString("es-PE", { maximumFractionDigits: 3 }); };
+      var stat = function (k, v, sub) { return '<div class="hk-vs"><small>' + esc(k) + '</small><b>' + v + '</b>' + (sub ? '<span>' + esc(sub) + '</span>' : "") + '</div>'; };
+      var enComb = body.dataset.route === "combustible";
+      return '<section class="hk-veh" aria-label="Vehículo y abastecimiento">' +
+        '<header><span class="hk-veh-ico">' + ICONO_GRIFO + '</span><div><small>Vehículo · abastecimiento</small><strong>Estado del vehículo</strong></div>' +
+          '<div class="hk-veh-tabs" role="tablist"><button type="button" role="tab" data-act="nav" data-route="coche" aria-selected="' + !enComb + '">Mantenimiento</button><button type="button" role="tab" data-act="nav" data-route="combustible" aria-selected="' + enComb + '">Abastecimiento</button></div></header>' +
         '<div class="hk-veh-in">' +
-          '<div class="hk-tanque" style="--p:' + pc + '"><i></i><span><b>' + pc + '%</b><small>al día</small></span></div>' +
+          '<div class="hk-tanque-w"><div class="hk-tanque" style="--p:' + pc + '"><i></i><span><b>' + (ult ? pc + "%" : "—") + '</b><small>' + (ult ? galTxt(gal) + " de " + galTxt(cap) + " gal" : "sin cargas") + '</small></span></div>' +
+            '<label class="hk-cap">Tanque <input type="number" min="1" max="40" step="0.5" value="' + cap + '" data-hk-tanque aria-label="Capacidad del tanque en galones"> gal</label></div>' +
           '<div class="hk-veh-g">' +
+            stat("Último abastecimiento", ult ? esc(galTxt(gal)) + " <i>gal</i>" : "—", ult ? dinero(ult.imp) + (precio ? " · " + dinero(precio) + "/gal" : "") + (hace === null ? "" : " · " + (hace === 0 ? "hoy" : "hace " + hace + " d")) : "Registra tu primera carga") +
+            stat("Rendimiento", f && f.kmgal ? esc(f.kmgal.toFixed(1)) + " <i>km/gal</i>" : "—", f && f.monthImp ? "Este mes " + dinero(f.monthImp) : "Anota el km en cada carga") +
             stat("Por pagar", esc(dinero(deuda)), pend.length + " pendiente(s)") +
-            stat("Próximo vencimiento", prox ? esc(dias(prox.d)) : "—", prox ? titleOf(m, prox.i) : "Sin fechas") +
-            stat("Último abastecimiento", ult ? esc(dinero(ult.imp)) : "—", ult ? (ult.gal ? ult.gal + " gal · " : "") + (hace === null ? "" : hace === 0 ? "hoy" : "hace " + hace + " días") : "Registra tus cargas en Combustible") +
-            stat("Rendimiento", f && f.kmgal ? esc(f.kmgal.toFixed(1)) + " <i>km/gal</i>" : "—", kmAviso ? kmAviso.t + " en " + kmAviso.n.toLocaleString("es-PE") + " km" : (f && f.monthImp ? "Este mes " + dinero(f.monthImp) : "")) +
-          '</div></div></section>';
+            stat("Próximo vencimiento", prox ? esc(dias(prox.d)) : "—", prox ? titleOf(m, prox.i) : (kmAviso ? kmAviso.t + " en " + kmAviso.n.toLocaleString("es-PE") + " km" : "Sin fechas")) +
+          '</div></div>' +
+        (safe(function () { return canTouch(); }, false) ? '<footer class="hk-veh-acts"><button type="button" data-act="new" data-mod="combustible">+ Registrar abastecimiento</button><button type="button" data-act="new" data-mod="coche">+ Mantenimiento o pago</button></footer>' : "") +
+        '</section>';
     }, "");
   }
+  document.addEventListener("change", function (e) {
+    var t = e.target; if (!t.matches || !t.matches("[data-hk-tanque]")) return;
+    var n = parseFloat(t.value); if (!(n > 0)) return;
+    safe(function () { localStorage.setItem(TANQUE_KEY, String(n)); });
+    var v = $id("view"), c = v && v.querySelector(".hk-veh"); if (c) { c.remove(); ponerVehiculo(); }
+  });
   function ponerVehiculo() {
     safe(function () {
-      if (body.dataset.route !== "coche" || S.query) return;
+      if ((body.dataset.route !== "coche" && body.dataset.route !== "combustible") || S.query) return;
       var v = $id("view"); if (!v || v.querySelector(".hk-veh")) return;
       var head = v.querySelector(".mod-head"); var html = vehiculoCard(); if (!html) return;
       if (head) head.insertAdjacentHTML("afterend", html); else v.insertAdjacentHTML("afterbegin", html);
@@ -429,6 +504,14 @@
       b.setAttribute("aria-haspopup", "dialog"); b.setAttribute("aria-controls", "hkMenu"); b.setAttribute("aria-expanded", "false"); b.title = "Colores, estilo y sesión";
       b.innerHTML = '<span class="hk-logo"></span><b>MDZ</b><svg class="hk-chev" viewBox="0 0 10 10" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M2 6.5 5 3.5l3 3"/></svg>';
     }
+    // solo íconos: el nombre queda como ayuda al pasar el mouse y para lectores de pantalla
+    Array.prototype.forEach.call(dock.querySelectorAll(".dock-btn"), function (x) {
+      var sp = x.querySelector("span"), n = sp ? sp.textContent.trim() : "";
+      if (n && !x.title) { x.title = n; x.setAttribute("aria-label", n); }
+      // Vehículo y Combustible son un solo módulo
+      if (x.dataset.route === "combustible" && safe(function () { return !!modById("coche"); }, false)) x.hidden = true;
+      if (x.dataset.route === "coche") x.classList.toggle("active", body.dataset.route === "coche" || body.dataset.route === "combustible");
+    });
   }
   if (dock) new MutationObserver(prepararBarra).observe(dock, { childList: true });
   prepararBarra();
@@ -444,8 +527,9 @@
 
   // ---------------- 7. CAMBIOS DE TAMAÑO ----------------
   var C0 = cols(), W0 = innerWidth, H0 = innerHeight;
+  addEventListener("mdz-remedir", function () { altoFijo = 0; medidas(); construirFondo(); alinear(); if (body.classList.contains("in-app") && body.dataset.route === "home") safe(function () { render(); }); });
   addEventListener("resize", function () {
-    medidas();
+    medidas(); alinear();
     if (innerWidth !== W0) cerrarMenu();
     var C1 = cols();
     if (C1 !== C0 || innerWidth !== W0 || Math.abs(innerHeight - H0) > 120) { construirFondo(); W0 = innerWidth; H0 = innerHeight; }
@@ -463,9 +547,11 @@
   function alCambiar() {
     videoOn();
     var ahora = body.classList.contains("in-app");
-    if (ahora === dentro) return; dentro = ahora; cerrarMenu(); marcar(); aplicarEstilo();
+    if (ahora === dentro) return; dentro = ahora; cerrarMenu(); medidas(); construirFondo(); marcar(); aplicarEstilo();
     if (ahora) safe(function () { if (typeof Spider !== "undefined") Spider.setMode("app"); });
   }
   new MutationObserver(alCambiar).observe(body, { attributes: true, attributeFilter: ["class"] });
   alCambiar();
 })();
+// MDZ_V111: vuelve a medir cuando la página terminó de cargar (algunos navegadores informan mal la altura al inicio)
+addEventListener("load", function () { setTimeout(function () { dispatchEvent(new Event("mdz-remedir")); }, 120); });

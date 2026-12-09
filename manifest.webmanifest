@@ -1,14 +1,14 @@
 {
   "name": "MDZ Sanctuary",
   "short_name": "Sanctuary",
-  "description": "Bóveda cifrada y organizador personal. Diseño liquid glass.",
+  "description": "Bóveda cifrada y organizador personal. Matriz MDZCORP.",
   "lang": "es-PE",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
   "orientation": "portrait",
-  "background_color": "#05061a",
-  "theme_color": "#0a0f5c",
+  "background_color": "#b9e8cc",
+  "theme_color": "#061217",
   "icons": [
     {
       "src": "icon-192.png",

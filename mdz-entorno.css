@@ -42,7 +42,7 @@ body.in-app .set-row:has([data-curstyle]), [data-th10="dash"] { display: none !i
 #hkStage { display: none; }
 body.in-app #hkStage { display: block; position: fixed; inset: 0; z-index: 0; overflow: hidden; background: var(--hk-t2); }
 #hkStage video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; filter: var(--hk-video); transform: scale(1.12); transform-origin: 50% 0; }
-@media (max-width: 1199px) { #hkStage video { transform: none; } }
+
 .hk-grid, .hk-home { display: grid; grid-template-columns: repeat(var(--hk-cols, 7), minmax(0, 1fr)); grid-auto-rows: var(--hk-h, 13vw); }
 .hk-grid { position: absolute; inset: 0; align-content: start; }
 .hk-c {
@@ -480,12 +480,10 @@ html body .shell .hk-home .hk-marca .hk-mk { display: flex; align-items: center;
 .hk-marca .hk-mk .hk-logo { width: clamp(12px, 9cqw, 20px); height: clamp(12px, 9cqw, 20px); background: conic-gradient(var(--hk-ink) 0 25%, transparent 0 50%, var(--hk-ink) 0 75%, transparent 0); }
 html body .shell .hk-home .hk-marca p { font-family: "HKGrotesk", "Sora", sans-serif !important; font-weight: 300 !important; font-size: clamp(10px, 8.5cqw, 19px) !important; line-height: 1.1 !important; letter-spacing: 0 !important; }
 /* saludo en una sola fila en el teléfono */
-@media (max-width: 1199px) {
-  .hk-home .hk-card.hk-greet { flex-direction: row !important; align-items: center; justify-content: space-between; padding: 10px 14px !important; gap: 10px; }
-  .hk-home .hk-card.hk-greet small { display: none; }
-  .hk-home .hk-card.hk-greet > span { flex-direction: column; align-items: flex-end; gap: 4px; }
-  html body .shell .hk-home .hk-greet strong { font-size: clamp(17px, 5vw, 26px) !important; }
-}
+html.hk-port .hk-home .hk-card.hk-greet { flex-direction: row !important; align-items: center; justify-content: space-between; padding: 10px 14px !important; gap: 10px; }
+html.hk-port .hk-home .hk-card.hk-greet small { display: none; }
+html.hk-port .hk-home .hk-card.hk-greet > span { flex-direction: column; align-items: flex-end; gap: 4px; }
+html.hk-port body .shell .hk-home .hk-greet strong { font-size: clamp(17px, 5vw, 26px) !important; }
 /* buscador limpio */
 html body .shell .hk-home .hk-search small { font-family: "HKMono", monospace !important; font-weight: 500 !important; color: var(--hk-ink) !important; }
 
@@ -554,7 +552,7 @@ html.th-mint[data-hk] body.in-app .hk-home .hk-card.hk-code { background: rgba(1
 html body .hk-code em, html body .shell .hk-home .hk-code em { font-style: normal; font-family: "HKMono", ui-monospace, monospace !important; font-weight: 500 !important; font-size: clamp(8px, .6vw, 11px) !important; text-transform: uppercase !important; letter-spacing: .02em !important; background: var(--hk-neon); color: #061217 !important; padding: 3px 9px 3px 7px; border-radius: 99px; white-space: nowrap; }
 html body .hk-code em::before { content: "▮ "; }
 html body .hk-code pre, html body .shell .hk-home .hk-code pre { margin: 0; align-self: center; font-family: "HKMono", ui-monospace, monospace !important; font-weight: 500 !important; font-size: clamp(7.5px, .58vw, 11px) !important; line-height: 1.25 !important; text-transform: uppercase !important; letter-spacing: .01em !important; color: var(--hk-neon) !important; white-space: pre; }
-@media (max-width: 1199px) { html body .shell .hk-home .hk-code pre { font-size: 10px !important; } html body .shell .hk-home .hk-code em { font-size: 9px !important; } }
+html.hk-port body .shell .hk-home .hk-code pre { font-size: 10px !important; } html.hk-port body .shell .hk-home .hk-code em { font-size: 9px !important; }
 /* fondo: el cuadro de código solo en el login */
 body.in-app #hkStage .hk-code { background: rgba(225, 248, 235, .06) !important; }
 body.in-app #hkStage .hk-code > * { display: none; }
@@ -615,11 +613,8 @@ html body:not(.in-app) #totpModal#totpModal#totpModal#totpModal#totpModal.open #
 html body:not(.in-app) #totpModal#totpModal#totpModal#totpModal#totpModal.open #loginModalCard .caps-warning { color: #061217 !important; font-weight: 600; }
 html body:not(.in-app) #totpModal#totpModal#totpModal#totpModal#totpModal.open #loginModalCard :is(#forcedMfaBox, #vaultBox) * { color: #061217; }
 /* teléfono: el cuadro de acceso va debajo del rostro, a todo el ancho */
-@media (max-width: 1199px) {
-  html body:not(.in-app) #totpModal#totpModal#totpModal#totpModal#totpModal.open #loginModalCard { left: 0 !important; top: calc(4 * var(--hk-h)) !important; width: 100% !important; min-height: 0 !important; padding: 16px !important; }
-  html body:not(.in-app) #totpModal#totpModal#totpModal#totpModal#totpModal.open { padding-bottom: 20px !important; }
-  html body:not(.in-app) #totpModal#totpModal#totpModal#totpModal#totpModal.open #loginModalCard .login-foot { margin-top: 4px !important; }
-}
+html.hk-port body:not(.in-app) #totpModal#totpModal#totpModal#totpModal#totpModal.open #loginModalCard { left: 8px !important; top: calc(4 * var(--hk-h) + 8px) !important; width: calc(100% - 16px) !important; min-height: 0 !important; padding: 16px !important; }
+html.hk-port body:not(.in-app) #totpModal#totpModal#totpModal#totpModal#totpModal.open { padding-bottom: 20px !important; }
 
 /* ---------- VEHÍCULO: TARJETA DE ABASTECIMIENTO ---------- */
 .hk-veh { position: relative; border-radius: 12px; padding: 18px; margin: 0 0 16px; color: #effff4;
@@ -659,7 +654,7 @@ html body:not(.in-app) #totpModal#totpModal#totpModal#totpModal#totpModal.open #
 html body:not(.in-app) #totpModal#totpModal#totpModal#totpModal#totpModal.open #loginModalCard .totp-top { margin: 0 0 3px !important; }
 html body:not(.in-app) #totpModal#totpModal#totpModal#totpModal#totpModal.open #loginModalCard #loginSub { font-size: clamp(14px, 1vw, 18px) !important; margin: 0 !important; }
 html body:not(.in-app) .ax-deco .ax-bl { color: rgba(6, 18, 23, .55) !important; }
-@media (max-width: 1199px) { html body:not(.in-app) .ax-deco { inset: calc(var(--hk-h) - 26px) 0 auto 0 !important; } html body:not(.in-app) .ax-deco .ax-bl { text-align: right !important; font-size: 8.5px !important; padding: 0 10px !important; } }
+
 html body:not(.in-app) #totpModal#totpModal#totpModal#totpModal#totpModal.open #loginModalCard .term-row { justify-content: flex-start !important; }
 html body .shell .hk-home .hk-code em { align-self: flex-start !important; } html body .shell .hk-home .hk-code pre { align-self: center !important; }
 /* bordes redondeados que el tema general quitaba */
@@ -672,3 +667,150 @@ html.th-mint[data-hk] body.in-app .links a { background: rgba(255, 255, 255, .7)
 html.th-mint[data-hk] body.in-app .links a:hover { background: var(--hk-neon) !important; }
 html.th-mint[data-hk="noche"] body.in-app .links a { background: rgba(255, 255, 255, .06) !important; color: var(--hk-ink) !important; box-shadow: 0 0 0 1px rgba(94, 255, 136, .2) !important; }
 html.th-mint[data-hk] body.in-app .hk-home .hk-card.hk-code:not(#hkNada) { background: rgba(17, 37, 41, .82) !important; -webkit-backdrop-filter: blur(2px) !important; backdrop-filter: blur(2px) !important; }
+
+/* =====================================================================
+   13. V110 · MATRIZ 7×5, BARRA DE ÍCONOS, TIPOGRAFÍA ÚNICA, ROBOT
+   ===================================================================== */
+/* el fondo del Resumen se desplaza junto con los cuadros (antes quedaba fijo y la persona se descuadraba) */
+body.in-app:has(.hk-home) #hkStage { position: absolute; inset: 0 0 auto 0; height: calc(var(--hk-vtop, 0px) + var(--hk-vh, 100vh)); min-height: 0; }
+/* el teléfono: letras centradas y tamaño según el ancho del cuadro */
+html.hk-port .hk-l { font-size: calc(var(--hk-w) * .62); }
+html.hk-port .hk-home { padding-bottom: 96px !important; }
+
+/* cambio de vista suave: se desvanece, se refleja y vuelve a aparecer */
+#hkStage video { transition: opacity 1s ease; }
+#hkStage.hk-fundido video { opacity: 0; transition: opacity .85s ease; }
+
+/* ---------- BARRA: pequeña, solo íconos, liquid glass, flotando sobre la matriz ---------- */
+html[data-hk].th-mint body.in-app .dock, html[data-hk].th-mint body.in-app .dock.lg {
+  left: 50% !important; right: auto !important; transform: translateX(-50%) !important; width: max-content !important; max-width: calc(100vw - 20px) !important;
+  justify-content: flex-start !important; gap: 2px !important; padding: 5px !important; border-radius: 14px !important; bottom: max(14px, env(safe-area-inset-bottom, 0px)) !important;
+  background: linear-gradient(150deg, rgba(255, 255, 255, .34), rgba(255, 255, 255, .10)) !important;
+  -webkit-backdrop-filter: blur(22px) saturate(1.8) !important; backdrop-filter: blur(22px) saturate(1.8) !important;
+  box-shadow: 0 0 0 1px rgba(255, 255, 255, .55), inset 0 1px 0 rgba(255, 255, 255, .8), 0 0 18px color-mix(in srgb, var(--hk-neon) 40%, transparent), 0 14px 30px rgba(0, 0, 0, .22) !important;
+}
+html[data-hk="noche"].th-mint body.in-app .dock { background: linear-gradient(150deg, rgba(20, 44, 48, .55), rgba(6, 18, 23, .35)) !important; box-shadow: 0 0 0 1px rgba(94, 255, 136, .3), 0 0 18px rgba(94, 255, 136, .35), 0 14px 30px rgba(0, 0, 0, .4) !important; }
+html[data-hk].th-mint body.in-app .dock .dock-brand { height: 40px !important; padding: 0 12px !important; margin: 0 4px 0 0 !important; gap: 8px !important; border-radius: 10px !important; }
+html[data-hk] body.in-app .dock .dock-brand b { font-size: 16px !important; }
+html[data-hk].th-mint body.in-app .dock .dock-btn {
+  flex: none !important; width: 40px !important; min-width: 40px !important; height: 40px !important; padding: 0 !important; display: grid !important; place-items: center !important;
+  border-radius: 10px !important; background: transparent !important; box-shadow: none !important; color: #0f2b27 !important; text-shadow: none !important;
+}
+html[data-hk="noche"].th-mint body.in-app .dock .dock-btn { color: #d9ffe6 !important; }
+html[data-hk].th-mint body.in-app .dock .dock-btn span { display: none !important; }
+html[data-hk].th-mint body.in-app .dock .dock-btn svg, html[data-hk].th-mint body.in-app .dock .dock-btn .emo { display: block !important; width: 20px !important; height: 20px !important; font-size: 18px !important; line-height: 20px !important; }
+html[data-hk].th-mint body.in-app .dock .dock-btn::after { display: none !important; }
+html[data-hk].th-mint body.in-app .dock .dock-btn:hover { background: rgba(255, 255, 255, .45) !important; opacity: 1 !important; }
+html[data-hk].th-mint body.in-app .dock .dock-btn.active { background: #061217 !important; color: var(--hk-neon) !important; box-shadow: 0 0 12px color-mix(in srgb, var(--hk-neon) 55%, transparent) !important; }
+html[data-hk].th-mint body.in-app .dock .dock-btn[hidden] { display: none !important; }
+@media (max-width: 820px) {
+  html[data-hk].th-mint body.in-app .dock .dock-btn { width: 38px !important; min-width: 38px !important; height: 38px !important; }
+  html[data-hk].th-mint body.in-app .dock .dock-brand { height: 38px !important; padding: 0 10px !important; }
+  html[data-hk] body.in-app .dock .dock-brand b { font-size: 15px !important; }
+}
+html.th-mint[data-hk] body.in-app .shell:not(:has(.hk-home)) { padding-bottom: 96px !important; }
+
+/* ---------- ASISTENTE MDZ: panel flotante, no pantalla completa ---------- */
+html.th-mint[data-hk] body.in-app .r9-panel { width: min(380px, calc(100vw - 20px)) !important; height: min(560px, calc(100dvh - 120px)) !important; max-height: none !important; top: auto !important; left: auto !important; right: 10px !important; bottom: calc(76px + env(safe-area-inset-bottom, 0px)) !important; inset-inline-start: auto !important; }
+@media (max-width: 820px) { html.th-mint[data-hk] body.in-app .r9-panel { right: 10px !important; left: 10px !important; width: auto !important; height: min(62dvh, 520px) !important; top: auto !important; bottom: calc(68px + env(safe-area-inset-bottom, 0px)) !important; } }
+
+/* ---------- ROBOT DE LA PORTADA (sin araña) ---------- */
+html.hk-robot body.in-app .mdz3d-c { display: none !important; }
+html.hk-robot svg.mz-mark, html.hk-robot.mdz3d-on svg.mz-dock, html.hk-robot.mdz3d-on svg.r9-orb { display: block !important; }
+html.hk-robot body.in-app .r9-fab svg.r9-orb { width: 58px !important; height: 58px !important; --hk-robot: #0f2b27; --hk-face: var(--hk-neon); filter: drop-shadow(0 0 10px color-mix(in srgb, var(--hk-neon) 60%, transparent)) drop-shadow(0 8px 10px rgba(0, 0, 0, .3)); }
+html.hk-robot body.in-app .r9-fab::after { content: "</>"; position: absolute; top: -6px; right: -10px; font: 600 10px "HKMono", ui-monospace, monospace; color: #061217; background: var(--hk-neon); padding: 2px 5px; border-radius: 6px; }
+html.hk-robot body.in-app .r9-fab { position: fixed !important; }
+html.hk-robot body.in-app .r9-head svg.r9-orb { --hk-robot: #d9ffe6; --hk-face: var(--hk-neon); width: 40px !important; height: 40px !important; }
+html.hk-robot .r9-head .mz-mark { background: rgba(255, 255, 255, .08); border-radius: 10px; padding: 4px; }
+body:not(.in-app) .ax-deco .ax-bl { display: none !important; }
+@media (max-width: 820px) { html.hk-robot body.in-app .r9-fab svg.r9-orb { width: 50px !important; height: 50px !important; } body.in-app .r9-fab { bottom: 72px !important; } }
+body.in-app .r9-fab { animation: hkFlota 6s ease-in-out infinite !important; }
+@keyframes hkFlota { 0%, 100% { transform: translateY(0) rotate(0); } 25% { transform: translateY(-6px) rotate(-4deg); } 75% { transform: translateY(-3px) rotate(4deg); } }
+@media (prefers-reduced-motion: reduce) { body.in-app .r9-fab { animation: none !important; } }
+
+/* ---------- MISMA LETRA Y TAMAÑO DEL RESUMEN EN TODOS LOS MÓDULOS ---------- */
+html[data-hk].th-mint body.in-app .shell:not(:has(.hk-home)) .topbar h2 { font-family: "Sora", sans-serif !important; font-weight: 500 !important; font-size: 22px !important; letter-spacing: -.02em !important; }
+html[data-hk].th-mint body.in-app .shell:not(:has(.hk-home)) .topbar :is(.kicker, small, .crumb) { font-family: "HKMono", ui-monospace, monospace !important; font-size: 10px !important; text-transform: uppercase !important; letter-spacing: .04em !important; }
+html[data-hk].th-mint body.in-app .shell:not(:has(.hk-home)) .mod-head :is(h2, h3) { font-family: "Sora", sans-serif !important; font-weight: 500 !important; font-size: 17px !important; letter-spacing: -.02em !important; }
+html[data-hk].th-mint body.in-app .shell:not(:has(.hk-home)) .mod-head p { font-size: 12.5px !important; }
+html[data-hk].th-mint body.in-app .shell:not(:has(.hk-home)) .panel-head h3 { font-family: "HKMono", ui-monospace, monospace !important; font-weight: 500 !important; font-size: 12px !important; text-transform: uppercase !important; letter-spacing: .04em !important; }
+html[data-hk].th-mint body.in-app .shell:not(:has(.hk-home)) .panel-head p { font-size: 11.5px !important; }
+html[data-hk].th-mint body.in-app .shell:not(:has(.hk-home)) .kpi .kpi-top span { font-family: "HKMono", ui-monospace, monospace !important; font-weight: 500 !important; font-size: 10.5px !important; text-transform: uppercase !important; letter-spacing: .04em !important; }
+html[data-hk].th-mint body.in-app .shell:not(:has(.hk-home)) .kpi > b { font-family: "Sora", sans-serif !important; font-weight: 500 !important; font-size: 20px !important; letter-spacing: -.03em !important; }
+html[data-hk].th-mint body.in-app .shell:not(:has(.hk-home)) .kpi > small { font-size: 11.5px !important; }
+html[data-hk].th-mint body.in-app .shell:not(:has(.hk-home)) .card-title strong { font-size: 14px !important; font-weight: 600 !important; letter-spacing: -.01em !important; }
+html[data-hk].th-mint body.in-app .shell:not(:has(.hk-home)) .v-row > span:first-child, html[data-hk].th-mint body.in-app .shell:not(:has(.hk-home)) .card-foot > span:first-child { font-family: "HKMono", ui-monospace, monospace !important; font-size: 9.5px !important; text-transform: uppercase !important; letter-spacing: .04em !important; }
+html[data-hk].th-mint body.in-app .shell:not(:has(.hk-home)) :is(.v-val, .v-notes, .tl-row, td, th, .bar-row, .seg-mini, .segmented, .btn, .chip, .tag) { font-size: 12.5px !important; }
+html[data-hk].th-mint body.in-app .shell:not(:has(.hk-home)) th { font-family: "HKMono", ui-monospace, monospace !important; font-size: 10px !important; text-transform: uppercase !important; letter-spacing: .04em !important; }
+html[data-hk].th-mint body.in-app .shell:not(:has(.hk-home)) .amt, html[data-hk].th-mint body.in-app .shell:not(:has(.hk-home)) .card-head .amount { font-size: 15px !important; }
+/* tarjeta del vehículo con la misma escala */
+html body .shell .hk-veh header strong { font-size: 17px !important; }
+html body .shell .hk-vs b { font-size: 18px !important; font-weight: 500 !important; }
+html body .shell .hk-tanque b { font-size: 26px !important; font-weight: 500 !important; }
+
+/* ---------- VEHÍCULO + COMBUSTIBLE: pestañas, capacidad y acciones ---------- */
+.hk-veh header { flex-wrap: wrap; }
+.hk-veh-tabs { display: inline-flex; padding: 3px; border-radius: 10px; background: rgba(255, 255, 255, .06); box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--hk-neon) 30%, transparent); }
+html body .shell .hk-veh-tabs button { font-family: "HKMono", ui-monospace, monospace !important; font-size: 10.5px !important; text-transform: uppercase !important; letter-spacing: .04em !important; color: #bcd8ca !important; background: transparent !important; border: 0 !important; padding: 7px 12px !important; border-radius: 8px !important; cursor: pointer; }
+html body .shell .hk-veh-tabs button[aria-selected="true"] { background: var(--hk-neon) !important; color: #061217 !important; }
+.hk-tanque-w { display: flex; flex-direction: column; align-items: center; gap: 8px; }
+html body .shell .hk-cap { font-family: "HKMono", ui-monospace, monospace !important; font-size: 10px !important; text-transform: uppercase !important; color: #bcd8ca !important; display: flex; align-items: center; gap: 6px; }
+html body.in-app .shell .hk-cap input[data-hk-tanque] { width: 54px !important; height: 26px !important; padding: 0 6px !important; border-radius: 6px !important; background: rgba(255, 255, 255, .08) !important; border: 1px solid color-mix(in srgb, var(--hk-neon) 35%, transparent) !important; color: #fff !important; font-size: 12px !important; text-align: center; box-shadow: none !important; }
+.hk-veh-acts { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 16px; padding-top: 14px; border-top: 1px solid rgba(255, 255, 255, .08); }
+html body .shell .hk-veh-acts button { font-family: "HKMono", ui-monospace, monospace !important; font-size: 11px !important; text-transform: uppercase !important; letter-spacing: .04em !important; padding: 9px 14px !important; border-radius: 8px !important; border: 0 !important; cursor: pointer; background: rgba(255, 255, 255, .08) !important; color: #effff4 !important; box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--hk-neon) 30%, transparent) !important; }
+html body .shell .hk-veh-acts button:first-child { background: var(--hk-neon) !important; color: #061217 !important; box-shadow: 0 0 14px color-mix(in srgb, var(--hk-neon) 45%, transparent) !important; }
+@media (max-width: 620px) { .hk-veh-tabs { width: 100%; } .hk-veh-tabs button { flex: 1; } .hk-veh-acts button { flex: 1 1 100%; } }
+/* el encabezado repetido de Combustible ya no hace falta: se ve como parte de Vehículo */
+body.in-app[data-route="combustible"] .mod-head .mod-icon, body.in-app[data-route="combustible"] .mod-head .seal { display: none; }
+html[data-hk].th-mint body.in-app .dock .dock-btn:not(#hkNada) svg { color: #0f2b27 !important; stroke: none; opacity: 1 !important; }
+html[data-hk="noche"].th-mint body.in-app .dock .dock-btn:not(#hkNada) svg { color: #d9ffe6 !important; }
+html[data-hk].th-mint body.in-app .dock .dock-btn.active:not(#hkNada) svg { color: var(--hk-neon) !important; }
+html.hk-port body .shell .hk-l, html.hk-port #hkStage .hk-l { font-size: calc(var(--hk-w) * .95) !important; }
+html body .shell .hk-veh-tabs { border-radius: 10px !important; }
+html body.in-app .shell .hk-cap input[data-hk-tanque]:not(#hkNada) { background: rgba(255, 255, 255, .08) !important; color: #fff !important; border: 1px solid color-mix(in srgb, var(--hk-neon) 35%, transparent) !important; }
+html body .shell .hk-home .hk-code pre { line-height: 1.12 !important; font-size: clamp(7.5px, min(.55vw, 1.1vh), 10.5px) !important; } html.hk-port body .shell .hk-home .hk-code pre { font-size: 10px !important; }
+
+/* =====================================================================
+   14. V111 · TODO CUADRA EXACTO: CELULAR, iPAD VERTICAL Y HORIZONTAL
+   ===================================================================== */
+/* el Resumen termina en una fila de cuadros, nunca en una franja lisa */
+html body.in-app .hk-home, html.hk-port body.in-app .hk-home { padding-bottom: 0 !important; }
+body.in-app:has(.hk-home) #hkStage { top: var(--hk-off, 0px) !important; }
+/* el video llega exacto hasta el borde de su última fila */
+#hkStage video { height: var(--hk-vh, 100%) !important; }
+/* login: la matriz fija ocupa toda la pantalla grande (sin franja abajo cuando Safari esconde su barra) */
+body:not(.in-app) #hkStage { height: var(--hk-alto, 100vh); bottom: auto; }
+
+/* ---- cuadro de acceso alineado a los cuadros ---- */
+html body:not(.in-app) #totpModal#totpModal#totpModal#totpModal#totpModal.open #loginModalCard { height: calc(2 * var(--hk-h)) !important; min-height: 0 !important; overflow-y: auto !important; justify-content: center; }
+/* celular: filas 4 a 6, todo el ancho */
+html.hk-cel body:not(.in-app) #totpModal#totpModal#totpModal#totpModal#totpModal.open #loginModalCard { left: 0 !important; width: 100% !important; top: calc(4 * var(--hk-h)) !important; height: calc(3 * var(--hk-h)) !important; padding: 14px 16px !important; border-radius: 10px !important; }
+/* iPad vertical: 2 × 2 cuadros abajo a la derecha (columnas 3 y 4, filas 5 y 6) */
+html.hk-tab body:not(.in-app) #totpModal#totpModal#totpModal#totpModal#totpModal.open #loginModalCard { left: calc(3 * var(--hk-w)) !important; width: calc(2 * var(--hk-w)) !important; top: calc(5 * var(--hk-h)) !important; height: calc(2 * var(--hk-h)) !important; padding: 16px !important; }
+html body:not(.in-app) #totpModal#totpModal#totpModal#totpModal#totpModal.open { overflow: hidden !important; }
+html body:not(.in-app) #totpModal#totpModal#totpModal#totpModal#totpModal.open #loginModalCard .error-msg:not(:empty) { font-size: 11px !important; padding: 4px 8px !important; }
+
+/* ---- celular: cuadros más compactos y textos a la medida ---- */
+html.hk-cel .hk-l { font-size: calc(var(--hk-w) * .95) !important; }
+html.hk-cel body.in-app .hk-home .hk-search { justify-content: center !important; gap: 8px; }
+/* ---- iPad vertical: tarjetas de un cuadro como en horizontal ---- */
+html.hk-tab .hk-l { font-size: calc(var(--hk-w) * .55) !important; }
+html.hk-tab .hk-home .hk-card.hk-greet { flex-direction: column !important; align-items: stretch !important; padding: 7% 8% !important; }
+html.hk-tab .hk-home .hk-card.hk-greet small { display: block !important; }
+html.hk-tab .hk-home .hk-card.hk-greet > span { flex-direction: row !important; align-items: flex-end !important; }
+html.hk-tab body .shell .hk-home .hk-greet strong { font-size: clamp(15px, calc(var(--hk-w) * .1), 22px) !important; }
+html.hk-tab body .shell .hk-home .hk-code pre { font-size: 9px !important; line-height: 1.1 !important; }
+html.hk-tab body .shell .hk-home .hk-code { padding: 10px !important; }
+html.hk-cel body:not(.in-app) #totpModal#totpModal#totpModal#totpModal#totpModal.open #loginModalCard, html.hk-tab body:not(.in-app) #totpModal#totpModal#totpModal#totpModal#totpModal.open #loginModalCard { justify-content: flex-start !important; }
+/* 2 × 2 cuadros: acceso compacto para que todo quepa exacto */
+html:not(.hk-cel) body:not(.in-app) #totpModal#totpModal#totpModal#totpModal#totpModal.open #loginModalCard .term-row { display: none !important; }
+html body:not(.in-app) #totpModal#totpModal#totpModal#totpModal#totpModal.open #loginModalCard input { height: 34px !important; }
+html body:not(.in-app) #totpModal#totpModal#totpModal#totpModal#totpModal.open #loginModalCard .totp-input { height: 36px !important; font-size: 16px !important; }
+html body:not(.in-app) #totpModal#totpModal#totpModal#totpModal#totpModal.open #loginModalCard .btn-login { height: 38px !important; }
+html body:not(.in-app) #totpModal#totpModal#totpModal#totpModal#totpModal.open #loginModalCard { gap: 6px !important; padding: 12px 14px !important; justify-content: flex-start !important; }
+html body:not(.in-app) #totpModal#totpModal#totpModal#totpModal#totpModal.open #loginModalCard .login-form { gap: 5px !important; }
+html body:not(.in-app) #totpModal#totpModal#totpModal#totpModal#totpModal.open #loginModalCard .field { gap: 3px !important; }
+/* el Resumen ocupa exactamente el ancho de la pantalla (sin márgenes laterales del tema) */
+html body.in-app:has(.hk-home) { padding-left: 0 !important; padding-right: 0 !important; overflow-x: hidden !important; }
+html body.in-app .shell:has(.hk-home), html body.in-app .shell:has(.hk-home) .main { width: 100% !important; max-width: 100vw !important; min-width: 0 !important; }
+html body.in-app .hk-home { width: calc(var(--hk-w) * var(--hk-cols)) !important; max-width: none !important; margin: 0 !important; }
