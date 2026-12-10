@@ -484,7 +484,7 @@
   var menu = document.createElement("div");
   menu.className = "hk-menu"; menu.id = "hkMenu"; menu.setAttribute("role", "dialog"); menu.setAttribute("aria-label", "Menú MDZ");
   menu.innerHTML =
-    '<div class="hk-menu-head"><span class="hk-logo"></span><b>MDZ</b><small>Sanctuary · v118</small></div>' +
+    '<div class="hk-menu-head"><span class="hk-logo"></span><b>MDZ</b><small>Sanctuary · v119</small></div>' +
     '<h4>Color</h4><div class="hk-pal-grid">' + swatches() + "</div>" +
     '<h4>Estilo</h4><div class="hk-seg"><button type="button" data-hk-style="mint">Menta</button><button type="button" data-hk-style="glass">Liquid glass</button></div>' +
     '<div class="hk-menu-acts"><button type="button" data-act="lock"><svg class="i"><use href="#i-lock"/></svg>Bloquear</button><button type="button" data-act="logout" class="out"><svg class="i"><use href="#i-logout"/></svg>Salir</button></div>';

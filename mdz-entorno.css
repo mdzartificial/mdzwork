@@ -963,3 +963,22 @@ html.hk-cel body:not(.in-app) #totpModal#totpModal#totpModal#totpModal#totpModal
 /* V118: en la app instalada el fondo llega hasta el borde inferior y la barra flota encima (sin franja negra) */
 html body.in-app:has(.hk-home) { min-height: 100% !important; padding-bottom: 0 !important; }
 html body.in-app .shell:has(.hk-home), html body.in-app .shell:has(.hk-home) #view.main#view { padding-bottom: 0 !important; margin-bottom: 0 !important; min-height: 0 !important; }
+
+/* ===== 18 · V119: formularios y ventanas legibles en todas las paletas ===== */
+/* paletas oscuras (Noche y cyberpunk): ventana de vidrio oscuro, letras claras, campos oscuros */
+html[data-hk="noche"] body .modal-card:not(#loginModalCard):not(#hkNada) { background: linear-gradient(150deg, rgba(var(--hk-tint), .96), rgba(var(--hk-tint), .9)) !important; border: 1px solid rgba(var(--hk-neon-rgb), .28) !important; box-shadow: 0 0 0 1px rgba(0, 0, 0, .5), 0 0 30px rgba(var(--hk-neon-rgb), .18), 0 24px 60px rgba(0, 0, 0, .55) !important; color: var(--hk-ink) !important; }
+html[data-hk="noche"] body .modal-card:not(#loginModalCard):not(#hkNada) :is(h2, h3, h4, b, strong, legend, .modal-title) { color: var(--hk-ink) !important; }
+html[data-hk="noche"] body .modal-card:not(#loginModalCard):not(#hkNada) :is(label, small, .hint, .hint-text, p, span:not(.seal):not(.tag)) { color: var(--hk-ink2) !important; }
+html[data-hk="noche"] body .modal-card:not(#loginModalCard):not(#hkNada) :is(input, select, textarea):not([type="checkbox"]):not([type="radio"]):not([type="range"]) { background: rgba(255, 255, 255, .07) !important; border: 1px solid rgba(var(--hk-neon-rgb), .22) !important; color: var(--hk-ink) !important; box-shadow: none !important; color-scheme: dark; }
+html[data-hk="noche"] body .modal-card:not(#loginModalCard):not(#hkNada) :is(input, textarea)::placeholder { color: var(--hk-ink3) !important; opacity: 1 !important; }
+html[data-hk="noche"] body .modal-card:not(#loginModalCard):not(#hkNada) :is(input, select, textarea):focus { border-color: var(--hk-neon) !important; box-shadow: 0 0 0 2px rgba(var(--hk-neon-rgb), .35) !important; outline: 0 !important; }
+html[data-hk="noche"] body .modal-card:not(#loginModalCard):not(#hkNada) select option { background: var(--hk-dark); color: var(--hk-ink); }
+html[data-hk="noche"] body .modal-card:not(#loginModalCard):not(#hkNada) :is(.btn-glass, .btn-ghost, button[data-act="close"], .btn:not(.btn-primary):not(.btn-danger)) { background: rgba(255, 255, 255, .07) !important; border: 1px solid rgba(var(--hk-neon-rgb), .25) !important; color: var(--hk-ink) !important; }
+html[data-hk="noche"] body .modal-card:not(#loginModalCard):not(#hkNada) .btn-primary { background: var(--hk-neon) !important; color: #061217 !important; border: 0 !important; }
+html[data-hk="noche"] body .modal-card:not(#loginModalCard):not(#hkNada) :is(svg, .i) { color: currentColor; }
+/* paletas claras: letras oscuras en la ventana */
+html[data-hk]:not([data-hk="noche"]) body .modal-card:not(#loginModalCard):not(#hkNada) :is(h2, h3, h4, b, strong, legend, label) { color: var(--hk-ink) !important; }
+html[data-hk]:not([data-hk="noche"]) body .modal-card:not(#loginModalCard):not(#hkNada) :is(small, .hint, .hint-text, p) { color: var(--hk-ink2) !important; }
+html[data-hk]:not([data-hk="noche"]) body .modal-card:not(#loginModalCard):not(#hkNada) :is(input, select, textarea):not([type="checkbox"]):not([type="radio"]):not([type="range"]) { color: var(--hk-ink) !important; }
+html[data-hk]:not([data-hk="noche"]) body .modal-card:not(#loginModalCard):not(#hkNada) :is(.btn-glass, .btn-ghost) { color: var(--hk-ink) !important; }
+html[data-hk="noche"] body .modal-card:not(#loginModalCard):not(#hkNada) .modal-actions :is(button[type="submit"], .btn:last-child) { background: var(--hk-neon) !important; color: #061217 !important; border: 0 !important; box-shadow: 0 0 16px rgba(var(--hk-neon-rgb), .35) !important; }
