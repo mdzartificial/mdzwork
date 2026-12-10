@@ -1105,3 +1105,7 @@ html[data-hk="noche"] body.in-app .r9-panel:not(#hkNada) .r9-b { background: rgb
 html[data-hk="noche"] body.in-app .r9-panel:not(#hkNada) .r9-b:hover { background: rgba(var(--hk-neon-rgb), .18) !important; }
 html[data-hk="noche"] body.in-app .r9-panel:not(#hkNada) .r9-b.r9-ghost { color: var(--hk-neon) !important; }
 html:not([data-hk="noche"]) body.in-app .r9-panel:not(#hkNada) .r9-cred :is(.r9-l, .r9-code, b) { color: var(--hk-ink, #0b191b) !important; }
+
+/* ===== 25 · V128: aviso (toast) oscuro y por encima de la barra ===== */
+html body #toast.toast:not(#hkNada) { background: rgba(6, 18, 23, .9) !important; color: #eafff2 !important; border: 1px solid rgba(var(--hk-neon-rgb, 94, 255, 136), .45) !important; border-radius: 10px !important; backdrop-filter: blur(16px) !important; -webkit-backdrop-filter: blur(16px) !important; box-shadow: 0 0 18px rgba(var(--hk-neon-rgb, 94, 255, 136), .18) !important; font: 500 12px/1.3 "HKMono", ui-monospace, monospace !important; text-transform: uppercase; letter-spacing: .03em; bottom: calc(max(8px, env(safe-area-inset-bottom, 0px)) + 78px) !important; z-index: 9999 !important; }
+html body #toast.toast:not(#hkNada)::before { content: "> "; color: var(--hk-neon) !important; }
