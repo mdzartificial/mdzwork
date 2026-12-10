@@ -948,14 +948,18 @@ html[data-hk] body:not(.in-app) #hkStage .hk-c.hk-hi > * { visibility: visible; 
 :root { --hk-safe: env(safe-area-inset-top, 0px); }
 html[data-hk], html[data-hk] body { background-color: var(--hk-t2); }
 /* login: rejilla, persona y tarjeta de acceso bajan lo que mide la barra de estado */
-body:not(.in-app) #hkStage .hk-grid { top: var(--hk-safe) !important; bottom: 0 !important; height: auto !important; }
-body:not(.in-app) #hkStage video { top: calc(var(--hk-vtop, 0px) + var(--hk-safe)) !important; height: calc(100% - var(--hk-vtop, 0px) - var(--hk-safe)) !important; }
-html body:not(.in-app) #totpModal#totpModal#totpModal#totpModal#totpModal.open { top: var(--hk-safe) !important; bottom: 0 !important; height: auto !important; }
+body:not(.in-app) #hkStage .hk-grid { top: var(--hk-top, var(--hk-safe)) !important; bottom: 0 !important; height: auto !important; }
+body:not(.in-app) #hkStage video { top: calc(var(--hk-vtop, 0px) + var(--hk-top, var(--hk-safe))) !important; height: calc(100% - var(--hk-vtop, 0px) - var(--hk-top, var(--hk-safe))) !important; }
+html body:not(.in-app) #totpModal#totpModal#totpModal#totpModal#totpModal.open { top: var(--hk-top, var(--hk-safe)) !important; bottom: 0 !important; height: auto !important; }
 /* resumen: la matriz arranca bajo la barra de estado */
 html body.in-app .shell:has(.hk-home) { padding-top: 0 !important; }
-html body.in-app .shell:has(.hk-home) #view.main#view { padding-top: var(--hk-safe) !important; margin-top: 0 !important; }
+html body.in-app .shell:has(.hk-home) #view.main#view { padding-top: var(--hk-top, var(--hk-safe)) !important; margin-top: 0 !important; }
 /* teléfono instalado: la tarjeta de acceso más compacta para que Entrar siempre se vea */
 @media (display-mode: standalone) {
   html.hk-cel body:not(.in-app) #totpModal#totpModal#totpModal#totpModal#totpModal.open #loginModalCard .term-row { display: none !important; }
 }
 html.hk-cel body:not(.in-app) #totpModal#totpModal#totpModal#totpModal#totpModal.open #loginModalCard { gap: 7px !important; padding-top: 12px !important; padding-bottom: 12px !important; }
+
+/* V118: en la app instalada el fondo llega hasta el borde inferior y la barra flota encima (sin franja negra) */
+html body.in-app:has(.hk-home) { min-height: 100% !important; padding-bottom: 0 !important; }
+html body.in-app .shell:has(.hk-home), html body.in-app .shell:has(.hk-home) #view.main#view { padding-bottom: 0 !important; margin-bottom: 0 !important; min-height: 0 !important; }

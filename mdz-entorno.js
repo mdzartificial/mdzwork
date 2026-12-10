@@ -46,13 +46,22 @@
   // app instalada en la pantalla de inicio: la barra de estado (hora, batería) ocupa la franja superior; la matriz empieza debajo
   var sondaSafe = sonda.cloneNode(); sondaSafe.style.height = "var(--hk-safe, 0px)";
   document.documentElement.appendChild(sondaSafe);
-  function seguro() { return sondaSafe.offsetHeight || 0; }
+  function instalada() { return !!(navigator.standalone || (window.matchMedia && matchMedia("(display-mode: standalone)").matches)); }
+  function seguro() {
+    var env = sondaSafe.offsetHeight || 0;
+    if (env > 0 || !instalada()) return env;
+    // algunos iPad/iPhone instalados dibujan la página bajo la barra de estado sin informar el margen: si la app ocupa la pantalla completa, se reserva igual
+    var sw = screen.width || 0, sh = screen.height || 0, altoPantalla = innerWidth > innerHeight ? Math.min(sw, sh) : Math.max(sw, sh);
+    if (altoPantalla && Math.abs(innerHeight - altoPantalla) < 4) return ancho() >= 600 ? 24 : 47;
+    return 0;
+  }
+  function altoVisible() { return Math.max(sondaS.offsetHeight || 0, innerHeight || 0, instalada() ? (document.documentElement.clientHeight || 0) : 0); }
   var altoFijo = 0, anchoFijo = 0, enAppFijo = null;
   function alto() {
     var fijo = Number(root.dataset.hkAlto); if (fijo > 0) return fijo - seguro();
     var enApp = body.classList.contains("in-app");
     // login, iPad y computadora: la altura visible real de la ventana (en Safari en ventana del iPad 100lvh es más alto que lo visible)
-    if (!enApp || ancho() >= 600) return Math.max(320, (sondaS.offsetHeight || innerHeight) - seguro());
+    if (!enApp || ancho() >= 600) return Math.max(320, altoVisible() - seguro());
     // teléfono: 100lvh, estable aunque Safari esconda su barra al desplazarse
     if (!altoFijo || ancho() !== anchoFijo || enApp !== enAppFijo || Math.max(320, (sonda.offsetHeight || innerHeight) - seguro()) !== altoFijo) { anchoFijo = ancho(); enAppFijo = enApp; altoFijo = Math.max(320, (sonda.offsetHeight || innerHeight) - seguro()); }
     return altoFijo;
@@ -69,6 +78,7 @@
     root.style.setProperty("--hk-w", w + "px");
     root.style.setProperty("--hk-h", h + "px");
     root.style.setProperty("--hk-alto", alto() + "px");
+    root.style.setProperty("--hk-top", seguro() + "px"); // franja de la barra de estado (0 en el navegador)
     // la persona: en horizontal filas 0 a 4 (toda la pantalla); en vertical filas 1 a 6 (hasta abajo, con hombros)
     root.style.setProperty("--hk-vtop", (C === 7 ? 0 : h) + "px");
     root.style.setProperty("--hk-vh", (C === 7 ? 5 : 6) * h + "px");
@@ -474,7 +484,7 @@
   var menu = document.createElement("div");
   menu.className = "hk-menu"; menu.id = "hkMenu"; menu.setAttribute("role", "dialog"); menu.setAttribute("aria-label", "Menú MDZ");
   menu.innerHTML =
-    '<div class="hk-menu-head"><span class="hk-logo"></span><b>MDZ</b><small>Sanctuary · v116</small></div>' +
+    '<div class="hk-menu-head"><span class="hk-logo"></span><b>MDZ</b><small>Sanctuary · v118</small></div>' +
     '<h4>Color</h4><div class="hk-pal-grid">' + swatches() + "</div>" +
     '<h4>Estilo</h4><div class="hk-seg"><button type="button" data-hk-style="mint">Menta</button><button type="button" data-hk-style="glass">Liquid glass</button></div>' +
     '<div class="hk-menu-acts"><button type="button" data-act="lock"><svg class="i"><use href="#i-lock"/></svg>Bloquear</button><button type="button" data-act="logout" class="out"><svg class="i"><use href="#i-logout"/></svg>Salir</button></div>';
