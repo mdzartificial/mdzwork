@@ -549,7 +549,7 @@
   var menu = document.createElement("div");
   menu.className = "hk-menu"; menu.id = "hkMenu"; menu.setAttribute("role", "dialog"); menu.setAttribute("aria-label", "Menú MDZ");
   menu.innerHTML =
-    '<div class="hk-menu-head"><span class="hk-logo"></span><b>MDZ</b><small>Sanctuary · v123</small></div>' +
+    '<div class="hk-menu-head"><span class="hk-logo"></span><b>MDZ</b><small>Sanctuary · v124</small></div>' +
     '<h4>Color</h4><div class="hk-pal-grid">' + swatches() + "</div>" +
     '<h4>Estilo</h4><div class="hk-seg"><button type="button" data-hk-style="mint">Menta</button><button type="button" data-hk-style="glass">Liquid glass</button></div>' +
     '<div class="hk-menu-acts"><button type="button" data-act="lock"><svg class="i"><use href="#i-lock"/></svg>Bloquear</button><button type="button" data-act="logout" class="out"><svg class="i"><use href="#i-logout"/></svg>Salir</button></div>';
@@ -791,6 +791,88 @@
     if (pendiente) return; pendiente = true;
     requestAnimationFrame(function () { pendiente = false; compactar(); quitarProteccion(); cuentasRapidas(); });
   }).observe(view, { childList: true, subtree: true });
+
+
+  // ================= V124 · Comparador de precios + proyección de recarga =================
+  // módulo nuevo: se agrega a la lista de módulos de la app (se guarda cifrado en tu base de datos como los demás)
+  safe(function () {
+    if (typeof DEFAULT_MODULES === "undefined" || DEFAULT_MODULES.some(function (m) { return m.id === "precios"; })) return;
+    DEFAULT_MODULES.push({ id: "precios", name: "Precios", icon: "i-tag", color: "#4fe8ff", desc: "Compara precios por tienda y fecha: celulares, tablets, electrodomésticos, entradas a conciertos…", builtin: true, enabled: true, fields: [
+      { key: "concepto", label: "Producto o evento", type: "text", title: true, required: true },
+      { key: "categoria", label: "Categoría", type: "select", options: ["Celulares", "Tablets", "Cómputo", "Electrodomésticos", "Conciertos y entradas", "Otros"], chip: true },
+      { key: "fecha", label: "Fecha", type: "date", card: true, default: "today" },
+      { key: "precio1", label: "Precio 1", type: "money", card: true },
+      { key: "tienda1", label: "Tienda 1", type: "text" },
+      { key: "precio2", label: "Precio 2", type: "money", card: true },
+      { key: "tienda2", label: "Tienda 2", type: "text" },
+      { key: "precio3", label: "Precio 3", type: "money", card: true },
+      { key: "tienda3", label: "Tienda 3", type: "text" },
+      { key: "estado", label: "Estado", type: "select", options: ["Nuevo", "Seminuevo", "Usado", "Preventa", "Agotado"], chip: true },
+      { key: "decision", label: "Decisión", type: "select", options: ["Comparando", "Comprado", "Descartado"], chip: true, default: "Comparando" },
+      { key: "link", label: "Enlace", type: "url" },
+      { key: "detalles", label: "Observaciones", type: "textarea", card: true }] });
+  });
+  // ícono de etiqueta de precio
+  safe(function () {
+    if (document.getElementById("i-tag")) return;
+    var ref = document.getElementById("i-cart"); if (!ref || !ref.parentNode) return;
+    var ns = "http://www.w3.org/2000/svg", sym = document.createElementNS(ns, "symbol");
+    sym.setAttribute("id", "i-tag"); sym.setAttribute("viewBox", "0 0 24 24");
+    sym.innerHTML = '<path d="M3 12V4a1 1 0 0 1 1-1h8l9 9-9 9-9-9z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><circle cx="7.5" cy="7.5" r="1.6" fill="currentColor"/>';
+    ref.parentNode.appendChild(sym);
+  });
+  function numero(v) { return Number(String(v == null ? "" : v).replace(/[^0-9.\-]/g, "")) || 0; }
+  function mejorPrecio(d) {
+    var op = [1, 2, 3].map(function (n) { return { p: numero(d["precio" + n]), t: String(d["tienda" + n] || "").trim() || ("Precio " + n) }; }).filter(function (x) { return x.p > 0; });
+    if (!op.length) return null;
+    op.sort(function (a, b) { return a.p - b.p; });
+    return { p: op[0].p, t: op[0].t, max: op[op.length - 1].p, n: op.length };
+  }
+  function clave(s) { return String(s || "").normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase().replace(/\s+/g, " ").trim(); }
+  function panelPrecios() {
+    safe(function () {
+      if (!view || body.dataset.route !== "precios" || view.querySelector(".hk-precios")) return;
+      var items = itemsOf("precios"); if (!items.length) return;
+      var grupos = {};
+      items.forEach(function (it) { var b = mejorPrecio(it.data); if (!b) return; var k = clave(it.data.concepto); (grupos[k] = grupos[k] || []).push({ it: it, b: b, f: String(it.data.fecha || it.updated_at || "").slice(0, 10) }); });
+      var filas = Object.keys(grupos).map(function (k) {
+        var g = grupos[k].sort(function (a, b) { return a.f.localeCompare(b.f); });
+        var ult = g[g.length - 1], prim = g[0], min = g.reduce(function (a, x) { return x.b.p < a.b.p ? x : a; }, g[0]);
+        var cambio = g.length > 1 && prim.b.p ? (ult.b.p - prim.b.p) / prim.b.p * 100 : null;
+        var ahorro = ult.b.max - ult.b.p;
+        var fecha = function (f) { var d = new Date(f + "T00:00"); return isNaN(d) ? "—" : d.toLocaleDateString("es-PE", { day: "2-digit", month: "short" }); };
+        return '<tr><td><b>' + esc(ult.it.data.concepto) + '</b><small>' + esc(ult.it.data.categoria || "") + (ult.it.data.estado ? " · " + esc(ult.it.data.estado) : "") + '</small></td>' +
+          '<td class="n">' + esc(money(ult.b.p)) + '<small>' + esc(ult.b.t) + " · " + esc(fecha(ult.f)) + '</small></td>' +
+          '<td class="n">' + (ahorro > 0 ? esc(money(ahorro)) + '<small>entre ' + ult.b.n + ' tiendas</small>' : "—") + '</td>' +
+          '<td class="n">' + esc(money(min.b.p)) + '<small>' + esc(fecha(min.f)) + '</small></td>' +
+          '<td class="n ' + (cambio === null ? "" : cambio > 0 ? "sube" : cambio < 0 ? "baja" : "") + '">' + (cambio === null ? "—" : (cambio > 0 ? "▲ " : cambio < 0 ? "▼ " : "") + Math.abs(cambio).toFixed(1) + "%") + '<small>' + (g.length > 1 ? g.length + " registros" : "1 registro") + '</small></td></tr>';
+      }).join("");
+      var html = '<section class="panel lg hk-precios"><div class="panel-head"><div><h3>Comparador</h3><p>El mejor precio de cada producto, cuánto ahorras entre tiendas y cómo cambió desde tu primer registro.</p></div></div>' +
+        '<div class="hk-precios-t"><table><thead><tr><th>Producto</th><th>Mejor precio hoy</th><th>Ahorro</th><th>Más bajo visto</th><th>Variación</th></tr></thead><tbody>' + filas + '</tbody></table></div></section>';
+      var head = view.querySelector(".summary") || view.querySelector(".mod-head");
+      if (head) head.insertAdjacentHTML("afterend", html); else view.insertAdjacentHTML("afterbegin", html);
+    });
+  }
+
+  // ---- combustible: dónde tocaría la próxima recarga de GLP ----
+  function proyeccion() {
+    return safe(function () {
+      var f = fuelStats(); if (!f || !f.kmgal) return null;
+      var t = tanqueInfo("glp"); if (!t.ult || !t.ult.gal || !t.ult.km) return null;
+      var alcance = f.kmgal * t.ult.gal, km = t.ult.km + alcance;
+      return { km: km, alcance: alcance, desde: t.ult.km, ahora: f.lastKm || t.ult.km };
+    }, null);
+  }
+  function ponerProyeccion() {
+    safe(function () {
+      var c = view && view.querySelector(".hk-veh .hk-veh-g"); if (!c || c.querySelector(".hk-proy")) return;
+      var p = proyeccion(); if (!p) return;
+      var fmt = function (n) { return Math.round(n).toLocaleString("es-PE"); };
+      var falta = p.km - p.ahora;
+      c.insertAdjacentHTML("beforeend", '<div class="hk-vs hk-proy"><small>Próxima recarga GLP</small><b>≈ ' + esc(fmt(p.km)) + ' <i>km</i></b><span>' + esc(fmt(p.alcance)) + ' km desde ' + esc(fmt(p.desde)) + (falta > 0 && p.ahora > p.desde ? " · faltan ≈ " + esc(fmt(falta)) : "") + "</span></div>");
+    });
+  }
+  if (view) new MutationObserver(function () { requestAnimationFrame(function () { panelPrecios(); ponerProyeccion(); }); }).observe(view, { childList: true, subtree: true });
 
   new MutationObserver(alCambiar).observe(body, { attributes: true, attributeFilter: ["class"] });
   alCambiar();

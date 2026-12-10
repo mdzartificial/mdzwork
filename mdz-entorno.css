@@ -1060,3 +1060,20 @@ html[data-hk] body.in-app #view .acc-card:not(#hkNada) .acc-name::before { conte
 @media (min-width: 980px) {
   html[data-hk] body.in-app #view.main > .acc-panel, html[data-hk] body.in-app #view.main > .panel:has(> .bars) { grid-column: 1 / -1 !important; }
 }
+
+/* ===== 22 · V124: comparador de precios ===== */
+.hk-precios-t { overflow-x: auto; margin-top: 8px; }
+.hk-precios-t table { width: 100%; border-collapse: separate; border-spacing: 0 6px; font-size: 13px; }
+.hk-precios-t th { text-align: left; font: 500 10px "HKMono", ui-monospace, monospace; text-transform: uppercase; letter-spacing: .05em; opacity: .65; padding: 0 12px 2px; white-space: nowrap; }
+.hk-precios-t td { padding: 10px 12px; background: rgba(255, 255, 255, .06); vertical-align: top; }
+html[data-hk]:not([data-hk="noche"]) .hk-precios-t td { background: rgba(255, 255, 255, .45); }
+.hk-precios-t td:first-child { border-radius: 10px 0 0 10px; border-left: 3px solid var(--hk-neon); }
+.hk-precios-t td:last-child { border-radius: 0 10px 10px 0; }
+.hk-precios-t td b { font-weight: 600; }
+.hk-precios-t td small { display: block; font: 500 10px "HKMono", ui-monospace, monospace; opacity: .65; margin-top: 3px; text-transform: uppercase; }
+.hk-precios-t td.n { font-variant-numeric: tabular-nums; white-space: nowrap; font-weight: 600; }
+.hk-precios-t td.sube { color: #ff8a7a; }
+.hk-precios-t td.baja { color: var(--hk-neon); }
+html[data-hk]:not([data-hk="noche"]) .hk-precios-t td.baja { color: color-mix(in srgb, var(--hk-neon) 50%, #0b3d22); }
+html[data-hk]:not([data-hk="noche"]) .hk-precios-t td.sube { color: #c0392b; }
+@media (min-width: 980px) { html[data-hk] body.in-app #view.main > .hk-precios { grid-column: 1 / -1 !important; } }
