@@ -1077,3 +1077,31 @@ html[data-hk]:not([data-hk="noche"]) .hk-precios-t td { background: rgba(255, 25
 html[data-hk]:not([data-hk="noche"]) .hk-precios-t td.baja { color: color-mix(in srgb, var(--hk-neon) 50%, #0b3d22); }
 html[data-hk]:not([data-hk="noche"]) .hk-precios-t td.sube { color: #c0392b; }
 @media (min-width: 980px) { html[data-hk] body.in-app #view.main > .hk-precios { grid-column: 1 / -1 !important; } }
+
+/* ===== 23 · V126: Registro rápido como bloque de código (igual a def mdz_resumen) ===== */
+html body .shell .hk-home .hk-card.hk-quick:not(#hkNada) { background: rgba(17, 37, 41, .82) !important; -webkit-backdrop-filter: blur(2px) !important; backdrop-filter: blur(2px) !important; padding: 12px !important; gap: 8px !important; }
+html body .shell .hk-home .hk-quick .panel-head:not(#hkNada) { padding: 0 !important; }
+html body .shell .hk-home .hk-quick .panel-head h3:not(#hkNada) { display: inline-block; font-size: 0 !important; line-height: 1 !important; background: var(--hk-neon) !important; color: #061217 !important; padding: 4px 8px !important; border-radius: 2px !important; letter-spacing: 0 !important; }
+html body .shell .hk-home .hk-quick .panel-head h3:not(#hkNada)::before { content: "▮ def registro_rapido()"; font: 500 clamp(8px, .6vw, 11px)/1 "HKMono", ui-monospace, monospace; text-transform: uppercase; letter-spacing: .02em; }
+html body .shell .hk-home .hk-quick .panel-head :not(h3) { display: none !important; }
+html body .shell .hk-home .hk-quick .quick:not(#hkNada) { display: block !important; columns: 2; column-gap: 14px; padding-left: 0; font: 500 clamp(7.5px, min(.55vw, 1.1vh), 10.5px)/1.3 "HKMono", ui-monospace, monospace !important; color: var(--hk-neon) !important; text-transform: uppercase; overflow: auto; }
+html body .shell .hk-home .hk-quick .quick:not(#hkNada)::before { content: "nuevo(registro) {"; display: block; column-span: all; }
+html body .shell .hk-home .hk-quick .quick:not(#hkNada)::after { content: "}"; display: block; column-span: all; }
+html body .shell .hk-home .hk-quick .quick button:not(#hkNada) { display: block !important; width: auto !important; margin: 0 0 0 1.4em !important; padding: 0 !important; border: 0 !important; border-radius: 0 !important; background: none !important; box-shadow: none !important; text-shadow: none !important; color: var(--hk-neon) !important; font: inherit !important; text-transform: uppercase !important; letter-spacing: .01em !important; text-align: left !important; cursor: pointer; white-space: nowrap; break-inside: avoid; min-height: 0 !important; height: auto !important; }
+html body .shell .hk-home .hk-quick .quick button:not(#hkNada)::before { content: "."; }
+html body .shell .hk-home .hk-quick .quick button:not(#hkNada)::after { content: "()"; }
+html body .shell .hk-home .hk-quick .quick button:not(#hkNada) svg { display: none !important; }
+html body .shell .hk-home .hk-quick .quick button:not(#hkNada):hover, html body .shell .hk-home .hk-quick .quick button:not(#hkNada):focus-visible { background: rgba(var(--hk-neon-rgb, 94, 255, 136), .16) !important; outline: none; }
+html.hk-port body .shell .hk-home .hk-quick .quick:not(#hkNada) { font-size: 10px !important; columns: 3; }
+html:not(.hk-port):not(.hk-cel) body .shell .hk-home .hk-quick .quick:not(#hkNada) { columns: 3; column-gap: 8px; line-height: 1.22 !important; }
+
+/* ===== 24 · V127: tarjeta de credencial del asistente legible ===== */
+html[data-hk="noche"] body.in-app .r9-panel:not(#hkNada) :is(.r9-cred, .r9-row, .r9-gate form) { background: rgba(6, 18, 23, .72) !important; border: 1px solid rgba(var(--hk-neon-rgb), .28) !important; color: #eafff2 !important; backdrop-filter: blur(14px) !important; box-shadow: inset 0 1px 0 rgba(255, 255, 255, .06) !important; }
+html[data-hk="noche"] body.in-app .r9-panel:not(#hkNada) .r9-cred b { color: #ffffff !important; }
+html[data-hk="noche"] body.in-app .r9-panel:not(#hkNada) :is(.r9-cred, .r9-row) .r9-l { color: rgba(var(--hk-neon-rgb), .85) !important; font-family: "HKMono", ui-monospace, monospace !important; text-transform: uppercase !important; letter-spacing: .04em !important; font-size: 10.5px !important; overflow-wrap: anywhere; }
+html[data-hk="noche"] body.in-app .r9-panel:not(#hkNada) .r9-cred .r9-code { color: #ffffff !important; }
+html[data-hk="noche"] body.in-app .r9-panel:not(#hkNada) .r9-cred .r9-t { color: rgba(234, 255, 242, .75) !important; }
+html[data-hk="noche"] body.in-app .r9-panel:not(#hkNada) .r9-b { background: rgba(255, 255, 255, .08) !important; color: #eafff2 !important; border: 1px solid rgba(var(--hk-neon-rgb), .35) !important; box-shadow: none !important; }
+html[data-hk="noche"] body.in-app .r9-panel:not(#hkNada) .r9-b:hover { background: rgba(var(--hk-neon-rgb), .18) !important; }
+html[data-hk="noche"] body.in-app .r9-panel:not(#hkNada) .r9-b.r9-ghost { color: var(--hk-neon) !important; }
+html:not([data-hk="noche"]) body.in-app .r9-panel:not(#hkNada) .r9-cred :is(.r9-l, .r9-code, b) { color: var(--hk-ink, #0b191b) !important; }
