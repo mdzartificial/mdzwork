@@ -43,14 +43,18 @@
   // en el login: la misma caja que ocupa el fondo fijo (top 0 · bottom 0), así las filas llenan la pantalla exacta
   var sondaS = sonda.cloneNode(); sondaS.style.height = "auto"; sondaS.style.bottom = "0";
   document.documentElement.appendChild(sondaS);
+  // app instalada en la pantalla de inicio: la barra de estado (hora, batería) ocupa la franja superior; la matriz empieza debajo
+  var sondaSafe = sonda.cloneNode(); sondaSafe.style.height = "var(--hk-safe, 0px)";
+  document.documentElement.appendChild(sondaSafe);
+  function seguro() { return sondaSafe.offsetHeight || 0; }
   var altoFijo = 0, anchoFijo = 0, enAppFijo = null;
   function alto() {
-    var fijo = Number(root.dataset.hkAlto); if (fijo > 0) return fijo;
+    var fijo = Number(root.dataset.hkAlto); if (fijo > 0) return fijo - seguro();
     var enApp = body.classList.contains("in-app");
     // login, iPad y computadora: la altura visible real de la ventana (en Safari en ventana del iPad 100lvh es más alto que lo visible)
-    if (!enApp || ancho() >= 600) return Math.max(320, sondaS.offsetHeight || innerHeight);
+    if (!enApp || ancho() >= 600) return Math.max(320, (sondaS.offsetHeight || innerHeight) - seguro());
     // teléfono: 100lvh, estable aunque Safari esconda su barra al desplazarse
-    if (!altoFijo || ancho() !== anchoFijo || enApp !== enAppFijo || Math.max(320, sonda.offsetHeight || innerHeight) !== altoFijo) { anchoFijo = ancho(); enAppFijo = enApp; altoFijo = Math.max(320, sonda.offsetHeight || innerHeight); }
+    if (!altoFijo || ancho() !== anchoFijo || enApp !== enAppFijo || Math.max(320, (sonda.offsetHeight || innerHeight) - seguro()) !== altoFijo) { anchoFijo = ancho(); enAppFijo = enApp; altoFijo = Math.max(320, (sonda.offsetHeight || innerHeight) - seguro()); }
     return altoFijo;
   }
   // matriz de 7 × 5: 7 cuadros en el lado largo y 5 en el corto (horizontal 7 col × 5 filas; vertical 5 col × 7 filas)
@@ -470,7 +474,7 @@
   var menu = document.createElement("div");
   menu.className = "hk-menu"; menu.id = "hkMenu"; menu.setAttribute("role", "dialog"); menu.setAttribute("aria-label", "Menú MDZ");
   menu.innerHTML =
-    '<div class="hk-menu-head"><span class="hk-logo"></span><b>MDZ</b><small>Sanctuary · v115</small></div>' +
+    '<div class="hk-menu-head"><span class="hk-logo"></span><b>MDZ</b><small>Sanctuary · v116</small></div>' +
     '<h4>Color</h4><div class="hk-pal-grid">' + swatches() + "</div>" +
     '<h4>Estilo</h4><div class="hk-seg"><button type="button" data-hk-style="mint">Menta</button><button type="button" data-hk-style="glass">Liquid glass</button></div>' +
     '<div class="hk-menu-acts"><button type="button" data-act="lock"><svg class="i"><use href="#i-lock"/></svg>Bloquear</button><button type="button" data-act="logout" class="out"><svg class="i"><use href="#i-logout"/></svg>Salir</button></div>';
