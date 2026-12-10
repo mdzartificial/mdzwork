@@ -408,6 +408,36 @@
 
   // ---------------- VEHÍCULO: TARJETA DE ABASTECIMIENTO ----------------
   var ICONO_GRIFO = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 21V5a2 2 0 0 1 2-2h7a2 2 0 0 1 2 2v16"/><path d="M3 21h13"/><path d="M7 7h5v4H7z"/><path d="M15 10h1.5a1.5 1.5 0 0 1 1.5 1.5V16a1.5 1.5 0 0 0 3 0V8.5L18 6"/></svg>';
+  // ---- rendimiento de combustible (Andrea carga siempre con el tanque en 0) ----
+  // lo recorrido entre dos cargas lo rindió la carga ANTERIOR: km / galones de esa carga.
+  // Una placa vacía no corta el tramo (antes, una carga sin placa y otra con placa daban "—").
+  safe(function () {
+    if (typeof fuelStats !== "function") return;
+    var fuelOriginal = fuelStats;
+    fuelStats = function () {
+      var st = fuelOriginal.apply(this, arguments);
+      return safe(function () {
+        var num = function (v) { return Number(String(v == null ? "" : v).replace(/[^0-9.\-]/g, "")) || 0; };
+        var pl = function (v) { return String(v || "").trim().toUpperCase().replace(/[^A-Z0-9]/g, ""); };
+        var fill = itemsOf("combustible").map(function (it) { return { it: it, km: num(it.data.km), gal: num(it.data.galones), imp: num(it.data.importe), fecha: String(it.data.fecha || ""), placa: pl(it.data.placa) }; });
+        var conKm = fill.filter(function (f) { return f.km > 0; }).sort(function (a, b) { return a.km - b.km || a.fecha.localeCompare(b.fecha); });
+        var by = new Map(), tDist = 0, tGal = 0, tImp = 0, dImp = 0;
+        for (var i = 0; i < conKm.length; i++) {
+          var c = conKm[i], p = null;
+          for (var k = i - 1; k >= 0; k--) { var q = conKm[k]; if (!q.placa || !c.placa || q.placa === c.placa) { p = q; break; } }
+          if (!p) continue;
+          var dist = c.km - p.km;
+          if (dist <= 0 || dist > 3000 || !p.gal) continue;
+          var x = { dist: dist, gal: p.gal, imp: p.imp, kmgal: dist / p.gal, costkm: p.imp ? p.imp / dist : 0, from: p.km };
+          by.set(c.it.id, x); tDist += dist; tGal += p.gal; if (p.imp) { tImp += p.imp; dImp += dist; }
+        }
+        if (!by.size) return st;
+        st.by = by; st.tDist = tDist; st.kmgal = tGal ? tDist / tGal : 0; st.costkm = dImp ? tImp / dImp : 0;
+        return st;
+      }, st);
+    };
+  });
+
   var TANQUE_KEY = "mdz_tanque_gal";
   function tanqueGal() { var n = parseFloat(safe(function () { return localStorage.getItem(TANQUE_KEY); }, "")); return n > 0 ? n : 10; }
   function vehiculoCard() {
@@ -484,7 +514,7 @@
   var menu = document.createElement("div");
   menu.className = "hk-menu"; menu.id = "hkMenu"; menu.setAttribute("role", "dialog"); menu.setAttribute("aria-label", "Menú MDZ");
   menu.innerHTML =
-    '<div class="hk-menu-head"><span class="hk-logo"></span><b>MDZ</b><small>Sanctuary · v119</small></div>' +
+    '<div class="hk-menu-head"><span class="hk-logo"></span><b>MDZ</b><small>Sanctuary · v120</small></div>' +
     '<h4>Color</h4><div class="hk-pal-grid">' + swatches() + "</div>" +
     '<h4>Estilo</h4><div class="hk-seg"><button type="button" data-hk-style="mint">Menta</button><button type="button" data-hk-style="glass">Liquid glass</button></div>' +
     '<div class="hk-menu-acts"><button type="button" data-act="lock"><svg class="i"><use href="#i-lock"/></svg>Bloquear</button><button type="button" data-act="logout" class="out"><svg class="i"><use href="#i-logout"/></svg>Salir</button></div>';
