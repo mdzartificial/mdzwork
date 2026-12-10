@@ -277,9 +277,9 @@
       rs = rs || 1; cs = cs || 1;
       for (var y = r; y < r + rs; y++) for (var x = c; x < c + cs; x++) { ocupado[y + "," + x] = true; cardDe[y + "," + x] = cards.length + 1; }
       maxR = Math.max(maxR, r + rs - 1);
-      cards.push(html.replace("__AREA__", area(r, c, rs, cs)));
+      cards.push(html.split("__AREA__").join(area(r, c, rs, cs)));
     }
-    function conArea(el, extra) { el.classList.add("hk-card"); if (extra) extra.split(" ").forEach(function (k) { el.classList.add(k); }); el.style.gridArea = "__AREA__"; return el.outerHTML.replace(/__AREA__/, "__AREA__"); }
+    function conArea(el, extra) { el.classList.add("hk-card"); if (extra) extra.split(" ").forEach(function (k) { el.classList.add(k); }); var st0 = (el.getAttribute("style") || "").trim(); el.setAttribute("style", (st0 ? st0.replace(/;?$/, ";") : "") + "grid-area:__AREA__"); return el.outerHTML; } // atributo literal: Safari reescribe style.gridArea en 4 propiedades y la tarjeta se salía a una 8.ª columna
     var saludoHTML = '<div class="hk-card hk-greet" style="grid-area:__AREA__"><small>Hola, soy MDZ.</small><strong>' + esc(saludo) + ",<br>" + esc(nombre) + '</strong><span><em>' + esc(fecha) + '</em><b class="hx-clk">' + esc(reloj) + "</b></span></div>";
     var buscarHTML = '<label class="hk-card hk-search" style="grid-area:__AREA__"><small>Buscar en todo</small><span><svg class="i"><use href="#i-search"/></svg><input type="search" data-hk-search placeholder="Escribe aquí…" autocomplete="off" aria-label="Buscar en todos los módulos"></span></label>';
     var estadoHTML = '<div class="hk-card hk-status" style="grid-area:__AREA__"><em>def mdz_estado()</em><div>' + pills + "</div></div>";
@@ -470,7 +470,7 @@
   var menu = document.createElement("div");
   menu.className = "hk-menu"; menu.id = "hkMenu"; menu.setAttribute("role", "dialog"); menu.setAttribute("aria-label", "Menú MDZ");
   menu.innerHTML =
-    '<div class="hk-menu-head"><span class="hk-logo"></span><b>MDZ</b><small>Sanctuary</small></div>' +
+    '<div class="hk-menu-head"><span class="hk-logo"></span><b>MDZ</b><small>Sanctuary · v115</small></div>' +
     '<h4>Color</h4><div class="hk-pal-grid">' + swatches() + "</div>" +
     '<h4>Estilo</h4><div class="hk-seg"><button type="button" data-hk-style="mint">Menta</button><button type="button" data-hk-style="glass">Liquid glass</button></div>' +
     '<div class="hk-menu-acts"><button type="button" data-act="lock"><svg class="i"><use href="#i-lock"/></svg>Bloquear</button><button type="button" data-act="logout" class="out"><svg class="i"><use href="#i-logout"/></svg>Salir</button></div>';
