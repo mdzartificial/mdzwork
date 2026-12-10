@@ -274,6 +274,11 @@
     e.preventDefault();
     safe(function () { if (!S.editOn) setEditMode(true); openItemForm(b.getAttribute("data-hk-new")); });
   });
+  // V131: en la computadora la rueda del mouse desplaza la barra de lado
+  document.addEventListener("wheel", function (e) {
+    var d = e.target.closest && e.target.closest(".dock"); if (!d || d.scrollWidth <= d.clientWidth + 2 || Math.abs(e.deltaX) > Math.abs(e.deltaY)) return;
+    d.scrollLeft += e.deltaY; e.preventDefault();
+  }, { passive: false });
   document.addEventListener("keydown", function (e) {
     var t = e.target;
     if ((e.key === "Enter" || e.key === " ") && t && t.getAttribute && t.getAttribute("role") === "button" && t.closest(".hk-home")) { e.preventDefault(); t.click(); }
@@ -336,7 +341,7 @@
       ponerSi(W.codigo, 3, 1);
       // exactamente 7 × 5: todo cabe en las celdas libres alrededor del rostro, sin filas extra
       var slots = [[3, 0], [3, 6], [3, 5], [4, 1], [4, 6], [4, 5]];
-      if (rapido && libre(3, 5, 1, 2)) { poner(conArea(rapido, "hk-panel hk-quick"), 3, 5, 1, 2); rapido = null; }
+      if (rapido && libre(4, 5, 1, 2)) { poner(conArea(rapido, "hk-panel hk-quick"), 4, 5, 1, 2); rapido = null; }
       kpiHTML.forEach(function (h) { var s = slots.filter(function (p) { return libre(p[0], p[1]); })[0]; if (s) poner(h, s[0], s[1]); });
       if (rapido && libre(4, 5, 1, 2)) poner(conArea(rapido, "hk-panel hk-quick"), 4, 5, 1, 2);
       maxR = 4;
@@ -562,7 +567,7 @@
   var menu = document.createElement("div");
   menu.className = "hk-menu"; menu.id = "hkMenu"; menu.setAttribute("role", "dialog"); menu.setAttribute("aria-label", "Menú MDZ");
   menu.innerHTML =
-    '<div class="hk-menu-head"><span class="hk-logo"></span><b>MDZ</b><small>Sanctuary · v129</small></div>' +
+    '<div class="hk-menu-head"><span class="hk-logo"></span><b>MDZ</b><small>Sanctuary · v131</small></div>' +
     '<h4>Color</h4><div class="hk-pal-grid">' + swatches() + "</div>" +
     '<h4>Estilo</h4><div class="hk-seg"><button type="button" data-hk-style="mint">Menta</button><button type="button" data-hk-style="glass">Liquid glass</button></div>' +
     '<div class="hk-menu-acts"><button type="button" data-act="lock"><svg class="i"><use href="#i-lock"/></svg>Bloquear</button><button type="button" data-act="logout" class="out"><svg class="i"><use href="#i-logout"/></svg>Salir</button></div>';
