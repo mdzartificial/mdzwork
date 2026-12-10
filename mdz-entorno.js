@@ -549,7 +549,7 @@
   var menu = document.createElement("div");
   menu.className = "hk-menu"; menu.id = "hkMenu"; menu.setAttribute("role", "dialog"); menu.setAttribute("aria-label", "Menú MDZ");
   menu.innerHTML =
-    '<div class="hk-menu-head"><span class="hk-logo"></span><b>MDZ</b><small>Sanctuary · v121</small></div>' +
+    '<div class="hk-menu-head"><span class="hk-logo"></span><b>MDZ</b><small>Sanctuary · v122</small></div>' +
     '<h4>Color</h4><div class="hk-pal-grid">' + swatches() + "</div>" +
     '<h4>Estilo</h4><div class="hk-seg"><button type="button" data-hk-style="mint">Menta</button><button type="button" data-hk-style="glass">Liquid glass</button></div>' +
     '<div class="hk-menu-acts"><button type="button" data-act="lock"><svg class="i"><use href="#i-lock"/></svg>Bloquear</button><button type="button" data-act="logout" class="out"><svg class="i"><use href="#i-logout"/></svg>Salir</button></div>';
@@ -605,6 +605,15 @@
       if (x.dataset.route === "combustible" && safe(function () { return !!modById("coche"); }, false)) x.hidden = true;
       if (x.dataset.route === "coche") x.classList.toggle("active", body.dataset.route === "coche" || body.dataset.route === "combustible");
     });
+    // el asistente MDZ vive dentro de la barra, junto a los módulos (el botón flotante se oculta)
+    if (!dock.querySelector(".hk-ask")) {
+      var ask = document.createElement("button");
+      ask.type = "button"; ask.className = "dock-btn hk-ask"; ask.title = "Pregúntale a MDZ (Ctrl+K)"; ask.setAttribute("aria-label", "Pregúntale a MDZ");
+      ask.innerHTML = '<svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="7" width="14" height="11" rx="3"/><path d="M12 7V4M9.5 12h.01M14.5 12h.01M9.5 15h5"/></svg><span>Asistente</span>';
+      ask.addEventListener("click", function (e) { e.preventDefault(); e.stopPropagation(); var f = $id("r9Fab"); if (f) f.click(); });
+      var marca = dock.querySelector(".dock-brand");
+      if (marca && marca.nextSibling) dock.insertBefore(ask, marca.nextSibling); else dock.appendChild(ask);
+    }
   }
   if (dock) new MutationObserver(prepararBarra).observe(dock, { childList: true });
   prepararBarra();

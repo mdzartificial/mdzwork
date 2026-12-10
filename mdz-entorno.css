@@ -1039,3 +1039,15 @@ html body .shell .hk-home .hk-l:not(#hkNada), html body #hkStage .hk-l:not(#hkNa
 html[data-hk] body.in-app #view .hk-lista > article.card > .card-head .card-title { text-align: left !important; flex-direction: row !important; align-items: center !important; justify-content: flex-start !important; }
 html[data-hk] body.in-app #view .hk-lista > article.card > .card-head .card-title .tags { margin: 0 !important; }
 html[data-hk] body.in-app #view .hk-lista > article.card > .card-head .seal { flex: none; width: 34px !important; height: 34px !important; min-width: 34px !important; }
+
+/* ===== 20 · V122: asistente dentro de la barra de módulos ===== */
+html body.in-app .r9-fab:not(#hkNada) { display: none !important; }
+html body.in-app .dock .hk-ask:not(#hkNada) { position: relative; }
+html body.in-app .dock .hk-ask:not(#hkNada) svg { width: 19px; height: 19px; }
+html body.in-app .dock .hk-ask:not(#hkNada)::after { content: ""; position: absolute; top: 5px; right: 5px; width: 6px; height: 6px; border-radius: 50%; background: var(--hk-neon); box-shadow: 0 0 8px var(--hk-neon); }
+html[data-hk] body.in-app .dock .dock-btn.hk-ask:not(#hkNada) svg { stroke: currentColor !important; fill: none !important; display: block !important; }
+/* asistente legible en las paletas oscuras */
+html[data-hk="noche"] body.in-app .r9-panel:not(#hkNada) :is(.r9-chip, button.btn, .btn-glass, .r9-msg button) { background: rgba(255, 255, 255, .08) !important; color: var(--hk-ink) !important; border: 1px solid rgba(var(--hk-neon-rgb), .25) !important; box-shadow: none !important; }
+html[data-hk="noche"] body.in-app .r9-panel:not(#hkNada) .r9-ask input { background: rgba(255, 255, 255, .07) !important; color: var(--hk-ink) !important; border: 1px solid rgba(var(--hk-neon-rgb), .25) !important; }
+html[data-hk="noche"] body.in-app .r9-panel:not(#hkNada) .r9-ask input::placeholder { color: var(--hk-ink3) !important; }
+html[data-hk="noche"] body.in-app .r9-panel:not(#hkNada) .r9-ask button[type="submit"] { background: var(--hk-neon) !important; color: #061217 !important; }
