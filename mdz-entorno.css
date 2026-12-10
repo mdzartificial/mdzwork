@@ -982,3 +982,60 @@ html[data-hk]:not([data-hk="noche"]) body .modal-card:not(#loginModalCard):not(#
 html[data-hk]:not([data-hk="noche"]) body .modal-card:not(#loginModalCard):not(#hkNada) :is(input, select, textarea):not([type="checkbox"]):not([type="radio"]):not([type="range"]) { color: var(--hk-ink) !important; }
 html[data-hk]:not([data-hk="noche"]) body .modal-card:not(#loginModalCard):not(#hkNada) :is(.btn-glass, .btn-ghost) { color: var(--hk-ink) !important; }
 html[data-hk="noche"] body .modal-card:not(#loginModalCard):not(#hkNada) .modal-actions :is(button[type="submit"], .btn:last-child) { background: var(--hk-neon) !important; color: #061217 !important; border: 0 !important; box-shadow: 0 0 16px rgba(var(--hk-neon-rgb), .35) !important; }
+
+/* ===== 19 · V121: listas compactas, letras nuevas, cuentas, dos tanques ===== */
+/* letras de la portada: grotesca mono limpia (la Z pixelada ya no) + ™ */
+html body .hk-l, html body .shell .hk-l, html #hkStage .hk-l { font-family: "HKMono", ui-monospace, monospace !important; font-weight: 500 !important; letter-spacing: -.02em !important; font-size: calc(var(--hk-w, 14vw) * .5) !important; position: relative; }
+html.hk-port body .shell .hk-l, html.hk-port #hkStage .hk-l { font-size: calc(var(--hk-w) * .78) !important; }
+.hk-l .hk-tm { position: absolute; top: .08em; left: 100%; margin-left: .04em; font-size: .26em; line-height: 1; font-weight: 500; letter-spacing: 0; }
+
+/* listas: una fila por registro, se abre al tocarla (vidrio igual que el resto) */
+html[data-hk] body.in-app #view .cards.hk-lista:not(#hkNada) { display: flex !important; flex-direction: column !important; gap: 8px !important; grid-template-columns: none !important; }
+html[data-hk] body.in-app #view .hk-lista > article.card:not(#hkNada) { padding: 0 !important; min-height: 0 !important; animation: none !important; }
+html[data-hk] body.in-app #view .hk-lista > article.card > .card-head { display: flex !important; align-items: center !important; gap: 14px !important; padding: 10px 14px !important; margin: 0 !important; cursor: pointer; min-height: 56px; }
+html[data-hk] body.in-app #view .hk-lista > article.card > .card-head .card-title { flex: 0 1 34%; min-width: 0; display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+html[data-hk] body.in-app #view .hk-lista > article.card > .card-head .card-title strong { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 100%; }
+.hk-fila-res { flex: 1 1 auto; min-width: 0; display: flex; align-items: baseline; gap: 10px; overflow: hidden; white-space: nowrap; }
+.hk-fila-k { font: 500 10px "HKMono", ui-monospace, monospace; text-transform: uppercase; letter-spacing: .04em; opacity: .6; flex: none; }
+.hk-fila-v { overflow: hidden; text-overflow: ellipsis; font-size: 13px; }
+.hk-fila-x { font: 500 10px "HKMono", ui-monospace, monospace; text-transform: uppercase; color: var(--hk-neon); flex: none; }
+html[data-hk]:not([data-hk="noche"]) .hk-fila-x { color: color-mix(in srgb, var(--hk-neon) 50%, #0b3d22); }
+.hk-fila-btn { flex: none; width: 30px; height: 30px; display: grid; place-items: center; border-radius: 9px; border: 1px solid rgba(var(--hk-neon-rgb, 94, 255, 136), .25); background: rgba(255, 255, 255, .08); color: inherit; cursor: pointer; transition: transform .25s ease; }
+.hk-abierta .hk-fila-btn { transform: rotate(180deg); }
+html[data-hk] body.in-app #view .hk-lista > article.card:not(.hk-abierta) > :is(.card-body, .card-foot) { display: none !important; }
+html[data-hk] body.in-app #view .hk-lista > article.card.hk-abierta > .card-body { display: grid !important; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 8px; padding: 0 14px 10px !important; }
+html[data-hk] body.in-app #view .hk-lista > article.card.hk-abierta > .card-body > .v-notes { grid-column: 1 / -1; }
+html[data-hk] body.in-app #view .hk-lista > article.card.hk-abierta > .card-foot { padding: 8px 14px 10px !important; }
+html[data-hk] body.in-app #view .hk-lista > article.card.hk-abierta { box-shadow: 0 0 0 1px rgba(var(--hk-neon-rgb, 94, 255, 136), .35), 0 10px 30px rgba(0, 0, 0, .18) !important; }
+@media (max-width: 620px) {
+  .hk-fila-res { display: none; }
+  html[data-hk] body.in-app #view .hk-lista > article.card > .card-head .card-title { flex: 1 1 auto; }
+}
+
+/* finanzas: título "Mis cuentas" con aire, botones por cuenta e historial */
+html[data-hk] body.in-app #view .acc-panel:not(#hkNada) { padding: 20px 20px 18px !important; }
+html[data-hk] body.in-app #view .acc-panel > .panel-head { padding: 0 0 6px !important; margin-bottom: 8px !important; }
+.hk-acc-q { display: flex; gap: 6px; margin-top: 4px; }
+.hk-acc-q button { flex: 1; padding: 6px 4px; border-radius: 8px; border: 1px solid rgba(var(--hk-neon-rgb, 94, 255, 136), .28); background: rgba(255, 255, 255, .08); color: inherit; font: 500 11px "Sora", sans-serif; cursor: pointer; }
+.hk-acc-q button:hover { background: rgba(var(--hk-neon-rgb, 94, 255, 136), .18); }
+.hk-acc-tag { font: 500 11px "HKMono", ui-monospace, monospace; text-transform: uppercase; padding: 3px 8px; border-radius: 99px; background: rgba(var(--hk-neon-rgb, 94, 255, 136), .18); margin-left: 8px; }
+.hk-acc-hist { margin-top: 12px; padding-top: 10px; border-top: 1px solid rgba(var(--hk-neon-rgb, 94, 255, 136), .2); }
+.hk-acc-hist small { font: 500 10px "HKMono", ui-monospace, monospace; text-transform: uppercase; letter-spacing: .05em; opacity: .7; }
+.hk-acc-hist ul { list-style: none; margin: 8px 0 0; padding: 0; display: flex; flex-direction: column; gap: 6px; max-height: 160px; overflow: auto; }
+.hk-acc-hist li { display: flex; gap: 10px; align-items: baseline; font-size: 12px; }
+.hk-acc-hist li span, .hk-acc-hist li em { opacity: .7; font-style: normal; font-size: 11px; }
+
+/* vehículo: dos tanques (GLP y gasolina) */
+.hk-tanques { display: flex; gap: 18px; align-items: flex-start; }
+.hk-tanques .hk-tanque { width: 124px !important; height: 124px !important; }
+.hk-t-nom { font: 500 10px "HKMono", ui-monospace, monospace; text-transform: uppercase; letter-spacing: .06em; font-style: normal; opacity: .8; }
+.hk-t-pie { font: 500 10px "HKMono", ui-monospace, monospace; opacity: .75; text-align: center; max-width: 130px; }
+.hk-t-gas .hk-tanque { --hk-neon: #ffc35a; }
+@media (max-width: 620px) { .hk-tanques .hk-tanque { width: 112px !important; height: 112px !important; } .hk-tanques { gap: 12px; } }
+html body.in-app .shell .hk-cap input[data-hk-tanque-gas]:not(#hkNada) { width: 54px !important; height: 26px !important; padding: 0 6px !important; border-radius: 6px !important; background: rgba(255, 255, 255, .08) !important; border: 1px solid color-mix(in srgb, var(--hk-neon) 35%, transparent) !important; color: #fff !important; font-size: 12px !important; text-align: center; box-shadow: none !important; min-height: 0 !important; }
+/* letras: gana a la regla del Resumen */
+html body .shell .hk-home .hk-l:not(#hkNada), html body #hkStage .hk-l:not(#hkNada) { font-family: "HKMono", ui-monospace, monospace !important; font-weight: 500 !important; letter-spacing: -.02em !important; }
+/* filas: título a la izquierda, etiqueta al lado */
+html[data-hk] body.in-app #view .hk-lista > article.card > .card-head .card-title { text-align: left !important; flex-direction: row !important; align-items: center !important; justify-content: flex-start !important; }
+html[data-hk] body.in-app #view .hk-lista > article.card > .card-head .card-title .tags { margin: 0 !important; }
+html[data-hk] body.in-app #view .hk-lista > article.card > .card-head .seal { flex: none; width: 34px !important; height: 34px !important; min-width: 34px !important; }

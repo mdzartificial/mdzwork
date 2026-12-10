@@ -137,8 +137,8 @@
       if (r === 0 && c === 0) html += '<div class="hk-c hk-hi"' + (C === 7 ? "" : ' style="grid-column:span 5"') + '><span>Hola,<br>soy MDZ.</span><span>Tu bóveda<br>personal</span></div>';
       else if (r === 0 && C !== 7) continue;
       else if (C === 7 && r === 3 && c === 1) html += codigo;
-      else if (C === 7 && r === 2 && word.charAt(c)) html += '<div class="hk-c"><span class="hk-l">' + word.charAt(c) + "</span></div>";
-      else if (C !== 7 && r === 3 && c >= 1 && c <= 3) html += '<div class="hk-c"><span class="hk-l">' + word.charAt(c - 1) + "</span></div>";
+      else if (C === 7 && r === 2 && word.charAt(c)) html += '<div class="hk-c"><span class="hk-l">' + word.charAt(c) + (c === word.length - 1 ? '<sup class="hk-tm">™</sup>' : "") + "</span></div>";
+      else if (C !== 7 && r === 3 && c >= 1 && c <= 3) html += '<div class="hk-c"><span class="hk-l">' + word.charAt(c - 1) + (c === 3 ? '<sup class="hk-tm">™</sup>' : "") + "</span></div>";
       else html += '<div class="hk-c"></div>';
     }
     grid.innerHTML = html + estrellas(C, R);
@@ -319,7 +319,7 @@
       ponerSi(W.pend, 1, 1);
       poner(buscarHTML, 1, 5);
       poner(W.marca, 1, 6);
-      for (var c = 0; c < 7; c++) letras.push([2, c, PALABRA.charAt(c)]);
+      for (var c = 0; c < 7; c++) letras.push([2, c, PALABRA.charAt(c) + (c === 6 ? "™" : "")]);
       ponerSi(W.gastos, 4, 0);
       ponerSi(W.codigo, 3, 1);
       // exactamente 7 × 5: todo cabe en las celdas libres alrededor del rostro, sin filas extra
@@ -338,7 +338,7 @@
       ponerSi(W.pend, 1, 4);
       ponerSi(W.codigo, 2, 0);
       poner(W.marca, 2, 4);
-      for (var t = 0; t < 3; t++) letras.push([3, t + 1, PALABRA_CORTA.charAt(t)]);
+      for (var t = 0; t < 3; t++) letras.push([3, t + 1, PALABRA_CORTA.charAt(t) + (t === 2 ? "™" : "")]);
       ponerSi(W.gastos, 4, 0);
       var huecos = [[3, 0], [3, 4], [4, 4], [5, 0], [5, 4], [6, 0], [6, 4], [7, 0], [7, 1], [7, 2], [7, 3], [7, 4]];
       kpiHTML.forEach(function (h) { var s2 = huecos.filter(function (p) { return libre(p[0], p[1]); })[0]; if (s2) poner(h, s2[0], s2[1]); });
@@ -347,7 +347,7 @@
     } else {
       // teléfono (5 × 7): saludo arriba, la persona en las filas 1 a 5 con MDZ al centro; los datos debajo
       poner(saludoHTML, 0, 0, 1, 5);
-      for (var i = 0; i < 3; i++) letras.push([3, i + 1, PALABRA_CORTA.charAt(i)]);
+      for (var i = 0; i < 3; i++) letras.push([3, i + 1, PALABRA_CORTA.charAt(i) + (i === 2 ? "™" : "")]);
       var r = 7;
       poner(buscarHTML, r, 0, 1, 5); r++;
       if (W.balance || W.vault) { ponerSi(W.balance, r, 0, 1, W.vault ? 3 : 5); ponerSi(W.vault, r, W.balance ? 3 : 0, 1, W.balance ? 2 : 5); r++; }
@@ -370,7 +370,7 @@
       var o = ocupado[y + "," + x];
       if (o === true) continue;
       var a = area(y, x, 1, 1);
-      celdas += typeof o === "string" ? '<div class="hk-c" style="grid-area:' + a + '"><span class="hk-l">' + esc(o.slice(1)) + "</span></div>" : '<div class="hk-c" style="grid-area:' + a + '"></div>';
+      celdas += typeof o === "string" ? '<div class="hk-c" style="grid-area:' + a + '"><span class="hk-l">' + esc(o.slice(1)).replace("™", '<sup class="hk-tm">™</sup>') + "</span></div>" : '<div class="hk-c" style="grid-area:' + a + '"></div>';
     }
     return '<div class="hk-home" style="--hk-cols:' + C + ";--hk-rows:" + R + '">' + celdas + cards.join("") + estrellas(C, R, cardDe) + "</div>";
   }
@@ -408,6 +408,28 @@
 
   // ---------------- VEHÍCULO: TARJETA DE ABASTECIMIENTO ----------------
   var ICONO_GRIFO = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 21V5a2 2 0 0 1 2-2h7a2 2 0 0 1 2 2v16"/><path d="M3 21h13"/><path d="M7 7h5v4H7z"/><path d="M15 10h1.5a1.5 1.5 0 0 1 1.5 1.5V16a1.5 1.5 0 0 0 3 0V8.5L18 6"/></svg>';
+  function grupoComb(t) { t = String(t || "").toUpperCase(); return /GLP|GNV/.test(t) ? "glp" : "gas"; }
+  var TANQUE_GAS_KEY = "mdz_tanque_gas";
+  function tanqueGas() { var n = parseFloat(safe(function () { return localStorage.getItem(TANQUE_GAS_KEY); }, "")); return n > 0 ? n : 12; }
+  // dos tanques: GLP (siempre se carga en 0) y gasolina (la del encendido)
+  function tanqueInfo(g) {
+    var num = function (v) { return Number(String(v == null ? "" : v).replace(/[^0-9.\-]/g, "")) || 0; };
+    var fills = safe(function () { return itemsOf("combustible"); }, []).filter(function (it) { return grupoComb(it.data.tipo) === g; }).map(function (it) {
+      var gal = num(it.data.galones), imp = num(it.data.importe), pr = num(it.data.precio);
+      return { gal: gal || (pr && imp ? imp / pr : 0), imp: imp, pr: pr || (gal && imp ? imp / gal : 0), km: num(it.data.km), fecha: String(it.data.fecha || ""), tipo: it.data.tipo || "" };
+    }).sort(function (a, b) { return b.fecha.localeCompare(a.fecha) || b.km - a.km; });
+    var ult = fills[0] || null, cap = g === "glp" ? tanqueGal() : tanqueGas();
+    var pc = ult ? Math.max(0, Math.min(100, Math.round(ult.gal / cap * 100))) : 0;
+    // consumo entre cargas de gasolina: galones de la carga anterior repartidos en los km y días hasta la siguiente
+    var cons = null;
+    for (var i = 0; i < fills.length - 1 && !cons; i++) {
+      var c = fills[i], p = fills[i + 1];
+      var km = c.km && p.km ? c.km - p.km : 0, dd = (new Date(c.fecha + "T00:00") - new Date(p.fecha + "T00:00")) / 864e5;
+      if (p.gal && (km > 0 || dd > 0)) cons = { por100: km > 0 ? p.gal / km * 100 : 0, porDia: dd > 0 ? p.gal / dd : 0, km: km, dias: dd };
+    }
+    return { g: g, ult: ult, cap: cap, pc: pc, n: fills.length, cons: cons };
+  }
+
   // ---- rendimiento de combustible (Andrea carga siempre con el tanque en 0) ----
   // lo recorrido entre dos cargas lo rindió la carga ANTERIOR: km / galones de esa carga.
   // Una placa vacía no corta el tramo (antes, una carga sin placa y otra con placa daban "—").
@@ -420,8 +442,10 @@
         var num = function (v) { return Number(String(v == null ? "" : v).replace(/[^0-9.\-]/g, "")) || 0; };
         var pl = function (v) { return String(v || "").trim().toUpperCase().replace(/[^A-Z0-9]/g, ""); };
         var fill = itemsOf("combustible").map(function (it) { return { it: it, km: num(it.data.km), gal: num(it.data.galones), imp: num(it.data.importe), fecha: String(it.data.fecha || ""), placa: pl(it.data.placa) }; });
-        var conKm = fill.filter(function (f) { return f.km > 0; }).sort(function (a, b) { return a.km - b.km || a.fecha.localeCompare(b.fecha); });
-        var by = new Map(), tDist = 0, tGal = 0, tImp = 0, dImp = 0;
+        var by = new Map(), tDist = 0, tGal = 0, tImp = 0, dImp = 0, porGrupo = {};
+        ["glp", "gas"].forEach(function (g) {
+        var conKm = fill.filter(function (f) { return f.km > 0 && grupoComb(f.it.data.tipo) === g; }).sort(function (a, b) { return a.km - b.km || a.fecha.localeCompare(b.fecha); });
+        var gD = 0, gG = 0;
         for (var i = 0; i < conKm.length; i++) {
           var c = conKm[i], p = null;
           for (var k = i - 1; k >= 0; k--) { var q = conKm[k]; if (!q.placa || !c.placa || q.placa === c.placa) { p = q; break; } }
@@ -429,8 +453,14 @@
           var dist = c.km - p.km;
           if (dist <= 0 || dist > 3000 || !p.gal) continue;
           var x = { dist: dist, gal: p.gal, imp: p.imp, kmgal: dist / p.gal, costkm: p.imp ? p.imp / dist : 0, from: p.km };
-          by.set(c.it.id, x); tDist += dist; tGal += p.gal; if (p.imp) { tImp += p.imp; dImp += dist; }
+          by.set(c.it.id, x); gD += dist; gG += p.gal;
+          if (g === "glp" || !porGrupo.glp) { /* el rendimiento principal es el del GLP */ }
+          if (g === "glp") { tDist += dist; tGal += p.gal; if (p.imp) { tImp += p.imp; dImp += dist; } }
         }
+        porGrupo[g] = { dist: gD, gal: gG, kmgal: gG ? gD / gG : 0 };
+        });
+        if (!tDist && porGrupo.gas && porGrupo.gas.dist) { tDist = porGrupo.gas.dist; tGal = porGrupo.gas.gal; }
+        st.porGrupo = porGrupo;
         if (!by.size) return st;
         st.by = by; st.tDist = tDist; st.kmgal = tGal ? tDist / tGal : 0; st.costkm = dImp ? tImp / dImp : 0;
         return st;
@@ -466,8 +496,13 @@
         '<header><span class="hk-veh-ico">' + ICONO_GRIFO + '</span><div><small>Vehículo · abastecimiento</small><strong>Estado del vehículo</strong></div>' +
           '<div class="hk-veh-tabs" role="tablist"><button type="button" role="tab" data-act="nav" data-route="coche" aria-selected="' + !enComb + '">Mantenimiento</button><button type="button" role="tab" data-act="nav" data-route="combustible" aria-selected="' + enComb + '">Abastecimiento</button></div></header>' +
         '<div class="hk-veh-in">' +
-          '<div class="hk-tanque-w"><div class="hk-tanque" style="--p:' + pc + '"><i></i><span><b>' + (ult ? pc + "%" : "—") + '</b><small>' + (ult ? galTxt(gal) + " de " + galTxt(cap) + " gal" : "sin cargas") + '</small></span></div>' +
-            '<label class="hk-cap">Tanque <input type="number" min="1" max="40" step="0.5" value="' + cap + '" data-hk-tanque aria-label="Capacidad del tanque en galones"> gal</label></div>' +
+          '<div class="hk-tanques">' + [tanqueInfo("glp"), tanqueInfo("gas")].map(function (t) {
+            var nombre = t.g === "glp" ? "GLP" : "Gasolina";
+            var pie = t.g === "gas" && t.cons ? (t.cons.por100 ? "≈ " + t.cons.por100.toFixed(1) + " gal / 100 km" : "≈ " + t.cons.porDia.toFixed(2) + " gal / día") : (t.ult ? "hace " + Math.max(0, Math.round((hoy - new Date(t.ult.fecha + "T00:00")) / 864e5)) + " d" : "");
+            return '<div class="hk-tanque-w hk-t-' + t.g + '"><em class="hk-t-nom">' + nombre + '</em><div class="hk-tanque" style="--p:' + t.pc + '"><i></i><span><b>' + (t.ult ? t.pc + "%" : "—") + '</b><small>' + (t.ult ? galTxt(t.ult.gal) + " de " + galTxt(t.cap) + " gal" : "sin cargas") + '</small></span></div>' +
+              '<label class="hk-cap">Tanque <input type="number" min="1" max="40" step="0.5" value="' + t.cap + '" ' + (t.g === "glp" ? "data-hk-tanque" : "data-hk-tanque-gas") + ' aria-label="Capacidad del tanque de ' + nombre + ' en galones"> gal</label>' +
+              (pie ? '<span class="hk-t-pie">' + esc(pie) + "</span>" : "") + "</div>";
+          }).join("") + "</div>" +
           '<div class="hk-veh-g">' +
             stat("Último abastecimiento", ult ? esc(galTxt(gal)) + " <i>gal</i>" : "—", ult ? dinero(ult.imp) + (precio ? " · " + dinero(precio) + "/gal" : "") + (hace === null ? "" : " · " + (hace === 0 ? "hoy" : "hace " + hace + " d")) : "Registra tu primera carga") +
             stat("Rendimiento", f && f.kmgal ? esc(f.kmgal.toFixed(1)) + " <i>km/gal</i>" : "—", f && f.monthImp ? "Este mes " + dinero(f.monthImp) : "Anota el km en cada carga") +
@@ -479,9 +514,9 @@
     }, "");
   }
   document.addEventListener("change", function (e) {
-    var t = e.target; if (!t.matches || !t.matches("[data-hk-tanque]")) return;
+    var t = e.target; if (!t.matches || !t.matches("[data-hk-tanque], [data-hk-tanque-gas]")) return;
     var n = parseFloat(t.value); if (!(n > 0)) return;
-    safe(function () { localStorage.setItem(TANQUE_KEY, String(n)); });
+    safe(function () { localStorage.setItem(t.matches("[data-hk-tanque-gas]") ? TANQUE_GAS_KEY : TANQUE_KEY, String(n)); });
     var v = $id("view"), c = v && v.querySelector(".hk-veh"); if (c) { c.remove(); ponerVehiculo(); }
   });
   function ponerVehiculo() {
@@ -514,7 +549,7 @@
   var menu = document.createElement("div");
   menu.className = "hk-menu"; menu.id = "hkMenu"; menu.setAttribute("role", "dialog"); menu.setAttribute("aria-label", "Menú MDZ");
   menu.innerHTML =
-    '<div class="hk-menu-head"><span class="hk-logo"></span><b>MDZ</b><small>Sanctuary · v120</small></div>' +
+    '<div class="hk-menu-head"><span class="hk-logo"></span><b>MDZ</b><small>Sanctuary · v121</small></div>' +
     '<h4>Color</h4><div class="hk-pal-grid">' + swatches() + "</div>" +
     '<h4>Estilo</h4><div class="hk-seg"><button type="button" data-hk-style="mint">Menta</button><button type="button" data-hk-style="glass">Liquid glass</button></div>' +
     '<div class="hk-menu-acts"><button type="button" data-act="lock"><svg class="i"><use href="#i-lock"/></svg>Bloquear</button><button type="button" data-act="logout" class="out"><svg class="i"><use href="#i-logout"/></svg>Salir</button></div>';
@@ -608,6 +643,139 @@
     if (ahora === dentro) return; dentro = ahora; cerrarMenu(); medidas(); construirFondo(); marcar(); aplicarEstilo();
     if (ahora) safe(function () { if (typeof Spider !== "undefined") Spider.setMode("app"); });
   }
+
+  // ================= V121 =================
+  // ---- 1. Listas compactas en todos los módulos: una fila por registro; se abre al tocarla ----
+  var abiertos = {};
+  function idDe(card) { var x = card.querySelector("[data-id]"); return x ? x.getAttribute("data-id") : ""; }
+  function resumenDe(card) {
+    var filas = card.querySelectorAll(".card-body .v-row");
+    for (var i = 0; i < filas.length; i++) {
+      var v = filas[i].querySelector(".v-val"); if (!v || v.classList.contains("v-secret")) continue;
+      var k = filas[i].firstElementChild ? filas[i].firstElementChild.textContent.trim() : "";
+      var t = v.cloneNode(true); var soon = t.querySelector(".soon, .late, span"); var extra = soon ? soon.textContent.trim() : ""; if (soon) soon.remove();
+      var txt = t.textContent.replace(/\s+/g, " ").trim(); if (!txt) continue;
+      return '<span class="hk-fila-k">' + esc(k) + '</span><span class="hk-fila-v">' + esc(txt) + "</span>" + (extra ? '<span class="hk-fila-x">' + esc(extra) + "</span>" : "");
+    }
+    return "";
+  }
+  function compactar() {
+    safe(function () {
+      if (!view || view.querySelector(".hk-home")) return;
+      view.querySelectorAll(".cards").forEach(function (lista) {
+        lista.classList.add("hk-lista");
+        lista.querySelectorAll(":scope > article.card").forEach(function (card) {
+          if (card.dataset.hkFila) return;
+          card.dataset.hkFila = "1";
+          var id = idDe(card), head = card.querySelector(".card-head"); if (!head) return;
+          var res = document.createElement("div"); res.className = "hk-fila-res"; res.innerHTML = resumenDe(card);
+          var flecha = document.createElement("button"); flecha.type = "button"; flecha.className = "hk-fila-btn"; flecha.setAttribute("aria-label", "Abrir"); flecha.innerHTML = '<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>';
+          head.appendChild(res); head.appendChild(flecha);
+          head.setAttribute("role", "button"); head.setAttribute("tabindex", "0");
+          if (abiertos[id]) card.classList.add("hk-abierta");
+          head.setAttribute("aria-expanded", String(!!abiertos[id]));
+        });
+      });
+    });
+  }
+  document.addEventListener("click", function (e) {
+    var head = e.target.closest && e.target.closest(".hk-lista article.card > .card-head");
+    if (!head) return;
+    if (e.target.closest("a, input, select, textarea") || (e.target.closest("button") && !e.target.closest(".hk-fila-btn"))) return;
+    var card = head.parentElement, id = idDe(card), on = !card.classList.contains("hk-abierta");
+    card.classList.toggle("hk-abierta", on); head.setAttribute("aria-expanded", String(on));
+    if (id) { if (on) abiertos[id] = 1; else delete abiertos[id]; }
+  });
+  document.addEventListener("keydown", function (e) {
+    if (e.key !== "Enter" && e.key !== " ") return;
+    var head = e.target.closest && e.target.closest(".hk-lista article.card > .card-head"); if (!head || e.target !== head) return;
+    e.preventDefault(); head.click();
+  });
+
+  // ---- 2. Ajustes: sin el panel "Cómo se protege tu información" ----
+  function quitarProteccion() {
+    safe(function () {
+      if (!view) return;
+      view.querySelectorAll("section.panel, .panel").forEach(function (p) {
+        var h = p.querySelector("h3"); if (h && /^C[oó]mo se protege/i.test(h.textContent.trim())) p.remove();
+      });
+    });
+  }
+
+  // ---- 3. Finanzas: gasto / ingreso directo en cada cuenta + historial del saldo inicial ----
+  function cuentasRapidas() {
+    safe(function () {
+      if (!view || body.dataset.route !== "finanzas") return;
+      view.querySelectorAll(".acc-grid .acc-card").forEach(function (c) {
+        if (c.querySelector(".hk-acc-q")) return;
+        var nm = c.querySelector(".acc-name"); var cuenta = nm ? nm.textContent.trim() : ""; if (!cuenta || cuenta === "Sin cuenta") return;
+        c.insertAdjacentHTML("beforeend", '<span class="hk-acc-q"><button type="button" data-hk-acc="Gasto" data-cuenta="' + esc(cuenta) + '">− Gasto</button><button type="button" data-hk-acc="Ingreso" data-cuenta="' + esc(cuenta) + '">+ Ingreso</button></span>');
+      });
+    });
+  }
+  function ponerCampo(form, key, val) {
+    var el = form.querySelector("#f_" + key) || form.querySelector('[name="' + key + '"]'); if (!el) return;
+    if (el.tagName === "SELECT" && ![].some.call(el.options, function (o) { return o.value === val; })) return;
+    el.value = val; el.dispatchEvent(new Event("input", { bubbles: true })); el.dispatchEvent(new Event("change", { bubbles: true }));
+  }
+  document.addEventListener("click", function (e) {
+    var b = e.target.closest && e.target.closest("[data-hk-acc]"); if (!b) return;
+    e.preventDefault(); e.stopPropagation();
+    var tipo = b.getAttribute("data-hk-acc"), cuenta = b.getAttribute("data-cuenta");
+    safe(function () {
+      if (!canTouch()) { var t = $id("editToggle"); if (t) t.click(); }
+      setTimeout(function () {
+        safe(function () { openItemForm("finanzas"); });
+        setTimeout(function () {
+          var f = $id("itemForm"); if (!f) return;
+          ponerCampo(f, "tipo", tipo); ponerCampo(f, "cuenta", cuenta);
+          var h = document.querySelector(".modal-card h3"); if (h && !h.querySelector(".hk-acc-tag")) h.insertAdjacentHTML("beforeend", ' <span class="hk-acc-tag">' + esc(tipo) + " · " + esc(cuenta) + "</span>");
+          var m = f.querySelector("#f_monto"); if (m) m.focus();
+        }, 60);
+      }, canTouch() ? 0 : 250);
+    });
+  }, true);
+  // historial: cada vez que cambias el saldo inicial, el valor anterior queda guardado (cifrado junto a tus módulos)
+  safe(function () {
+    if (typeof submitAccForm !== "function") return;
+    var accOriginal = submitAccForm;
+    submitAccForm = function (f) {
+      safe(function () {
+        var fin = modById("finanzas"), name = modalCtx && modalCtx.name; if (!fin || !name) return;
+        var antes = (fin.accounts || {})[name]; if (!antes) return;
+        var raw = f.elements.inicial.value.trim(), nuevo = raw === "" ? "" : Number(raw), desde = f.elements.desde.value || "";
+        if (String(antes.inicial) === String(nuevo) && String(antes.desde || "") === desde) return;
+        var h = Object.assign({}, fin.accountsHist || {}); h[name] = (h[name] || []).concat([{ inicial: antes.inicial, desde: antes.desde || "", hasta: new Date().toISOString() }]).slice(-40);
+        fin.accountsHist = h;
+      });
+      return accOriginal.apply(this, arguments);
+    };
+  });
+  safe(function () {
+    if (typeof openAccEdit !== "function") return;
+    var abrirOriginal = openAccEdit;
+    openAccEdit = function (name) {
+      var out = abrirOriginal.apply(this, arguments);
+      safe(function () {
+        var fin = modById("finanzas"); var h = name && fin && fin.accountsHist ? (fin.accountsHist[name] || []) : [];
+        var form = $id("accForm"); if (!form || !h.length) return;
+        var filas = h.slice().reverse().map(function (x) {
+          var d = new Date(x.hasta), cuando = isNaN(d) ? "" : d.toLocaleDateString("es-PE", { day: "2-digit", month: "short", year: "numeric" });
+          return '<li><b>' + esc(money(Number(x.inicial) || 0)) + '</b><span>desde ' + esc(x.desde || "—") + '</span><em>cambiado el ' + esc(cuando) + "</em></li>";
+        }).join("");
+        form.insertAdjacentHTML("afterend", '<div class="hk-acc-hist"><small>Historial del saldo inicial</small><ul>' + filas + "</ul></div>");
+      });
+      return out;
+    };
+  });
+
+  // ---- 4. Observador: aplica todo cada vez que la vista cambia ----
+  var pendiente = false;
+  if (view) new MutationObserver(function () {
+    if (pendiente) return; pendiente = true;
+    requestAnimationFrame(function () { pendiente = false; compactar(); quitarProteccion(); cuentasRapidas(); });
+  }).observe(view, { childList: true, subtree: true });
+
   new MutationObserver(alCambiar).observe(body, { attributes: true, attributeFilter: ["class"] });
   alCambiar();
 })();
