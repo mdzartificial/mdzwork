@@ -567,7 +567,7 @@
   var menu = document.createElement("div");
   menu.className = "hk-menu"; menu.id = "hkMenu"; menu.setAttribute("role", "dialog"); menu.setAttribute("aria-label", "Menú MDZ");
   menu.innerHTML =
-    '<div class="hk-menu-head"><span class="hk-logo"></span><b>MDZ</b><small>Sanctuary · v131</small></div>' +
+    '<div class="hk-menu-head"><span class="hk-logo"></span><b>MDZ</b><small>Sanctuary · v132</small></div>' +
     '<h4>Color</h4><div class="hk-pal-grid">' + swatches() + "</div>" +
     '<h4>Estilo</h4><div class="hk-seg"><button type="button" data-hk-style="mint">Menta</button><button type="button" data-hk-style="glass">Liquid glass</button></div>' +
     '<div class="hk-menu-acts"><button type="button" data-act="lock"><svg class="i"><use href="#i-lock"/></svg>Bloquear</button><button type="button" data-act="logout" class="out"><svg class="i"><use href="#i-logout"/></svg>Salir</button></div>';
@@ -891,6 +891,129 @@
     });
   }
   if (view) new MutationObserver(function () { requestAnimationFrame(function () { panelPrecios(); ponerProyeccion(); }); }).observe(view, { childList: true, subtree: true });
+
+
+  // ================= V132 · Vehículo: kilometraje, SOAT, revisión técnica… + calendario sin duplicados =================
+  var TIPOS_VEH = ["Kilometraje", "SOAT", "Revisión técnica", "Revisión anual GLP", "Cambio de aceite", "Llantas", "Batería", "Brevete", "Impuesto vehicular", "Seguro", "Mantenimiento", "Papeleta", "Pago pendiente", "Otro"];
+  safe(function () {
+    var def = typeof DEFAULT_MODULES !== "undefined" && DEFAULT_MODULES.filter(function (m) { return m.id === "coche"; })[0]; if (!def) return;
+    var t = def.fields.filter(function (f) { return f.key === "tipo"; })[0]; if (t) t.options = TIPOS_VEH.slice();
+    if (!def.fields.some(function (f) { return f.key === "aseguradora"; })) def.fields.push({ key: "aseguradora", label: "Aseguradora / taller / entidad", type: "text", card: true });
+    if (!def.fields.some(function (f) { return f.key === "poliza"; })) def.fields.push({ key: "poliza", label: "N.º de póliza / certificado", type: "text" });
+  });
+  safe(function () {
+    if (typeof mergeModules !== "function") return;
+    var mergeOriginal = mergeModules;
+    mergeModules = function () {
+      var list = mergeOriginal.apply(this, arguments);
+      safe(function () {
+        var m = list.filter(function (x) { return x.id === "coche"; })[0]; if (!m) return;
+        var t = m.fields.filter(function (f) { return f.key === "tipo"; })[0];
+        if (t && Array.isArray(t.options)) TIPOS_VEH.forEach(function (o) { if (t.options.indexOf(o) < 0) t.options.push(o); });
+      });
+      return list;
+    };
+  });
+  function fichaHTML() {
+    return safe(function () {
+      var m = modById("coche"); if (!m) return "";
+      var items = itemsOf("coche"), hoy = new Date(); hoy.setHours(0, 0, 0, 0);
+      var lecturas = [];
+      items.forEach(function (i) { var k = Number(i.data.km) || 0; if (k) lecturas.push({ km: k, fecha: i.data.fecha || "" }); });
+      safe(function () { if (tieneMod("combustible")) itemsOf("combustible").forEach(function (i) { var k = Number(i.data.km || i.data.kilometraje) || 0; if (k) lecturas.push({ km: k, fecha: i.data.fecha || "" }); }); });
+      var act = lecturas.sort(function (a, b) { return b.km - a.km; })[0];
+      var ultimo = function (tipo) { return items.filter(function (i) { return i.data.tipo === tipo && i.data.vence; }).sort(function (a, b) { return String(b.data.vence).localeCompare(String(a.data.vence)); })[0]; };
+      var dias = function (v) { var d = new Date(v + "T00:00"); if (isNaN(d)) return null; return Math.round((d - hoy) / 864e5); };
+      var fechaTxt = function (v) { var d = new Date(v + "T00:00"); return isNaN(d) ? "" : d.toLocaleDateString("es-PE", { day: "numeric", month: "short", year: "numeric" }); };
+      var tile = function (k, tipo) {
+        var it = ultimo(tipo); if (!it) return '<div class="hk-vs hk-f-vacio"><small>' + esc(k) + '</small><b>—</b><span>Sin registrar</span></div>';
+        var n = dias(it.data.vence), cls = n === null ? "" : n < 0 ? " hk-f-mal" : n <= 30 ? " hk-f-ojo" : " hk-f-ok";
+        var txt = n === null ? "—" : n < 0 ? "Vencido" : n === 0 ? "Vence hoy" : n + " <i>días</i>";
+        return '<div class="hk-vs' + cls + '"><small>' + esc(k) + '</small><b>' + txt + '</b><span>Vence ' + esc(fechaTxt(it.data.vence)) + (it.data.aseguradora ? " · " + esc(it.data.aseguradora) : "") + "</span></div>";
+      };
+      var mant = items.filter(function (i) { return Number(i.data.proximo_km) > 0; }).sort(function (a, b) { return Number(b.data.km || 0) - Number(a.data.km || 0); })[0];
+      var mantTile = '<div class="hk-vs hk-f-vacio"><small>Próximo mantenimiento</small><b>—</b><span>Anota "Próximo cambio (km)"</span></div>';
+      if (mant && act) { var falta = Number(mant.data.proximo_km) - act.km; mantTile = '<div class="hk-vs' + (falta < 0 ? " hk-f-mal" : falta <= 500 ? " hk-f-ojo" : " hk-f-ok") + '"><small>Próximo mantenimiento</small><b>' + (falta < 0 ? "Pasado " + Math.abs(falta).toLocaleString("es-PE") : falta.toLocaleString("es-PE")) + ' <i>km</i></b><span>' + esc(titleOf(m, mant)) + " a los " + Number(mant.data.proximo_km).toLocaleString("es-PE") + " km</span></div>"; }
+      var btn = function (tipo, txt) { return '<button type="button" data-hk-veh="' + esc(tipo) + '">+ ' + esc(txt) + "</button>"; };
+      return '<div class="hk-ficha"><h4>Documentos y control</h4><div class="hk-ficha-g">' +
+        '<div class="hk-vs hk-f-km"><small>Kilometraje actual</small><b>' + (act ? act.km.toLocaleString("es-PE") + " <i>km</i>" : "—") + '</b><span>' + (act ? (act.fecha ? "Al " + esc(fechaTxt(act.fecha)) : "Última lectura") : "Registra tu kilometraje") + "</span></div>" +
+        tile("SOAT", "SOAT") + tile("Revisión técnica", "Revisión técnica") + tile("Revisión anual GLP", "Revisión anual GLP") + tile("Impuesto vehicular", "Impuesto vehicular") + mantTile +
+        '</div><div class="hk-ficha-acts">' + btn("Kilometraje", "Kilometraje") + btn("SOAT", "SOAT") + btn("Revisión técnica", "Revisión técnica") + btn("Revisión anual GLP", "Revisión GLP") + btn("Cambio de aceite", "Mantenimiento") + btn("Pago pendiente", "Pago") + "</div></div>";
+    }, "");
+  }
+  function ponerFicha() {
+    safe(function () {
+      if (body.dataset.route !== "coche" || S.query) return;
+      var c = view && view.querySelector(".hk-veh"); if (!c || c.querySelector(".hk-ficha")) return;
+      var h = fichaHTML(); if (!h) return;
+      var pie = c.querySelector(".hk-veh-acts"); if (pie) pie.remove();
+      c.insertAdjacentHTML("beforeend", h);
+    });
+  }
+  if (view) new MutationObserver(function () { requestAnimationFrame(ponerFicha); }).observe(view, { childList: true, subtree: true });
+  var HOY_ISO = function () { var d = new Date(); return d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0"); };
+  document.addEventListener("click", function (e) {
+    var b = e.target.closest && e.target.closest("[data-hk-veh]"); if (!b) return;
+    e.preventDefault(); e.stopPropagation();
+    var tipo = b.getAttribute("data-hk-veh");
+    safe(function () {
+      if (!canTouch()) setEditMode(true);
+      openItemForm("coche");
+      setTimeout(function () {
+        var f = $id("itemForm"); if (!f) return;
+        ponerCampo(f, "tipo", tipo);
+        var placa = safe(function () { var p = itemsOf("coche").map(function (i) { return i.data.placa; }).filter(Boolean)[0]; return p || ""; }, "");
+        if (placa) ponerCampo(f, "placa", placa);
+        if (tipo === "Kilometraje") { ponerCampo(f, "concepto", "Lectura de kilometraje"); ponerCampo(f, "estado", "Pagado / Hecho"); ponerCampo(f, "fecha", HOY_ISO()); var k = f.querySelector("#f_km"); if (k) k.focus(); }
+        else if (tipo === "Pago pendiente") { var c = f.querySelector("#f_concepto"); if (c) c.focus(); }
+        else { ponerCampo(f, "concepto", tipo === "Cambio de aceite" ? "Mantenimiento" : tipo); var v = f.querySelector("#f_vence"); if (v) v.focus(); }
+        var h = document.querySelector(".modal-card h3"); if (h && !h.querySelector(".hk-acc-tag")) h.insertAdjacentHTML("beforeend", ' <span class="hk-acc-tag">' + esc(tipo) + "</span>");
+      }, 60);
+    });
+  }, true);
+
+  // calendario: cada evento lleva siempre el mismo UID; además MDZ recuerda qué ya enviaste a tu teléfono
+  // y en las exportaciones masivas solo manda lo nuevo o lo que cambió (así el teléfono no lo graba dos veces)
+  var ICS_KEY = "mdz_ics_enviados", icsForzar = { uid: "", t: 0 };
+  var icsLeer = function () { return safe(function () { return JSON.parse(localStorage.getItem(ICS_KEY) || "{}"); }, {}) || {}; };
+  var icsHuella = function (ev) { var s = [ev.summary, ev.start && ev.start.getTime(), ev.end && ev.end.getTime(), ev.allDay, ev.location, ev.description, ev.alarm].join("|"), h = 5381; for (var i = 0; i < s.length; i++) h = ((h << 5) + h + s.charCodeAt(i)) | 0; return (h >>> 0).toString(36); };
+  safe(function () {
+    if (typeof buildICS !== "function" || typeof downloadICS !== "function") return;
+    var buildOriginal = buildICS, downloadOriginal = downloadICS;
+    buildICS = function (events) {
+      var reg = icsLeer();
+      var txt = buildOriginal.apply(this, arguments);
+      // SEQUENCE + LAST-MODIFIED: Google y Outlook actualizan el evento existente en vez de crear otro
+      return txt.replace(/UID:([^\r\n]+)\r\n/g, function (all, uid) { var r = reg[uid]; return all + "SEQUENCE:" + (r ? r.seq : 0) + "\r\n"; });
+    };
+    downloadICS = function (events, name) {
+      events = (events || []).filter(Boolean);
+      if (!events.length) return downloadOriginal.apply(this, arguments);
+      var reg = icsLeer(), nuevos = [], iguales = 0;
+      events.forEach(function (ev) {
+        var h = icsHuella(ev), r = reg[ev.uid];
+        if (r && r.h === h) { iguales++; if (events.length === 1) nuevos.push(ev); return; }
+        reg[ev.uid] = { h: h, seq: r ? r.seq + 1 : 0, t: Date.now() };
+        nuevos.push(ev);
+      });
+      if (events.length === 1 && iguales === 1) {
+        var uid = events[0].uid;
+        if (!(icsForzar.uid === uid && Date.now() - icsForzar.t < 8000)) {
+          icsForzar = { uid: uid, t: Date.now() };
+          showToast("Este evento ya está en tu calendario. Tócalo otra vez para enviarlo igual.");
+          return;
+        }
+        icsForzar = { uid: "", t: 0 };
+      } else if (!nuevos.length) {
+        showToast("Todo ya está en tu calendario: no hay eventos nuevos ni cambios.");
+        return;
+      }
+      safe(function () { localStorage.setItem(ICS_KEY, JSON.stringify(reg)); });
+      downloadOriginal.call(this, nuevos, name);
+      if (iguales && events.length > 1) setTimeout(function () { showToast(nuevos.length + " nuevo(s) o cambiado(s). " + iguales + " ya estaban en tu calendario."); }, 2600);
+    };
+  });
+  window.mdzIcsReiniciar = function () { safe(function () { localStorage.removeItem(ICS_KEY); }); showToast("Listo: la próxima exportación enviará todo otra vez."); };
 
   new MutationObserver(alCambiar).observe(body, { attributes: true, attributeFilter: ["class"] });
   alCambiar();
