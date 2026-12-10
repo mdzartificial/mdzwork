@@ -1051,3 +1051,12 @@ html[data-hk="noche"] body.in-app .r9-panel:not(#hkNada) :is(.r9-chip, button.bt
 html[data-hk="noche"] body.in-app .r9-panel:not(#hkNada) .r9-ask input { background: rgba(255, 255, 255, .07) !important; color: var(--hk-ink) !important; border: 1px solid rgba(var(--hk-neon-rgb), .25) !important; }
 html[data-hk="noche"] body.in-app .r9-panel:not(#hkNada) .r9-ask input::placeholder { color: var(--hk-ink3) !important; }
 html[data-hk="noche"] body.in-app .r9-panel:not(#hkNada) .r9-ask button[type="submit"] { background: var(--hk-neon) !important; color: #061217 !important; }
+
+/* ===== 21 · V123: cuentas con línea de color propia; categorías debajo ===== */
+html[data-hk] body.in-app #view .acc-card:not(#hkNada) { position: relative !important; overflow: hidden !important; padding-top: 18px !important; }
+html[data-hk] body.in-app #view .acc-card:not(#hkNada)::before { content: "" !important; display: block !important; position: absolute !important; left: 0 !important; right: 0 !important; top: 0 !important; bottom: auto !important; width: auto !important; height: 4px !important; background: var(--hk-acc, var(--hk-neon)) !important; box-shadow: 0 0 12px var(--hk-acc, var(--hk-neon)) !important; opacity: 1 !important; border-radius: 0 !important; }
+html[data-hk] body.in-app #view .acc-card:not(#hkNada) .acc-name { display: inline-flex; align-items: center; gap: 6px; }
+html[data-hk] body.in-app #view .acc-card:not(#hkNada) .acc-name::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: var(--hk-acc, var(--hk-neon)); flex: none; }
+@media (min-width: 980px) {
+  html[data-hk] body.in-app #view.main > .acc-panel, html[data-hk] body.in-app #view.main > .panel:has(> .bars) { grid-column: 1 / -1 !important; }
+}

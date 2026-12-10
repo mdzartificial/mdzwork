@@ -549,7 +549,7 @@
   var menu = document.createElement("div");
   menu.className = "hk-menu"; menu.id = "hkMenu"; menu.setAttribute("role", "dialog"); menu.setAttribute("aria-label", "Menú MDZ");
   menu.innerHTML =
-    '<div class="hk-menu-head"><span class="hk-logo"></span><b>MDZ</b><small>Sanctuary · v122</small></div>' +
+    '<div class="hk-menu-head"><span class="hk-logo"></span><b>MDZ</b><small>Sanctuary · v123</small></div>' +
     '<h4>Color</h4><div class="hk-pal-grid">' + swatches() + "</div>" +
     '<h4>Estilo</h4><div class="hk-seg"><button type="button" data-hk-style="mint">Menta</button><button type="button" data-hk-style="glass">Liquid glass</button></div>' +
     '<div class="hk-menu-acts"><button type="button" data-act="lock"><svg class="i"><use href="#i-lock"/></svg>Bloquear</button><button type="button" data-act="logout" class="out"><svg class="i"><use href="#i-logout"/></svg>Salir</button></div>';
@@ -715,9 +715,16 @@
   function cuentasRapidas() {
     safe(function () {
       if (!view || body.dataset.route !== "finanzas") return;
+      // "Gasto por categoría" va debajo de Mis cuentas
+      var cuentasP = view.querySelector(".acc-panel"), barras = view.querySelector(".bars");
+      var catP = barras ? barras.closest(".panel") : null;
+      if (cuentasP && catP && catP !== cuentasP && (catP.compareDocumentPosition(cuentasP) & Node.DOCUMENT_POSITION_FOLLOWING)) cuentasP.after(catP);
       view.querySelectorAll(".acc-grid .acc-card").forEach(function (c) {
         if (c.querySelector(".hk-acc-q")) return;
-        var nm = c.querySelector(".acc-name"); var cuenta = nm ? nm.textContent.trim() : ""; if (!cuenta || cuenta === "Sin cuenta") return;
+        var nm = c.querySelector(".acc-name"); var cuenta = nm ? nm.textContent.trim() : "";
+        if (cuenta === "Sin cuenta") { c.hidden = true; c.style.display = "none"; return; } // oculta: los movimientos siguen guardados
+        if (!cuenta) return;
+        var col = (c.getAttribute("style") || "").match(/--ac:\s*([^;]+)/); if (col) c.style.setProperty("--hk-acc", col[1].trim());
         c.insertAdjacentHTML("beforeend", '<span class="hk-acc-q"><button type="button" data-hk-acc="Gasto" data-cuenta="' + esc(cuenta) + '">− Gasto</button><button type="button" data-hk-acc="Ingreso" data-cuenta="' + esc(cuenta) + '">+ Ingreso</button></span>');
       });
     });
